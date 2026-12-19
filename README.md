@@ -25,7 +25,7 @@ Practise braking, trail braking and throttle control on Windows with your own pe
 | **Exercise library** | **Progress** |
 | [![Pedal exercise library](docs/media/en/library.png)](docs/media/en/library.png) | [![Session history and progress chart](docs/media/en/progress.png)](docs/media/en/progress.png) |
 
-[Open the full gallery](https://mr-lexus.github.io/SimGym/#gallery). Screenshots show the Windows interface with simulated input. The equipment images are illustrations.
+[Open the full gallery](https://mr-lexus.github.io/SimGym/#gallery). Screenshots show the Windows interface with simulated input.
 
 - **49 variations across 12 exercise families.** Build pressure, hold it steady, release the brake, control the throttle or switch pedals. Choose from three difficulty levels.
 - **10 profiles.** Compare Universal with class-specific targets for Assetto Corsa Competizione, iRacing, Assetto Corsa and Le Mans Ultimate. These are training targets. SimGym does not read game telemetry, detect ABS or estimate lap times.

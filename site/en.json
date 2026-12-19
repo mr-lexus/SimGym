@@ -18,12 +18,7 @@
   "intro": "Train your braking, trail braking and throttle control with SimGym. Use your own pedals or a gamepad, without launching a sim.",
   "download": "Download for Windows",
   "watch": "Try the demo",
-  "hardware": [
-    "Pedal set",
-    "Cockpit",
-    "Gamepad"
-  ],
-  "illustrations": "Equipment illustrations",
+  "preview": "Amber marks where the driver braked too hard.",
   "previous": "Previous image",
   "next": "Next image",
   "zoom": "Open full size",
@@ -50,12 +45,12 @@
   "galleryLead": "Six views of the Windows app with simulated pedal input. Open any screen to inspect it at full size.",
   "shots": [
     [
-      "Live training",
-      "Follow the target curve. The white line tracks your pedal and turns amber when you leave the tolerance band."
-    ],
-    [
       "Exercise library",
       "Pick a skill, filter by difficulty and save your favourite variation."
+    ],
+    [
+      "Live training",
+      "Follow the target curve. The white line tracks your pedal and turns amber when you leave the tolerance band."
     ],
     [
       "Calibration",

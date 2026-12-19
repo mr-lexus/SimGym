@@ -18,12 +18,7 @@
   "intro": "Trainiere Bremsdruck, Trail Braking und Gasannahme mit SimGym. Nutze deine Pedale oder ein Gamepad, ohne die Simulation zu starten.",
   "download": "Für Windows laden",
   "watch": "Demo starten",
-  "hardware": [
-    "Pedale",
-    "Cockpit",
-    "Gamepad"
-  ],
-  "illustrations": "Abbildungen der Hardware",
+  "preview": "Orange zeigt, wo der Fahrer zu stark gebremst hat.",
   "previous": "Vorheriges Bild",
   "next": "Nächstes Bild",
   "zoom": "In voller Größe anzeigen",
@@ -50,12 +45,12 @@
   "galleryLead": "Sechs Ansichten der Windows-App mit simulierten Pedalwerten. Öffne ein Bild, um die Details zu sehen.",
   "shots": [
     [
-      "Live-Training",
-      "Folge der Zielkurve. Die weiße Linie zeigt deine Eingabe. Außerhalb der Toleranz wird sie orange."
-    ],
-    [
       "Übungskatalog",
       "Wähle eine Technik, filtere nach Schwierigkeit und speichere deine Lieblingsvariante."
+    ],
+    [
+      "Live-Training",
+      "Folge der Zielkurve. Die weiße Linie zeigt deine Eingabe. Außerhalb der Toleranz wird sie orange."
     ],
     [
       "Kalibrierung",

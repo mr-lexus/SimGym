@@ -35,7 +35,9 @@ async function check(language) {
     assert.equal(await get(".language a").count(), 5)
     assert.equal(await get("#faq details").count(), 6)
     assert.equal(await get(".sim-list button").count(), 10)
-    assert.equal(await get(".thumbs button").count(), 9)
+    const screens = ["library","training","setup","compare","results","progress"]
+    const images = await get(".thumbs img").evaluateAll(items => items.map(img => img.src))
+    assert.deepEqual(images, screens.map(name => base + "media/" + language + "/" + name + ".png"))
     assert.deepEqual(await page.evaluate(async () => {
       await Promise.all([...document.images].filter(img=>img.hasAttribute("src")).map(img => {
         img.loading = "eager"
@@ -48,13 +50,18 @@ async function check(language) {
       await page.setViewportSize({ width, height: 850 })
       const issues = await page.evaluate(async () => {
         await document.fonts.ready
-        return [...document.querySelectorAll("html,h1,h2,.bar,.actions,.stats dl div,.phases button, .selector button,.sim-list button,.language summary,footer")]
+        return [...document.querySelectorAll("html,h1,h2,.bar,.actions,.preview,.stats dl div,.phases button, .selector button,.sim-list button,.language summary,footer")]
           .filter(el => el.scrollWidth > el.clientWidth + 2 || el.getBoundingClientRect().right > innerWidth + 1)
           .map(el => [el.tagName,el.className,el.scrollWidth,el.clientWidth])
       })
       assert.deepEqual(issues, [], language + " width " + width + " " + JSON.stringify(issues))
     }
     await page.setViewportSize({ width: 390, height: 844 })
+    assert.equal(await get(".preview img").evaluate(img => img.src), images[1])
+    assert.equal(await get(".preview img").getAttribute("alt"), await get("#training h2").textContent())
+    await click(".preview")
+    assert.equal(await get(".stage img").getAttribute("src"), images[1])
+    await click(".viewer-bar button")
     await click("#menu")
     await click('#nav a[href="#training"]')
     assert.equal(await get("#menu").getAttribute("aria-expanded"), "false")
@@ -80,13 +87,11 @@ async function check(language) {
     assert.ok((await get(".stage img").getAttribute("src")).endsWith("/results.png"))
     await click(".thumbs button:last-child")
     await click(".stage .next")
-    assert.ok((await get(".stage img").getAttribute("src")).endsWith("/training.png"))
+    assert.equal(await get(".stage img").getAttribute("src"), images[0])
+    await click(".stage .prev")
+    assert.equal(await get(".stage img").getAttribute("src"), images.at(-1))
     await page.keyboard.press("Escape")
     assert.equal(await get("dialog").isVisible(), false)
-    await click(".carousel .next")
-    await click(".gear-zoom")
-    assert.ok((await get(".stage img").getAttribute("src")).endsWith("/rig.webp"))
-    await click(".viewer-bar button")
     await click('.sim-list [data-title="iRacing GT3"]')
     assert.equal(await get(".sim-info b").innerText(), "70%")
     await click("#faq details:last-child summary")

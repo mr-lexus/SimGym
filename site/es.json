@@ -18,12 +18,7 @@
   "intro": "Practica la frenada, el trail braking y el control del acelerador con SimGym. Usa tus pedales o un mando sin abrir el simulador.",
   "download": "Descargar para Windows",
   "watch": "Probar la demo",
-  "hardware": [
-    "Pedales",
-    "Cockpit",
-    "Mando"
-  ],
-  "illustrations": "Ilustraciones del equipo",
+  "preview": "El tramo naranja indica dónde el piloto frenó de más.",
   "previous": "Imagen anterior",
   "next": "Imagen siguiente",
   "zoom": "Ver a tamaño completo",
@@ -50,12 +45,12 @@
   "galleryLead": "Seis capturas de la aplicación para Windows con datos simulados. Abre cualquiera para ver los detalles.",
   "shots": [
     [
-      "Entrenamiento en vivo",
-      "Sigue la curva objetivo. La línea blanca muestra tu presión y cambia a ámbar cuando sales de la zona de tolerancia."
-    ],
-    [
       "Catálogo de ejercicios",
       "Elige la técnica, filtra por dificultad y guarda la variante en favoritos."
+    ],
+    [
+      "Entrenamiento en vivo",
+      "Sigue la curva objetivo. La línea blanca muestra tu presión y cambia a ámbar cuando sales de la zona de tolerancia."
     ],
     [
       "Calibración",

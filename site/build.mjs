@@ -16,14 +16,15 @@ const asset = repo + "/releases/download/" + tag + "/"
 const setup = asset + "SimGym_" + version + "_x64-setup.exe"
 const drill = (await json("src-tauri/resources/exercises.json")).find(item => item.id === "switch-clean")
 const profiles = await json("src-tauri/resources/simulators.json")
-const screenIds = ["training", "library", "setup", "compare", "results", "progress"]
-const gear = ["pedals", "rig", "controller"]
+const screenIds = ["library", "training", "setup", "compare", "results", "progress"]
+const trainingIndex = screenIds.indexOf("training")
 const sections = ["training", "gallery", "profiles", "start", "faq"]
 const folder = lang => lang === "en" ? "" : lang + "/"
 const pad = num => String(num).padStart(2, "0")
-const hash = async path => createHash("sha256").update((await read("docs/" + path)).replaceAll("\r", "")).digest("hex").slice(0, 10)
-const css = "style.css?v=" + await hash("style.css")
-const js = "site.js?v=" + await hash("site.js")
+const hash = data => createHash("sha256").update(data).digest("hex").slice(0, 10)
+const css = "style.css?v=" + hash((await read("docs/style.css")).replaceAll("\r", ""))
+const js = "site.js?v=" + hash((await read("docs/site.js")).replaceAll("\r", ""))
+const cover = "media/share.jpg?v=" + hash(await readFile(file("docs/media/share.jpg")))
 const paths = {
   globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   down: '<path d="M6 9l6 6 6-6"/>',
@@ -64,11 +65,7 @@ function page(lang,t,app) {
   const download = `<a class="button primary" href="${setup}">${icon("windows")}${t.download}${icon("download")}</a>`
   const meta = `<div class="meta"><a href="${release}">${tag}</a><span>Windows 10 / 11 · x64</span><span>285 MiB</span></div>`
   const arrows = `<button class="prev" aria-label="${t.previous}">${icon("arrow")}</button><button class="next" aria-label="${t.next}">${icon("arrow")}</button>`
-  const media = name => `${prefix}media/${name}`
-  const pictures = [
-    ...screenIds.map((name,i) => [media(lang + "/" + name + ".png"), ...t.shots[i]]),
-    ...gear.map((name,i) => [media(name + ".webp"), t.hardware[i], t.illustrations]),
-  ]
+  const pictures = screenIds.map((name,i) => [`${prefix}media/${lang}/${name}.png`, ...t.shots[i]])
   const faq = (items,open) => items.map(([q,a],i) =>
     `<details${open && !i ? " open" : ""}><summary>${open ? '<span>'+pad(i+1)+'</span>' : ''}${q}</summary><p>${a}</p></details>`).join("\n")
   const data = drill.phases.map(({pedal,seconds,curve}) => ({pedal,seconds,curve}))
@@ -88,7 +85,7 @@ function page(lang,t,app) {
   <meta property="og:title" content="${t.title}">
   <meta property="og:description" content="${t.intro}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${base}media/share.jpg">
+  <meta property="og:image" content="${base + cover}">
   <meta property="og:image:alt" content="SimGym · ${t.kicker}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${prefix}mark.svg" type="image/svg+xml">
@@ -114,23 +111,18 @@ function page(lang,t,app) {
   </header>
   <main>
     <section class="hero" aria-label="SimGym">
-      <div class="hero-inner">
-        <div class="gear">
-          ${gear.map((name,i) => `<img src="${media(name + ".webp")}" alt="${t.hardware[i]}" ${i?'hidden loading="lazy"':'fetchpriority="high"'}>`).join("\n          ")}
+      <div class="wrap hero-content">
+        <div class="copy">
+          ${label(0,t.kicker)}
+          <h1>${t.hero[0]}<br><em>${t.hero[1]}</em></h1>
+          <p class="intro">${t.intro}</p>
+          <div class="actions">${download}<a href="#training" class="button outline" id="try">${icon("play")}${t.watch}</a></div>
+          ${meta}
         </div>
-        <div class="wrap hero-content">
-          <div class="copy">
-            ${label(0,t.kicker)}
-            <h1>${t.hero[0]}<br><em>${t.hero[1]}</em></h1>
-            <p class="intro">${t.intro}</p>
-            <div class="actions">${download}<a href="#training" class="button outline" id="try">${icon("play")}${t.watch}</a></div>
-            ${meta}
-          </div>
-          <div class="carousel" role="group" aria-label="${t.illustrations}">
-            <button class="gear-zoom" title="${t.zoom}">${icon("expand")}<span aria-live="polite">${t.hardware[0]}</span></button>
-            <div class="counter"><b>01</b><i></i>03</div>${arrows}
-          </div>
-        </div>
+        <button class="preview" data-screen="${trainingIndex}" aria-label="${t.zoom} · ${drillLabel.name}" aria-describedby="hint" aria-haspopup="dialog">
+          <img width="1440" height="900" fetchpriority="high" src="${pictures[trainingIndex][0]}" alt="${drillLabel.name}">
+          <span id="hint">${t.preview}${icon("expand")}</span>
+        </button>
       </div>
     </section>
     <div class="stats"><dl class="wrap">
@@ -167,9 +159,6 @@ function page(lang,t,app) {
           ${t.shots.map(([title,desc],i)=>`<button aria-pressed="${!i}"><span>${pad(i+1)}</span><strong>${title}</strong><small>${desc}</small></button>`).join("\n          ")}
         </div>
         <button class="screen" aria-label="${t.zoom}"><img width="1440" height="900" loading="lazy" src="${pictures[0][0]}" alt="${t.shots[0][0]}">${icon("expand")}</button>
-      </div>
-      <div class="equipment"><h3>${t.illustrations}</h3>
-        <div>${gear.map((name,i)=>`<button><img loading="lazy" src="${media(name + ".webp")}" alt=""><span>${t.hardware[i]}${icon("expand")}</span></button>`).join("")}</div>
       </div>
     </div></section>
 

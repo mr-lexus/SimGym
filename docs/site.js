@@ -115,28 +115,18 @@ function swipe(element, move) {
 }
 
 function setupGallery() {
-  const photos = all(".gear img")
   const thumbnails = all(".thumbs button")
   const dialog = one("dialog")
   const stage = one(".stage img")
-  const preview = one(".screen img")
+  const galleryImage = one(".screen img")
   const choices = all(".selector button")
-  const screenCount = choices.length
   let screen = 0
-  let photo = 0
   let index = 0
 
-  function setPhoto(step) {
-    photo = (photo + step + photos.length) % photos.length
-    photos.forEach((img,i) => { img.hidden = i !== photo })
-    one(".gear-zoom span").textContent = photos[photo].alt
-    one(".counter b").textContent = String(photo + 1).padStart(2, "0")
-    one(".counter i").style.setProperty("--slide", photo)
-  }
   function setScreen(i) {
     screen = i
-    preview.src = thumbnails[i].firstElementChild.src
-    preview.alt = thumbnails[i].getAttribute("aria-label")
+    galleryImage.src = thumbnails[i].firstElementChild.src
+    galleryImage.alt = thumbnails[i].getAttribute("aria-label")
     choices.forEach((button,k) => button.setAttribute("aria-pressed", String(k === i)))
   }
   function view(i) {
@@ -152,13 +142,9 @@ function setupGallery() {
     thumb.scrollIntoView({ block: "nearest", inline: "nearest" })
   }
   const move = step => view(index + step)
-  one(".carousel .prev").onclick = () => setPhoto(-1)
-  one(".carousel .next").onclick = () => setPhoto(1)
-  one(".gear-zoom").onclick = () => view(screenCount + photo)
-  swipe(one(".hero-inner"), setPhoto)
+  one(".preview").onclick = event => view(Number(event.currentTarget.dataset.screen))
   one(".screen").onclick = () => view(screen)
   choices.forEach((button,i) => { button.onclick = () => setScreen(i) })
-  all(".equipment button").forEach((button,i) => { button.onclick = () => view(screenCount + i) })
   thumbnails.forEach((button,i) => { button.onclick = () => view(i) })
   one(".viewer-bar button").onclick = () => dialog.close()
   one(".stage .prev").onclick = () => move(-1)

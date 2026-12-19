@@ -77,7 +77,7 @@ summary::-webkit-details-marker { display: none }
 .icon { width: 20px; height: 20px; flex: none; vertical-align: middle }
 .external, .down { width: 15px; height: 15px }
 header { position: relative; z-index: 5; border-bottom: 1px solid #ffffff20; background: #090a0b }
-.bar, nav, .tools, .source, .brand, .language summary, .actions, .button, .meta, .carousel, .carousel button, .counter, .label, footer, .links, .links a { display: flex; align-items: center }
+.bar, nav, .tools, .source, .brand, .language summary, .actions, .button, .meta, .label, footer, .links, .links a { display: flex; align-items: center }
 .bar { justify-content: space-between; height: clamp(72px,5.6vw,88px); gap: 20px }
 .brand { gap: 10px; font: var(--display); font-size: 32px; letter-spacing: -.05em; transform: skew(-4deg); width: fit-content }
 .brand svg { width: 41px }
@@ -101,20 +101,15 @@ nav a { color: #d5d7d9; padding: 10px 0 }
 #menu, #menu .close, #menu[aria-expanded=true] .menu { display: none }
 #menu[aria-expanded=true] .close { display: block }
 
-/* The equipment sits flush against the edge of the frame. */
-.hero { overflow: hidden; background: #060708 }
-.hero-inner { max-width: 1900px; position: relative; margin-inline: auto; isolation: isolate }
-.gear { position: absolute; z-index: -2; inset: 0 0 0 auto; width: 79%; overflow: hidden; background: black }
-.gear img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 32% top; animation: appear .5s ease both }
-.gear img:not(:first-child) { width: 82%; right: 0; object-position: center; mask-image: linear-gradient(90deg,transparent,#000 38%) }
-.gear::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, #060708 1%, #060708dc 14%, #06070895 27%, transparent 53%),
-    linear-gradient(0deg,#060708 0%, #060708c9 8%, transparent 34%, transparent 90%, #06070839);
-}
-@keyframes appear { from { opacity: .2; transform: scale(1.02) } to { opacity: 1; transform: none } }
-.hero-content { position: relative; min-height: clamp(585px,45.8vw,753px); display: flex; align-items: center; padding-block: 74px 76px }
-.copy { width: 56% }
+/* Training preview */
+.hero { background: radial-gradient(ellipse at 78% 44%, #1c2322, transparent 53%), #08090a }
+.hero-content { display: grid; grid-template-columns: 45% minmax(0,1fr); align-items: center; gap: 4%; padding-block: clamp(68px,5.6vw,92px) }
+.preview { margin-right: max(-3vw,-45px); cursor: zoom-in; text-align: left; color: #c3c6c9 }
+.preview img { width: 100%; height: auto; border: 1px solid #444a4e; border-radius: 10px; box-shadow: 0 18px 48px #0006; transition: border-color .2s }
+.preview:hover img { border-color: var(--lime) }
+.preview span { display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.4; margin-top: 16px; text-wrap: balance }
+.preview span::before { content: ""; width: 21px; height: 3px; flex: none; background: #ffba47 }
+.preview .expand { margin-left: auto }
 .label { gap: 13px; font-size: clamp(11px,.86vw,14px); font-weight: 650; color: var(--lime); letter-spacing: .15em; line-height: 1.4; text-transform: uppercase }
 .label i {
   display: inline-block; flex: none; width: 23px; height: 13px; transform: skew(-25deg);
@@ -122,12 +117,12 @@ nav a { color: #d5d7d9; padding: 10px 0 }
 }
 h1, h2 { font: var(--display); text-transform: uppercase; text-wrap: balance; letter-spacing: -.02em; word-spacing: .03em }
 h1 {
-  margin: clamp(24px,1.9vw,33px) 0 0 -.03em; font-size: min(7.6vw,120px);
+  margin: clamp(24px,1.9vw,33px) 0 0 -.03em; font-size: min(6.78vw,104px);
   line-height: .94; letter-spacing: -.03em; white-space: nowrap; transform: skew(-3deg); width: fit-content;
 }
 :lang(ru) h1, :lang(fr) h1 { line-height: 1.01 }
 :lang(ru) h1 { letter-spacing: -.016em }
-:lang(de) h1 { font-size: min(8.9vw,145px) }
+:lang(de) h1 { font-size: min(8.1vw,124px) }
 em { color: var(--lime) }
 .intro { color: #c3c6c9; margin-block: 26px 32px; font-size: clamp(17px,1.29vw,21px); max-width: min(36vw,534px); line-height: 1.55; text-wrap: pretty }
 .actions { gap: 13px }
@@ -145,13 +140,6 @@ em { color: var(--lime) }
 .meta { font: 13px/1.5 var(--mono); color: #9da2a6; gap: 12px; margin-top: 20px }
 .meta span { display: flex; align-items: center; gap: 12px }
 .meta span::before { content: ""; width: 3px; height: 3px; background: #74777a; border-radius: 50% }
-.carousel { position: absolute; right: 0; bottom: 40px; gap: 8px }
-.gear-zoom { gap: 9px; font-size: 13px; font-weight: 500; color: #c4c6c8; margin-right: 17px; min-height: 40px }
-.gear-zoom .expand { width: 16px }
-.counter { font: 13px var(--mono); color: var(--muted); gap: 10px; margin-right: 15px }
-.counter b { color: var(--white); font-weight: 500 }
-.counter i { position: relative; height: 2px; width: 78px; background: #ffffff47 }
-.counter i::after { content: ""; position: absolute; left: calc(var(--slide,0) * 33.333%); top: 0; width: 33.334%; height: 100%; background: var(--lime); transition: left .3s }
 .prev, .next, .viewer-bar button {
   width: 42px; height: 42px; justify-content: center; border: 1px solid #ffffff47; border-radius: 50%; background: #10121488;
 }
@@ -210,26 +198,18 @@ h3 { font-size: 22px; line-height: 1.24; letter-spacing: -.025em }
 .phases .toggle { background: var(--lime); color: #141615 }
 .toggle:not(.playing) .pause, .toggle.playing .play { display: none }
 .cue { text-align: center; margin: 24px auto 0; color: #d7dadc }
-/* Screens and equipment */
+/* Screens */
 .showcase { display: grid; grid-template-columns: 30% 1fr; align-items: center; gap: 5% }
 .screen { order: 2; position: relative; border: 1px solid #414548; border-radius: 9px; overflow: hidden; box-shadow: 0 12px 40px #0005; cursor: zoom-in }
 .screen img { display: block; width: 100%; height: auto }
 .screen .expand { position: absolute; right: 12px; bottom: 12px; border: 1px solid #555; background: #0a0b0ce8; border-radius: 5px; padding: 8px; width: 36px; height: 36px }
-.screen:hover, .equipment button:hover { border-color: var(--lime) }
+.screen:hover { border-color: var(--lime) }
 .selector { display: flex; flex-direction: column; border-top: 1px solid var(--rule) }
 .selector button { text-align: left; padding-block: clamp(13px,1.3vw,23px); border-bottom: 1px solid var(--rule); display: grid; align-items: baseline; grid-template-columns: 40px auto; color: #c5cbcf }
 .selector strong { font-size: clamp(18px,1.5vw,25px); letter-spacing: -.02em; font-weight: 580; line-height: 1.25 }
 .selector button:hover, .selector [aria-pressed=true], .selector [aria-pressed=true] span, .accordion details[open] span, .phases [aria-pressed=true] span { color: var(--lime) }
 .selector button small { display: none; grid-column: 2; margin-top: 12px; max-width: 35ch; color: #b9bec4; font-size: 15px; line-height: 1.55 }
 .selector [aria-pressed=true] small { display: block }
-.equipment { margin-top: 56px }
-.equipment h3 { font-size: 16px; font-weight: 500; color: #cfd2d4; margin-bottom: 16px }
-.equipment > div { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px }
-.equipment button { border-radius: 6px; border: 1px solid #333638; overflow: hidden; position: relative; cursor: zoom-in }
-.equipment img { aspect-ratio: 2.2; width: 100%; object-fit: cover; transition: transform .45s }
-.equipment button:first-child img { object-position: 70% 22% }
-.equipment button:hover img { transform: scale(1.05) }
-.equipment span { display: flex; justify-content: space-between; align-items: flex-end; position: absolute; inset: 0; padding: 20px; font-weight: 600; font-size: 18px; background: linear-gradient(transparent 35%,#000c) }
 body:has(dialog[open]) { overflow: hidden }
 dialog { width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; margin: 0; background: #070808f7; color: var(--white) }
 dialog::backdrop { background: #000c }
@@ -271,8 +251,10 @@ dialog::backdrop { background: #000c }
 .steps span::after { height: 1px; content: ""; flex: auto; background: var(--rule) }
 .steps h3 { margin: 23px 0 12px }
 #faq { border-top: 1px solid var(--rule) }
-.finish { padding-block: clamp(68px,7.5vw,130px); background: linear-gradient(90deg,#0f1011 10%,#0f1011eb 28%,transparent 80%), url(media/rig.webp) right 45% / 70% auto no-repeat #0f1011; border-block: 1px solid var(--rule) }
-.finish h2 { margin: 0 0 32px; max-width: 58% }
+.finish { padding-block: clamp(64px,6.5vw,110px); background: var(--panel); border-block: 1px solid var(--rule) }
+.finish .wrap { display: flex; flex-direction: column; align-items: center; text-align: center }
+.finish h2 { margin: 0 0 32px }
+.finish .links { justify-content: center }
 .links { gap: 24px; margin-top: 24px; flex-wrap: wrap }
 .links a { font-size: 14px; gap: 6px }
 .links svg { width: 16px; height: 16px }
@@ -282,9 +264,6 @@ footer a:hover { color: var(--lime) }
 footer .brand { margin-right: auto; font-size: 27px }
 footer .brand svg { width: 32px }
 
-@media (min-width: 1900px) {
-  .hero-inner { mask: linear-gradient(90deg, transparent, black 8% 93%, transparent) }
-}
 @media (max-width: 1240px) {
   .wrap { width: 90% }
   .bar, nav { gap: 20px }
@@ -292,11 +271,9 @@ footer .brand svg { width: 32px }
   .stats dl div { padding: 0 8% }
   .stats dt { font-size: 14px }
   .stats .icon { width: 28px }
-  .hero-content { min-height: 550px; padding-block: 62px }
-  .gear { width: 79% }
-  .gear img { object-position: 36% 20% }
-  .gear::after { background: linear-gradient(90deg,#060708 0%, #060708bd 30%, transparent 58%),linear-gradient(0deg,#060708,transparent 35%) }
-  .carousel { bottom: 30px }
+  .hero-content { padding-block: 60px }
+  .preview { margin-right: -2vw }
+  .preview span { font-size: 13px }
   .sim-list { grid-template-columns: repeat(2,1fr) 1.4fr }
   .sim-info { margin-left: 6px; padding: 24px }
   .sim-list button { padding: 12px 14px }
@@ -306,11 +283,11 @@ footer .brand svg { width: 32px }
   nav { gap: 18px }
   .tools { gap: 14px }
   .source::before { margin-right: 6px }
-  .hero-content { padding-block: 60px 88px }
-  .gear { width: 80% }
-  .gear img:first-child { object-position: 36% top; top: 7%; height: 93%; mask-image: linear-gradient(transparent,#000 6%) }
-  .copy { width: 61% }
-  .intro { max-width: 42vw }
+  .hero-content { padding-block: 52px }
+  .intro { max-width: 100% }
+  .actions { gap: 8px }
+  .actions .button { padding-inline: 12px; font-size: 13px; gap: 8px }
+  .actions .download { display: none }
   .stats dl div { padding: 0 6%; gap: 10px }
   .stats dt { font-size: 13px }
   .stats .icon { width: 24px }
@@ -322,7 +299,6 @@ footer .brand svg { width: 32px }
   .heading, .split { gap: 5%; grid-template-columns: 1fr 1fr }
   .split { grid-template-columns: .75fr 1.25fr }
   .heading p:not(.label) { font-size: 16px }
-  .finish { background-size: cover,cover }
 }
 @media (max-width: 920px) {
   .bar { height: 66px }
@@ -330,9 +306,10 @@ footer .brand svg { width: 32px }
   nav { display: none; position: absolute; inset: 100% 0 auto; padding: 18px 5% 28px; background: #0e1012; border-block: 1px solid var(--rule) }
   nav.open { display: grid; gap: 0 }
   nav a { padding-block: 14px; font-size: 17px; border-bottom: 1px solid var(--rule) }
-  .intro { max-width: 46vw }
-  .gear img:first-child { top: 12%; height: 77%; mask-image: linear-gradient(transparent,#000 6% 73%,transparent) }
-  .gear::after { background: linear-gradient(90deg,#060708 0%,#060708df 25%,#06070865 52%,transparent 75%),linear-gradient(0deg,#060708,transparent 45%) }
+  .actions .button { padding-inline: 9px; font-size: 12px }
+  .meta, .meta span { gap: 8px }
+  .meta { font-size: 11px }
+  .preview span { font-size: 12px; gap: 8px; margin-top: 12px }
   .stats .icon { display: none }
   .phases button { font-size: 14px }
   .phases button span { display: none }
@@ -354,27 +331,16 @@ footer .brand svg { width: 32px }
   .source::before { display: none }
   .source { padding-inline: 5px }
   #menu { width: 26px }
-  .hero-inner { display: flex; flex-direction: column }
-  .hero-content { position: static; order: -1; min-height: auto; padding: 44px 0 0 }
-  .copy { width: 100% }
+  .hero-content { grid-template-columns: 1fr; gap: 32px; padding-block: 44px 36px }
+  .preview { margin-right: 0 }
   .label { font-size: 10px; letter-spacing: .12em; gap: 10px }
   .label i { width: 19px; height: 11px; background: repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7.5px) }
   h1 { font-size: clamp(48px,14.4vw,89px); line-height: .94; margin-top: 20px }
   :lang(de) h1 { font-size: clamp(51px,16vw,92px) }
   .intro { font-size: 16px; max-width: 460px; margin-block: 19px 24px }
   .actions { gap: 10px }
-  .button { padding: 12px 14px; font-size: 14px; gap: 8px; min-height: 49px }
-  .actions .download { display: none }
-  .meta, .meta span { gap: 8px }
+  .button, .actions .button { padding: 12px 14px; font-size: 14px; gap: 8px; min-height: 49px }
   .meta { font-size: 12px; margin-top: 15px }
-  .gear { position: relative; width: 100%; height: clamp(290px,78vw,440px); margin-top: 10px }
-  .gear img, .gear img:not(:first-child) { width: 100%; object-fit: cover; object-position: 94% 50%; mask-image: none }
-  .gear img:first-child { width: 126%; max-width: none; right: 0; object-position: right center; top: 0; height: 100%; mask-image: none }
-  .gear::after { background: linear-gradient(#060708 0%,transparent 13%,transparent 62%,#060708 100%) }
-  .carousel { bottom: 15px; right: 20px; left: 20px }
-  .gear-zoom { margin: 0 auto 0 0 }
-  .counter { gap: 7px; margin-right: 8px }
-  .counter i { width: 54px }
   .stats dl { padding-block: 12px; grid-template-columns: repeat(2,1fr) }
   .stats dl div { padding: 12px 0; gap: 12px }
   .stats dl div:nth-child(odd) { border-left: none }
@@ -405,11 +371,6 @@ footer .brand svg { width: 32px }
   .screen { order: -1 }
   .selector button { padding-block: 14px }
   .selector button small { max-width: 52ch; margin-top: 7px }
-  .equipment { margin-top: 34px }
-  .equipment > div { gap: 7px }
-  .equipment span { padding: 6px 9px; font-size: 13px; background: linear-gradient(transparent 35%,#000e) }
-  .equipment .icon { display: none }
-  .equipment img { aspect-ratio: 1 }
   .sim-list { grid-template-columns: 1fr 1fr; gap: 6px }
   .sim-list button { padding: 9px 12px; font-size: 14px }
   .sim-info { grid-area: 6/1/7/3; margin-top: 8px; padding: 20px }
@@ -422,8 +383,6 @@ footer .brand svg { width: 32px }
   .steps p, .accordion p { font-size: 15px }
   .accordion summary { padding-block: 18px; gap: 8px }
   #tips .accordion p { margin-left: 33px }
-  .finish { background-position: center; background-image: linear-gradient(90deg,#0b0c0dfc,#0b0c0da8),url(media/rig.webp) }
-  .finish h2 { max-width: 100% }
   .links { gap: 16px }
   footer { flex-wrap: wrap; gap: 18px }
   footer .brand { width: 100% }
@@ -446,22 +405,16 @@ footer .brand svg { width: 32px }
   .actions .button { font-size: 12px; padding-inline: 8px }
   .meta { font-size: 11px }
   .meta, .meta span { gap: 6px }
-  .carousel { gap: 6px }
-  .counter i { width: 30px }
-  .gear-zoom { font-size: 12px; gap: 6px }
   .stats dt { font-size: 12px }
   .stats dl div:nth-child(even) { padding-left: 9% }
   .stats dl div dd { font-size: 31px }
   .phases button { font-size: 12px }
   .sim-list button { font-size: 13px }
-  .equipment span { font-size: 11px }
   .label { letter-spacing: .08em }
 }
 @media (max-width: 370px) {
   .wrap { width: calc(100% - 30px) }
   .tools { gap: 8px }
-  .counter i { width: 21px }
-  .counter { gap: 3px; margin-right: 2px }
   .stats dt { font-size: 11px }
   .stats dl div { gap: 6px }
   .stats dl div:nth-child(even) { padding-left: 6% }

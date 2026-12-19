@@ -18,12 +18,7 @@
   "intro": "Travaillez le freinage, le freinage dégressif et la remise des gaz avec SimGym. Utilisez votre pédalier ou une manette sans lancer le simulateur.",
   "download": "Télécharger pour Windows",
   "watch": "Essayer la démo",
-  "hardware": [
-    "Pédalier",
-    "Cockpit",
-    "Manette"
-  ],
-  "illustrations": "Illustrations du matériel",
+  "preview": "La courbe passe à l’orange là où le pilote a freiné trop fort.",
   "previous": "Image précédente",
   "next": "Image suivante",
   "zoom": "Afficher en grand",
@@ -50,12 +45,12 @@
   "galleryLead": "Six captures de l’application Windows avec des données simulées. Ouvrez une image pour examiner les détails.",
   "shots": [
     [
-      "Séance en direct",
-      "Suivez la consigne. La ligne blanche indique votre pression et passe à l’orange si vous sortez de la zone de tolérance."
-    ],
-    [
       "Catalogue d’exercices",
       "Choisissez un geste, filtrez par difficulté et ajoutez une variante à vos favoris."
+    ],
+    [
+      "Séance en direct",
+      "Suivez la consigne. La ligne blanche indique votre pression et passe à l’orange si vous sortez de la zone de tolérance."
     ],
     [
       "Étalonnage",
