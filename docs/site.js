@@ -162,11 +162,10 @@ function setupGallery() {
 const profiles = all(".sim-list button")
 for (const button of profiles) {
   button.onclick = () => {
-    profiles.forEach(b => b.setAttribute("aria-pressed", String(b === button)))
-    one(".sim-info h3").textContent = button.dataset.title
-    one(".sim-info b").textContent = button.dataset.peak + "%"
-    one(".sim-info p").textContent = button.dataset.tip
-    one(".scale").style.setProperty("--peak", button.dataset.peak + "%")
+    for (const option of profiles) {
+      option.setAttribute("aria-pressed", String(option === button))
+      document.getElementById(option.getAttribute("aria-controls")).hidden = option !== button
+    }
   }
 }
 setupDrill()

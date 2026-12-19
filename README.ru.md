@@ -1,6 +1,6 @@
-# SimGym 0.5.0 · бета 1
+# SimGym 0.5.1 · бета 1
 
-[Сайт](https://mr-lexus.github.io/SimGym/ru/) · [Демо упражнения](https://mr-lexus.github.io/SimGym/ru/#training) · [Галерея](https://mr-lexus.github.io/SimGym/ru/#gallery) · [Релиз и SHA-256](https://github.com/mr-lexus/SimGym/releases/tag/v0.5.0-beta.1) · [English](README.md)
+[Сайт](https://mr-lexus.github.io/SimGym/ru/) · [Демо упражнения](https://mr-lexus.github.io/SimGym/ru/#training) · [Галерея](https://mr-lexus.github.io/SimGym/ru/#gallery) · [Релиз и SHA-256](https://github.com/mr-lexus/SimGym/releases/tag/v0.5.1-beta.1) · [English](README.md)
 
 Локальный тренажёр педалей для Windows 10 и 11 x64. Десять профилей используют один каталог упражнений трёх уровней сложности. Для занятий достаточно контроллера и настроенных осей. Запускать симулятор или подключаться к интернету не требуется.
 
@@ -8,7 +8,7 @@ SimGym читает оси и кнопки через DirectInput и XInput. У�
 
 ## Первый запуск
 
-1. Запустите [установщик x64](https://github.com/mr-lexus/SimGym/releases/download/v0.5.0-beta.1/SimGym_0.5.0_x64-setup.exe) со встроенным установщиком WebView2. Язык установщика выбирается отдельно. Если WebView2 уже есть, можно запустить [simgym.exe](https://github.com/mr-lexus/SimGym/releases/download/v0.5.0-beta.1/simgym.exe) без установки. Оба файла беты без цифровой подписи.
+1. Запустите [установщик x64](https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/SimGym_0.5.1_x64-setup.exe) со встроенным установщиком WebView2. Язык установщика выбирается отдельно. Если WebView2 уже есть, можно запустить [simgym.exe](https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/simgym.exe) без установки. Оба файла беты без цифровой подписи.
 2. Выберите русский, английский, испанский, французский или немецкий язык. При обновлении приложение спросит язык один раз. Позже его можно сменить в верхней панели каталога.
 3. Закрепите оборудование. На стенде PXN подключите педали через базу. Дождитесь самопроверки руля. Во время автокалибровки не касайтесь руля. См. [руководство VD4, стр. 2](https://www.e-pxn.com/sites/pxn/files/product/manual/pxnvd4bundle-usermanual-260313.pdf#page=2).
 4. Если обе педали используют одну ось, перейдите к [калибровке общей оси](#общая-ось-педалей). Для раздельных осей в «Оборудование → Оси» выберите «Тормоз» и нажмите «Определить ось». Переместите только эту педаль. Можно выбрать ось вручную. Проверьте изменение поля «Сигнал».
@@ -53,22 +53,26 @@ SimGym читает оси и кнопки через DirectInput и XInput. У�
 
 ### Профили для сухой трассы
 
-Откройте «О профиле», чтобы прочитать пояснения и перейти к источнику. Источники описывают технику на конкретных машинах и трассах. Числа в [настройках SimGym](src-tauri/resources/simulators.json) задают учебные цели. Они не гарантируют лучшее время круга. SimGym читает только оси контроллера. Приложение не использует файлы игр или MoTeC, не вычисляет сцепление шин и не определяет срабатывание ABS или TC.
+**Пик тормоза** в подготовке показывает, до какого значения нужно нажать педаль в конкретном упражнении. **Максимум профиля** в разделе «О профиле» задаёт верхнюю учебную цель. Из 49 вариантов 13 достигают этого максимума, 32 используют меньший пик, а четыре требуют только газа.
 
-| Профиль | Пик тормоза и конец прямой | Степень сброса | Степень открытия газа | Основание для тренировки |
-| --- | ---: | ---: | ---: | --- |
-| Универсальный | 100% | 0,85 | 0,9 | SimGym · базовые упражнения |
-| ACC GT3 | 100% | 1 | 1 | [Popometer, Хунгароринг](https://berlin.popometer.io/p/track-guide-hungaroring) |
-| ACC GT4 | 90% | 0,9 | 0,95 | [Coach Dave Academy, BMW M4 GT4](https://coachdaveacademy.com/tutorials/under-the-hood-tips-and-tricks-to-driving-bmw-m4-gt4/) |
-| ACC GT2 | 95% | 1,1 | 1,25 | [Coach Dave Academy, Mercedes-AMG GT2](https://coachdaveacademy.com/tutorials/tips-and-tricks-to-driving-the-mercedes-amg-gt2/) |
-| iRacing GT3 | 70% | 1,15 | 1,05 | [Sambo Academy, торможение в iRacing](https://www.sambosetups.com/trail-braking-brake-release) |
-| iRacing GT4 | 80% | 0,95 | 1 | [Coach Dave Academy, Vantage GT4](https://coachdaveacademy.com/tutorials/iracing-aston-martin-gt4-guide-setups/) |
-| AC GT3 | 90% | 0,95 | 1,1 | [Track Titan, Assetto Corsa, Спа](https://app.tracktitan.io/track-guides/en/mclaren_mp412c_gt3-spa-assettoCorsa-Track-Guide/1) |
-| LMU LMGT3 | 85% | 1,05 | 1,15 | [Le Mans Ultimate, ABS в LMGT3](https://guide.lemansultimate.com/hc/en-gb/articles/13211078435983-ABS-Anti-Lock-Braking-System-for-LMGT3-Cars) |
-| LMU Hypercar | 95% → 70% | 1,2 | 1,15 | [Sim Racing Cockpit, Hypercar](https://simracingcockpit.gg/le-mans-ultimate-how-to-drive-the-lmgt3-and-hypercar/) |
-| LMU LMP2 ELMS | 95% → 75% | 1,15 | 1,1 | [Coach Dave Academy, Oreca 07 ELMS](https://coachdaveacademy.com/tutorials/lmu-oreca-07-lmp2-elms-the-inside-line/) |
+В [упражнении «С тормоза на газ»](https://mr-lexus.github.io/SimGym/ru/#profiles) пик составляет 65% от максимума профиля. При максимуме 70% получается **0,65 × 70% = 45,5%** откалиброванного сигнала тормоза. Цель газа во всех профилях остаётся равной 80%. Показания округляются до десятой доли процентного пункта.
 
-Ориентиры проверены 19 декабря 2026 года. Для iRacing GT3 выбран верх тренерского диапазона 65–70% из [рекомендаций Sambo Academy](https://www.sambosetups.com/trail-braking-brake-release). Остальные пики, длительности и коэффициенты кривых подобраны для упражнений. Они не являются опубликованными ограничениями движков.
+| Профиль | Максимум профиля | Пик в «С тормоза на газ» | Степень сброса | Степень открытия газа | Что описывает источник |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Универсальный | 100% | 65% | 0,85 | 0,9 | Базовые упражнения SimGym |
+| ACC GT3 | 100% | 65% | 1 | 1 | [Полное торможение в длинной зоне, Золдер](https://popometer.io/acc/setups/10195) |
+| ACC GT4 | 90% | 58,5% | 0,9 | 0,95 | [Сброс на BMW M4 GT4](https://coachdaveacademy.com/tutorials/under-the-hood-tips-and-tricks-to-driving-bmw-m4-gt4/) |
+| ACC GT2 | 95% | 61,8% | 1,1 | 1,25 | [Контроль газа на Mercedes-AMG GT2](https://coachdaveacademy.com/tutorials/tips-and-tricks-to-driving-the-mercedes-amg-gt2/) |
+| iRacing GT3 | 70% | 45,5% | 1,15 | 1,05 | [Тренерский ориентир для сухой трассы](https://www.sambosetups.com/trail-braking-brake-release) |
+| iRacing GT4 | 80% | 52% | 0,95 | 1 | [Загрузка передней оси на Vantage GT4](https://coachdaveacademy.com/tutorials/iracing-aston-martin-gt4-guide-setups/) |
+| AC GT3 | 90% | 58,5% | 0,95 | 1,1 | [Выход на газ в Спа на McLaren MP4-12C GT3](https://app.tracktitan.io/blogs/en/mclaren_mp412c_gt3-spa-assettoCorsa-Lap-Analysis) |
+| LMU LMGT3 | 85% | 55,3% | 1,05 | 1,15 | [Порог срабатывания ABS](https://guide.lemansultimate.com/hc/en-gb/articles/13211078435983-ABS-Anti-Lock-Braking-System-for-LMGT3-Cars) |
+| LMU Hypercar | 95% | 61,8% | 1,2 | 1,15 | [Снижение усилия при потере прижимной силы](https://simracingcockpit.gg/le-mans-ultimate-how-to-drive-the-lmgt3-and-hypercar/) |
+| LMU LMP2 ELMS | 95% | 61,8% | 1,15 | 1,1 | [Сброс на Oreca 07 ELMS без ABS](https://coachdaveacademy.com/tutorials/lmu-oreca-07-lmp2-elms-the-inside-line/) |
+
+Сверка от 20 декабря 2026 года охватывает все [профили SimGym](src-tauri/resources/simulators.json). В ACC GT3 рекомендация о полном нажатии относится к длинной зоне торможения до начала поворота руля. Для iRacing GT3 выбран верх тренерского диапазона 65–70% на сухой трассе. Остальные максимумы, длительности и коэффициенты кривых подобраны для тренировки. Подтверждения единого оптимального процента для каждого класса в опубликованных материалах нет.
+
+Процент относится к сигналу педали после калибровки. [Настройка Brake Force Factor в iRacing](https://support.iracing.com/support/solutions/articles/31000133335) меняет отклик на этот сигнал. [Тормозные цилиндры и колодки](https://s100.iracing.com/wp-content/uploads/2024/04/Ferrari-296-GT3-V3.pdf#page=14) влияют на торможение конкретной машины. SimGym не читает телеметрию игры и не определяет срабатывание ABS или TC.
 
 [Расчёт целей](src-tauri/src/simulator.rs) сохраняет исходные кривые 32 базовых вариантов на вкладке «Универсальный» и 17 вариантов на вкладке ACC GT3. При переносе в другой профиль уровни тормоза умножаются на отношение пиков. Так, 35% становятся 24,5% в iRacing GT3. Для сброса тормоза и набора газа относительное усилие внутри каждой фазы возводится в степень, равную отношению коэффициентов профилей. Для газа сохраняются начальный и конечный уровни.
 

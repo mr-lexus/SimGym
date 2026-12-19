@@ -70,8 +70,9 @@
     ]
   ],
   "profileTitle": "Un exercice, plusieurs consignes",
-  "profileLead": "Choisissez un profil pour voir son pic de freinage. Ces repères servent à travailler sur piste sèche. La pression idéale varie selon la voiture et le virage.",
-  "peak": "Pic de freinage visé",
+  "profileLead": "Dans « {drill} », le pic de freinage atteint {fraction} du maximum du profil. Choisissez un profil pour comparer les cibles.",
+  "peak": "Pic de l’exercice",
+  "profileNote": "Les pourcentages indiquent le signal de freinage après étalonnage. SimGym fixe les maximums pour l’entraînement. En jeu, le pic dépend de la voiture, de la vitesse, des réglages et du virage. Le signal seul ne permet pas de détecter le déclenchement de l’ABS.",
   "profiles": "Profils de simulation",
   "advice": "Conseils pratiques",
   "tipsTitle": "Profitez de chaque essai",

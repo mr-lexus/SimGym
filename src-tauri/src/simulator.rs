@@ -12,6 +12,8 @@ pub struct SimulatorProfile {
     pub peak: f64,
     release: f64,
     throttle: f64,
+    // Only archived steering exercises use this release point.
+    #[serde(skip_serializing)]
     straight: Option<f64>,
     tip: String,
     evidence: String,

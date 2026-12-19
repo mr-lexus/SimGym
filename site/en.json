@@ -70,8 +70,9 @@
     ]
   ],
   "profileTitle": "Same drill, different targets",
-  "profileLead": "Choose a profile to see its peak brake target. These are practice settings for a dry track. Actual braking points and grip vary by car and corner.",
-  "peak": "Peak brake target",
+  "profileLead": "In “{drill}” the brake target reaches {fraction} of the profile maximum. Select a profile to compare targets.",
+  "peak": "Drill peak",
+  "profileNote": "Percentages measure calibrated brake input. SimGym sets the maxima for practice. In the sim, the best input depends on the car, speed, setup and corner. Pedal input alone cannot tell you when ABS engages.",
   "profiles": "Simulator profiles",
   "advice": "Practice notes",
   "tipsTitle": "Make each run count",

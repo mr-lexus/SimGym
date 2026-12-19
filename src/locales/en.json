@@ -191,11 +191,10 @@
   "resumeWarmup": "Resume warm-up",
   "startWarmup": "Start warm-up",
   "simProfile": "Simulator profile",
-  "peak": "Peak",
   "aboutProfile": "About profile",
   "dryTarget": "Training target · dry track · v",
-  "straightPeak": "Straight-line peak",
-  "disclaimer": ". Percentages and curves are training targets. In the sim they vary by car and corner. SimGym does not measure ABS or TC.",
+  "profilePeak": "Profile maximum",
+  "disclaimer": "Percentages refer to calibrated brake input. Each drill sets its own target. In the sim, the peak depends on the car, setup and corner. SimGym does not detect ABS or TC.",
   "withHints": "With cues",
   "noHints": "No cues",
   "phase": "Phase",
@@ -950,8 +949,8 @@
     },
     "acc-gt3": {
       "tip": "Reach peak pressure quickly under heavy braking. Ease off smoothly on corner entry.",
-      "evidence": "At the Hungaroring, trail braking duration varies greatly by corner. Finish releasing early in fast combinations.",
-      "source": "Popometer · Hungaroring"
+      "evidence": "For the McLaren 720S GT3 Evo at Zolder, Nils Naujoks recommends full input only in long braking zones, easing off as steering begins.",
+      "source": "Popometer · Zolder"
     },
     "acc-gt4": {
       "tip": "Transfer load smoothly. Carry speed into the corner and avoid an abrupt release.",
@@ -965,7 +964,7 @@
     },
     "iracing-gt3": {
       "tip": "Reach the target quickly without overshooting. Start releasing before turn-in.",
-      "evidence": "The dry-track coaching range is 65–70%. SimGym uses its upper end. The optimum varies by car and corner.",
+      "evidence": "Sambo Academy suggests 65–70% for dry conditions. SimGym uses the upper end of this coaching range as the profile maximum.",
       "source": "Sambo Academy · braking in iRacing"
     },
     "iracing-gt4": {
@@ -975,7 +974,7 @@
     },
     "ac-gt3": {
       "tip": "Build brake pressure decisively. Release smoothly in the corner and apply throttle gradually.",
-      "evidence": "At Spa’s first corner in the McLaren MP4-12C GT3, progressive braking, trail braking and smooth throttle application matter.",
+      "evidence": "In Track Titan’s McLaren MP4-12C GT3 comparison at Spa, braking later delayed the return to throttle. Compare exit speeds.",
       "source": "Track Titan · Assetto Corsa, Spa"
     },
     "lmu-lmgt3": {

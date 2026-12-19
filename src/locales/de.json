@@ -191,11 +191,10 @@
   "resumeWarmup": "Aufwärmen fortsetzen",
   "startWarmup": "Aufwärmen starten",
   "simProfile": "Simulatorprofil",
-  "peak": "Spitze",
   "aboutProfile": "Zum Profil",
   "dryTarget": "Trainingsziel · trockene Strecke · v",
-  "straightPeak": "Spitze auf der Geraden",
-  "disclaimer": ". Prozentwerte und Kurven dienen dem Training. Im Spiel hängen sie von Fahrzeug und Kurve ab. SimGym misst weder ABS noch TC.",
+  "profilePeak": "Profilmaximum",
+  "disclaimer": "Die Prozentwerte beziehen sich auf das kalibrierte Bremssignal. Jede Übung hat ihr eigenes Ziel. In der Simulation hängt die Spitze von Auto, Setup und Kurve ab. SimGym erkennt weder ABS- noch TC-Eingriffe.",
   "withHints": "Mit Hinweisen",
   "noHints": "Ohne Hinweise",
   "phase": "Phase",
@@ -950,8 +949,8 @@
     },
     "acc-gt3": {
       "tip": "Beim starken Bremsen schnell die Spitze erreichen. Am Kurveneingang sanft lösen.",
-      "evidence": "Am Hungaroring variiert die Dauer des Trail-Brakings je nach Kurve stark. In schnellen Kombinationen früh fertig lösen.",
-      "source": "Popometer · Hungaroring"
+      "evidence": "Für den McLaren 720S GT3 Evo in Zolder empfiehlt Nils Naujoks, nur in langen Bremszonen voll zu bremsen und beim Einlenken zu lösen.",
+      "source": "Popometer · Zolder"
     },
     "acc-gt4": {
       "tip": "Last sanft verlagern. Geschwindigkeit am Eingang halten und abruptes Lösen vermeiden.",
@@ -965,7 +964,7 @@
     },
     "iracing-gt3": {
       "tip": "Ziel schnell und ohne Überschwingen erreichen. Vor dem Einlenken mit dem Lösen beginnen.",
-      "evidence": "Der Trainingsbereich auf trockener Strecke liegt bei 65–70 %. SimGym nutzt die Obergrenze. Der Wert kann je nach Fahrzeug und Kurve abweichen.",
+      "evidence": "Sambo Academy empfiehlt auf trockener Strecke 65–70 %. SimGym verwendet die Obergrenze als Profilmaximum.",
       "source": "Sambo Academy · Bremsen in iRacing"
     },
     "iracing-gt4": {
@@ -975,7 +974,7 @@
     },
     "ac-gt3": {
       "tip": "Druck entschlossen aufbauen. In der Kurve sanft lösen und allmählich Gas geben.",
-      "evidence": "In der ersten Kurve von Spa sind beim McLaren MP4-12C GT3 progressives Bremsen, Trail-Braking und sanftes Gasgeben wichtig.",
+      "evidence": "Im Vergleich von Track Titan in Spa verzögerte späteres Bremsen beim McLaren MP4-12C GT3 das erneute Gasgeben. Vergleiche die Geschwindigkeit am Kurvenausgang.",
       "source": "Track Titan · Assetto Corsa, Spa"
     },
     "lmu-lmgt3": {

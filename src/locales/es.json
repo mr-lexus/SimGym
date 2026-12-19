@@ -191,11 +191,10 @@
   "resumeWarmup": "Continuar calentamiento",
   "startWarmup": "Iniciar calentamiento",
   "simProfile": "Perfil de simulador",
-  "peak": "Pico",
   "aboutProfile": "Ver perfil",
   "dryTarget": "Objetivo · pista seca · v",
-  "straightPeak": "Pico en recta",
-  "disclaimer": ". Los porcentajes y curvas son orientativos. En el simulador dependen del coche y la curva. SimGym no mide el ABS ni el TC.",
+  "profilePeak": "Máximo del perfil",
+  "disclaimer": "Los porcentajes indican la señal del freno calibrado. Cada ejercicio tiene su propio objetivo. En pista, el pico depende del coche, los ajustes y la curva. SimGym no detecta el ABS ni el TC.",
   "withHints": "Con ayudas",
   "noHints": "Sin ayudas",
   "phase": "Fase",
@@ -950,8 +949,8 @@
     },
     "acc-gt3": {
       "tip": "Al frenar fuerte, llega pronto al pico. Suelta con suavidad al entrar en curva.",
-      "evidence": "En Hungaroring la duración de la frenada regresiva cambia mucho según la curva. Termina de soltar antes en las enlazadas rápidas.",
-      "source": "Popometer · Hungaroring"
+      "evidence": "Para el McLaren 720S GT3 Evo en Zolder, Nils Naujoks aconseja frenar al 100 % solo en frenadas largas y empezar a soltar al girar el volante.",
+      "source": "Popometer · Zolder"
     },
     "acc-gt4": {
       "tip": "Transfiere el peso con suavidad. Conserva velocidad en la entrada y evita soltar de golpe.",
@@ -965,7 +964,7 @@
     },
     "iracing-gt3": {
       "tip": "Llega rápido al objetivo sin pasarte. Empieza a soltar antes de girar.",
-      "evidence": "En seco se recomienda practicar al 65–70 %. SimGym usa el extremo superior. El valor varía según el coche y la curva.",
+      "evidence": "Sambo Academy propone un 65–70 % en seco. SimGym toma el extremo superior de ese intervalo como máximo del perfil.",
       "source": "Sambo Academy · frenada en iRacing"
     },
     "iracing-gt4": {
@@ -975,7 +974,7 @@
     },
     "ac-gt3": {
       "tip": "Frena con decisión. Suelta con suavidad en curva y acelera progresivamente.",
-      "evidence": "En la primera curva de Spa con el McLaren MP4-12C GT3 importan la frenada progresiva, el trail braking y el gas suave.",
+      "evidence": "En la comparativa de Track Titan con el McLaren MP4-12C GT3 en Spa, frenar más tarde retrasó la aceleración. Compara la velocidad de salida.",
       "source": "Track Titan · Assetto Corsa, Spa"
     },
     "lmu-lmgt3": {

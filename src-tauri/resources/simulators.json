@@ -12,7 +12,7 @@
     "evidence": "Базовый профиль SimGym для упражнений без привязки к машине. Весь ход педали доступен в каждом профиле.",
     "source": "SimGym · базовые упражнения",
     "url": null,
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   },
   {
     "id": "acc-gt3",
@@ -24,10 +24,10 @@
     "throttle": 1,
     "straight": null,
     "tip": "В зоне сильного торможения быстро выйдите на пик. Снижайте давление плавно при входе в поворот.",
-    "evidence": "На Хунгароринге длительность трейла сильно меняется от поворота к повороту. В быстрых связках рано завершайте торможение.",
-    "source": "Popometer · Хунгароринг",
-    "url": "https://berlin.popometer.io/p/track-guide-hungaroring",
-    "checked": "2026-12-19"
+    "evidence": "В Золдере на McLaren 720S GT3 Evo Нильс Науйокс советует нажимать тормоз на 100% только в длинных зонах торможения и снижать усилие с началом поворота руля.",
+    "source": "Popometer · Золдер",
+    "url": "https://popometer.io/acc/setups/10195",
+    "checked": "2026-12-20"
   },
   {
     "id": "acc-gt4",
@@ -42,7 +42,7 @@
     "evidence": "На BMW M4 GT4 поведение при отпускании тормоза зависит от баланса и настройки дифференциала. Тренируйте плавное снятие нагрузки.",
     "source": "Coach Dave Academy · BMW M4 GT4",
     "url": "https://coachdaveacademy.com/tutorials/under-the-hood-tips-and-tricks-to-driving-bmw-m4-gt4/",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   },
   {
     "id": "acc-gt2",
@@ -57,7 +57,7 @@
     "evidence": "Высокий крутящий момент Mercedes-AMG GT2 требует точной работы газом на первых метрах разгона.",
     "source": "Coach Dave Academy · Mercedes-AMG GT2",
     "url": "https://coachdaveacademy.com/tutorials/tips-and-tricks-to-driving-the-mercedes-amg-gt2/",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   },
   {
     "id": "iracing-gt3",
@@ -69,10 +69,10 @@
     "throttle": 1.05,
     "straight": null,
     "tip": "Быстро наберите целевое усилие без перелёта. Начните отпускать тормоз до входа в поворот.",
-    "evidence": "Тренерский ориентир для сухой трассы — 65–70% нажатия. В SimGym выбран верх этого диапазона. Для отдельной машины и поворота он может отличаться.",
+    "evidence": "Для сухой трассы Sambo Academy предлагает ориентир 65–70%. В SimGym верхняя граница этого диапазона задаёт максимум профиля.",
     "source": "Sambo Academy · торможение в iRacing",
     "url": "https://www.sambosetups.com/trail-braking-brake-release",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   },
   {
     "id": "iracing-gt4",
@@ -87,7 +87,7 @@
     "evidence": "На примере Aston Martin Vantage GT4 тренеры рекомендуют использовать трейл для контроля загрузки передней оси.",
     "source": "Coach Dave Academy · Vantage GT4",
     "url": "https://coachdaveacademy.com/tutorials/iracing-aston-martin-gt4-guide-setups/",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   },
   {
     "id": "ac-gt3",
@@ -99,10 +99,10 @@
     "throttle": 1.1,
     "straight": null,
     "tip": "Наращивайте тормоз уверенно. Плавно снимите усилие в повороте и постепенно откройте газ.",
-    "evidence": "В первом повороте Спа на McLaren MP4-12C GT3 важны прогрессивное торможение, трейл и плавная подача газа.",
+    "evidence": "В разборе круга McLaren MP4-12C GT3 в Спа более позднее замедление задержало выход на газ. Сравните скорость на выходе из поворота.",
     "source": "Track Titan · Assetto Corsa, Спа",
-    "url": "https://app.tracktitan.io/track-guides/en/mclaren_mp412c_gt3-spa-assettoCorsa-Track-Guide/1",
-    "checked": "2026-12-19"
+    "url": "https://app.tracktitan.io/blogs/en/mclaren_mp412c_gt3-spa-assettoCorsa-Lap-Analysis",
+    "checked": "2026-12-20"
   },
   {
     "id": "lmu-lmgt3",
@@ -117,7 +117,7 @@
     "evidence": "Разработчики рекомендуют держаться у порога ABS. Положение педали в этой точке зависит от автомобиля и настроек.",
     "source": "Le Mans Ultimate · ABS в LMGT3",
     "url": "https://guide.lemansultimate.com/hc/en-gb/articles/13211078435983-ABS-Anti-Lock-Braking-System-for-LMGT3-Cars",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   },
   {
     "id": "lmu-hypercar",
@@ -132,7 +132,7 @@
     "evidence": "При высокой скорости прижимная сила помогает интенсивно тормозить. По мере замедления уменьшайте давление, чтобы избежать блокировки.",
     "source": "Sim Racing Cockpit · Hypercar",
     "url": "https://simracingcockpit.gg/le-mans-ultimate-how-to-drive-the-lmgt3-and-hypercar/",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   },
   {
     "id": "lmu-lmp2",
@@ -147,6 +147,6 @@
     "evidence": "У Oreca 07 ELMS нет штатной ABS. При снижении прижимной силы особенно важно вовремя начать сброс.",
     "source": "Coach Dave Academy · Oreca 07 ELMS",
     "url": "https://coachdaveacademy.com/tutorials/lmu-oreca-07-lmp2-elms-the-inside-line/",
-    "checked": "2026-12-19"
+    "checked": "2026-12-20"
   }
 ]

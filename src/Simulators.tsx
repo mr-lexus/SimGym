@@ -65,10 +65,7 @@ export function SimulatorTabs({ sim, simulators, changeCatalog }: Simulation) {
         </div>
         <button className="sim-about" aria-expanded={info} onClick={() => setInfo(!info)}>
           <Icon name="target" size={18} />
-          <span>
-            {tr.peak} {tr.percent(sim.peak / 100)}
-            <small>{tr.aboutProfile}</small>
-          </span>
+          {tr.aboutProfile}
           <i>{info ? "−" : "+"}</i>
         </button>
       </div>
@@ -88,9 +85,7 @@ export function SimulatorTabs({ sim, simulators, changeCatalog }: Simulation) {
               {sim.version}
             </strong>
             <p>
-              {tr.straightPeak} {tr.percent(sim.peak / 100)}
-              {sim.straight != null ? " → " + tr.percent(sim.straight / 100) : ""}
-              {tr.disclaimer}
+              <b>{tr.profilePeak} {tr.percent(sim.peak / 100)}.</b> {tr.disclaimer}
             </p>
             <small>
               {sim.url ? (

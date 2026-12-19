@@ -70,8 +70,9 @@
     ]
   ],
   "profileTitle": "Un ejercicio, distintas metas",
-  "profileLead": "Elige un perfil para ver su pico de frenada. Son referencias para entrenar en seco. La presión óptima depende del coche y de la curva.",
-  "peak": "Pico de frenada objetivo",
+  "profileLead": "En «{drill}», el pico de frenada es el {fraction} del máximo del perfil. Elige un perfil para comparar los objetivos.",
+  "peak": "Pico del ejercicio",
+  "profileNote": "Los porcentajes indican la señal del freno calibrado. SimGym fija los máximos para entrenar. En el simulador, el pico depende del coche, la velocidad, los ajustes y la curva. La señal por sí sola no indica cuándo se activa el ABS.",
   "profiles": "Perfiles de simulador",
   "advice": "Consejos de práctica",
   "tipsTitle": "Aprovecha cada intento",

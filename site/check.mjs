@@ -1,10 +1,14 @@
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
+import { readFileSync } from "node:fs"
 import { chromium } from "playwright"
 import { fileURLToPath } from "node:url"
 
 const base = "https://mr-lexus.github.io/SimGym/"
 const live = process.argv.includes("--live")
+const profiles = JSON.parse(readFileSync("src-tauri/resources/simulators.json", "utf8"))
+const {version} = JSON.parse(readFileSync("package.json", "utf8"))
+const release = "https://github.com/mr-lexus/SimGym/releases/download/v" + version + "-beta.1/"
 execFileSync(process.execPath, ["site/build.mjs", "--check"], { stdio: "inherit" })
 const browser = await chromium.launch({ channel: "chrome" })
 const languages = ["en","ru","es","fr","de"]
@@ -35,6 +39,8 @@ async function check(language) {
     assert.equal(await get(".language a").count(), 5)
     assert.equal(await get("#faq details").count(), 6)
     assert.equal(await get(".sim-list button").count(), 10)
+    assert.equal(await get(".hero .primary").getAttribute("href"), release + "SimGym_" + version + "_x64-setup.exe")
+    assert.equal(await get(".finish .links a").first().getAttribute("href"), release + "simgym.exe")
     const screens = ["library","training","setup","compare","results","progress"]
     const images = await get(".thumbs img").evaluateAll(items => items.map(img => img.src))
     assert.deepEqual(images, screens.map(name => base + "media/" + language + "/" + name + ".png"))
@@ -92,8 +98,19 @@ async function check(language) {
     assert.equal(await get(".stage img").getAttribute("src"), images.at(-1))
     await page.keyboard.press("Escape")
     assert.equal(await get("dialog").isVisible(), false)
-    await click('.sim-list [data-title="iRacing GT3"]')
-    assert.equal(await get(".sim-info b").innerText(), "70%")
+    const percent = new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 1 }).format
+    const lead = await get("#profiles .heading > p").textContent()
+    assert.ok(lead.includes(await get("#training h2").textContent()) && lead.includes(percent(0.65)))
+    for (const profile of profiles) {
+      const option = get('[aria-controls="profile-' + profile.id + '"]')
+      await option.click()
+      const panel = get(".sim-info article:visible")
+      assert.equal(await panel.getAttribute("id"), "profile-" + profile.id)
+      const expected = percent(profile.peak * 65 / 10000)
+      assert.equal(await option.locator("b").textContent(), expected)
+      assert.deepEqual(await panel.locator("dd").allTextContents(), [expected, percent(profile.peak / 100)])
+      if (profile.url) assert.equal(await panel.locator("a").getAttribute("href"), profile.url)
+    }
     await click("#faq details:last-child summary")
     assert.equal(await get("#faq details:last-child p").isVisible(), true)
     await page.setViewportSize({width:1440,height:900})

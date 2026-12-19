@@ -1,9 +1,11 @@
 import { execFileSync } from "node:child_process"
+import assert from "node:assert/strict"
 import { mkdir } from "node:fs/promises"
 import { chromium } from "playwright"
 import { createServer } from "vite"
 
 const data = execFileSync("cargo", ["run", "--quiet", "--locked", "--manifest-path", "src-tauri/Cargo.toml", "--example", "gallery"], { maxBuffer: 8e6 })
+const { profiles, catalogs, options } = JSON.parse(data)
 const server = await createServer({
   server: { host: "127.0.0.1", port: 1421, strictPort: false, hmr: false },
   plugins: [{
@@ -46,6 +48,22 @@ try {
     await page.waitForSelector('[data-sim="acc-gt3"][aria-pressed=true]')
     await click(".compare-pick button")
     await shot("compare", ".compare-key")
+    await click(".compare-pick button")
+    const percent = new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 1 }).format
+    await click(".sim-about")
+    for (const { id, peak } of profiles) {
+      const tab = '[data-sim="' + id + '"]'
+      await click(tab)
+      await page.waitForSelector(tab + '[aria-pressed=true]')
+      const drill = catalogs[id].find(ex => ex.id === options.profile)
+      // Check the graph-derived peak against the target in the Rust drill instructions.
+      const target = percent(drill.label_values.b65)
+      assert.equal(await page.locator(".peak-stats .need-brake b").textContent(), target)
+      assert.ok((await page.locator(".prep-top p").textContent()).includes(target))
+      const maximum = await page.locator(".sim-info b").textContent()
+      assert.ok(maximum.endsWith(percent(peak / 100) + ".") && !maximum.includes("→"))
+    }
+    await click(".sim-about")
     await click("header .brand")
     await click('[data-sim="universal"]')
     await page.waitForSelector('[data-sim="universal"][aria-pressed=true]')

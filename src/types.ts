@@ -22,7 +22,6 @@ export type SimulatorProfile = {
   peak: number
   release: number
   throttle: number
-  straight: number | null
   tip: string
   evidence: string
   source: string

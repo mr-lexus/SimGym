@@ -16,6 +16,8 @@ const asset = repo + "/releases/download/" + tag + "/"
 const setup = asset + "SimGym_" + version + "_x64-setup.exe"
 const drill = (await json("src-tauri/resources/exercises.json")).find(item => item.id === "switch-clean")
 const profiles = await json("src-tauri/resources/simulators.json")
+const brakePeak = Math.max(...drill.phases.filter(p => p.pedal === "brake").flatMap(p => p.curve.map(([,y]) => y)))
+const referencePeak = profiles.find(p => p.id === "universal").peak
 const screenIds = ["library", "training", "setup", "compare", "results", "progress"]
 const trainingIndex = screenIds.indexOf("training")
 const sections = ["training", "gallery", "profiles", "start", "faq"]
@@ -61,6 +63,18 @@ function page(lang,t,app) {
   const url = base + folder(lang)
   const drillLabel = app.exercises[drill.id]
   const number = new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format
+  const percent = new Intl.NumberFormat(lang, { style: "percent", maximumFractionDigits: 1 }).format
+  const profileLead = t.profileLead.replace("{drill}", drillLabel.name).replace("{fraction}", percent(brakePeak))
+  const targets = profiles.map(p => {
+    // Same brake scaling as SimulatorProfile::adapt, rounded as in the app.
+    const value = brakePeak * (p.peak / referencePeak)
+    return {
+      ...p, ...app.simulators[p.id],
+      title: p.id === "universal" ? app.universal : p.game + " " + p.name,
+      target: Math.round((value + Number.EPSILON) * 1000) / 1000,
+      selected: p.id === "acc-gt3",
+    }
+  })
   const label = (n,title) => `<p class="label"><i aria-hidden="true"></i>${n ? pad(n) + " &nbsp;/&nbsp; " : ""}${title}</p>`
   const download = `<a class="button primary" href="${setup}">${icon("windows")}${t.download}${icon("download")}</a>`
   const meta = `<div class="meta"><a href="${release}">${tag}</a><span>Windows 10 / 11 · x64</span><span>285 MiB</span></div>`
@@ -163,16 +177,23 @@ function page(lang,t,app) {
     </div></section>
 
     <section id="profiles" class="wrap block">
-      <div class="heading"><div>${label(3,t.profiles)}<h2>${t.profileTitle}</h2></div><p>${t.profileLead}</p></div>
+      <div class="heading"><div>${label(3,t.profiles)}<h2>${t.profileTitle}</h2></div><p>${profileLead}</p></div>
       <div class="sim-list">
-        ${profiles.map((p,i)=>{
-          const name = i ? p.game + " " + p.name : app.universal
-          return `<button aria-pressed="${i===1}" data-tip="${app.simulators[p.id].tip}" data-peak="${p.peak}" data-title="${name}"><span>${name}</span><b>${p.peak}%</b></button>`
-        }).join("\n        ")}
+        ${targets.map(p => `<button aria-pressed="${p.selected}" aria-controls="profile-${p.id}"><span>${p.title}</span><b>${percent(p.target)}</b></button>`).join("\n        ")}
         <div class="sim-info" aria-live="polite">
-          <h3>ACC GT3</h3><span>${t.peak}</span><b>100%</b><div class="scale"></div><p>${app.simulators["acc-gt3"].tip}</p>
+          ${targets.map(p => `<article id="profile-${p.id}"${p.selected ? "" : " hidden"}>
+            <h3>${p.title}</h3>
+            <dl>
+              <div><dt>${t.peak}</dt><dd>${percent(p.target)}</dd></div>
+              <div><dt>${app.profilePeak}</dt><dd>${percent(p.peak / 100)}</dd></div>
+            </dl>
+            <div class="scale" style="--peak:${Math.round(p.target * 1000) / 10}%"></div>
+            <p>${p.evidence}</p>
+            <a href="${p.url ?? repo + "/blob/" + tag + "/src-tauri/resources/exercises.json"}">${p.source} ${icon("external")}</a>
+          </article>`).join("\n          ")}
         </div>
       </div>
+      <p class="profile-note">${t.profileNote}</p>
     </section>
 
     <section id="tips" class="shade"><div class="wrap block split">

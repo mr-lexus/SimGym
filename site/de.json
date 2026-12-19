@@ -70,8 +70,9 @@
     ]
   ],
   "profileTitle": "Eine Übung, mehrere Zielkurven",
-  "profileLead": "Wähle ein Profil, um den Zielwert für den maximalen Bremsdruck zu sehen. Die Werte dienen dem Training auf trockener Strecke. Der ideale Druck hängt von Fahrzeug und Kurve ab.",
-  "peak": "Zielwert für die Bremsspitze",
+  "profileLead": "Bei „{drill}“ beträgt die Bremsspitze {fraction} des Profilmaximums. Wähle ein Profil, um die Ziele zu vergleichen.",
+  "peak": "Übungsspitze",
+  "profileNote": "Die Prozentwerte beziehen sich auf das kalibrierte Bremssignal. SimGym legt die Maximalwerte zum Üben fest. Im Spiel hängt die Spitze von Auto, Geschwindigkeit, Setup und Kurve ab. Allein am Pedalsignal lässt sich ein ABS-Eingriff nicht erkennen.",
   "profiles": "Simulationsprofile",
   "advice": "Praxistipps",
   "tipsTitle": "Lerne aus jedem Versuch",

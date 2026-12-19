@@ -40,8 +40,8 @@ fn main() {
     }
     assert_eq!(run.summary.completed, 10);
     let mut catalogs = serde_json::Map::new();
-    for id in ["universal", "acc-gt3", "iracing-gt3"] {
-        catalogs.insert(id.into(), json!(pedal_catalog(id).unwrap()));
+    for sim in PROFILES.iter() {
+        catalogs.insert(sim.id.clone(), json!(pedal_catalog(&sim.id).unwrap()));
     }
     let data = json!({
         "profiles": *PROFILES, "catalogs": catalogs, "options": run.options,

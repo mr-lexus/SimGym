@@ -1,4 +1,4 @@
-SimGym 0.5.0 | Third-party software notices
+SimGym 0.5.1 | Third-party software notices
 
 Windows build and frontend dependencies. Source archives for each Rust package are linked below.
 Microsoft Edge WebView2 Runtime is a separate Microsoft component distributed with the installer.

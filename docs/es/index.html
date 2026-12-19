@@ -23,8 +23,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/roboto-condensed-latin.woff2">
-  <link rel="stylesheet" href="../style.css?v=ddba74d481">
-  <script defer src="../site.js?v=bb60dca0e0"></script>
+  <link rel="stylesheet" href="../style.css?v=b8f6862ead">
+  <script defer src="../site.js?v=0fb429df3c"></script>
 </head>
 <body id="top">
   <a class="skip" href="#training">Ir al entrenamiento</a>
@@ -49,8 +49,8 @@
           <p class="label"><i aria-hidden="true"></i>Entrenador de pedales para simracing</p>
           <h1>Domina los<br><em>pedales.</em></h1>
           <p class="intro">Practica la frenada, el trail braking y el control del acelerador con SimGym. Usa tus pedales o un mando sin abrir el simulador.</p>
-          <div class="actions"><a class="button primary" href="https://github.com/mr-lexus/SimGym/releases/download/v0.5.0-beta.1/SimGym_0.5.0_x64-setup.exe"><svg class="icon windows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></svg>Descargar para Windows<svg class="icon download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a href="#training" class="button outline" id="try"><svg class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m7 4 13 8-13 8z"/></svg>Probar la demo</a></div>
-          <div class="meta"><a href="https://github.com/mr-lexus/SimGym/releases/tag/v0.5.0-beta.1">v0.5.0-beta.1</a><span>Windows 10 / 11 · x64</span><span>285 MiB</span></div>
+          <div class="actions"><a class="button primary" href="https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/SimGym_0.5.1_x64-setup.exe"><svg class="icon windows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></svg>Descargar para Windows<svg class="icon download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a href="#training" class="button outline" id="try"><svg class="icon play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="m7 4 13 8-13 8z"/></svg>Probar la demo</a></div>
+          <div class="meta"><a href="https://github.com/mr-lexus/SimGym/releases/tag/v0.5.1-beta.1">v0.5.1-beta.1</a><span>Windows 10 / 11 · x64</span><span>285 MiB</span></div>
         </div>
         <button class="preview" data-screen="1" aria-label="Ver a tamaño completo · Del freno al gas" aria-describedby="hint" aria-haspopup="dialog">
           <img width="1440" height="900" fetchpriority="high" src="../media/es/training.png" alt="Del freno al gas">
@@ -108,22 +108,122 @@
     </div></section>
 
     <section id="profiles" class="wrap block">
-      <div class="heading"><div><p class="label"><i aria-hidden="true"></i>03 &nbsp;/&nbsp; Perfiles de simulador</p><h2>Un ejercicio, distintas metas</h2></div><p>Elige un perfil para ver su pico de frenada. Son referencias para entrenar en seco. La presión óptima depende del coche y de la curva.</p></div>
+      <div class="heading"><div><p class="label"><i aria-hidden="true"></i>03 &nbsp;/&nbsp; Perfiles de simulador</p><h2>Un ejercicio, distintas metas</h2></div><p>En «Del freno al gas», el pico de frenada es el 65 % del máximo del perfil. Elige un perfil para comparar los objetivos.</p></div>
       <div class="sim-list">
-        <button aria-pressed="false" data-tip="Practica movimientos suaves y una transición limpia del freno al acelerador." data-peak="100" data-title="Universal"><span>Universal</span><b>100%</b></button>
-        <button aria-pressed="true" data-tip="Al frenar fuerte, llega pronto al pico. Suelta con suavidad al entrar en curva." data-peak="100" data-title="ACC GT3"><span>ACC GT3</span><b>100%</b></button>
-        <button aria-pressed="false" data-tip="Transfiere el peso con suavidad. Conserva velocidad en la entrada y evita soltar de golpe." data-peak="90" data-title="ACC GT4"><span>ACC GT4</span><b>90%</b></button>
-        <button aria-pressed="false" data-tip="Quita la mayor parte del freno antes de girar. Dosifica el gas a la salida." data-peak="95" data-title="ACC GT2"><span>ACC GT2</span><b>95%</b></button>
-        <button aria-pressed="false" data-tip="Llega rápido al objetivo sin pasarte. Empieza a soltar antes de girar." data-peak="70" data-title="iRacing GT3"><span>iRacing GT3</span><b>70%</b></button>
-        <button aria-pressed="false" data-tip="Carga suavemente las ruedas delanteras. Suelta progresivamente al entrar en curva." data-peak="80" data-title="iRacing GT4"><span>iRacing GT4</span><b>80%</b></button>
-        <button aria-pressed="false" data-tip="Frena con decisión. Suelta con suavidad en curva y acelera progresivamente." data-peak="90" data-title="AC GT3"><span>AC GT3</span><b>90%</b></button>
-        <button aria-pressed="false" data-tip="Practica la precisión en el pico. Termina de girar el coche antes de acelerar fuerte." data-peak="85" data-title="LMU LMGT3"><span>LMU LMGT3</span><b>85%</b></button>
-        <button aria-pressed="false" data-tip="Empieza a soltar en recta y sigue al entrar en curva." data-peak="95" data-title="LMU Hypercar"><span>LMU Hypercar</span><b>95%</b></button>
-        <button aria-pressed="false" data-tip="Frena en recta y reduce la presión al bajar la velocidad. Suelta el freno suavemente hasta cero." data-peak="95" data-title="LMU LMP2 ELMS"><span>LMU LMP2 ELMS</span><b>95%</b></button>
+        <button aria-pressed="false" aria-controls="profile-universal"><span>Universal</span><b>65 %</b></button>
+        <button aria-pressed="true" aria-controls="profile-acc-gt3"><span>ACC GT3</span><b>65 %</b></button>
+        <button aria-pressed="false" aria-controls="profile-acc-gt4"><span>ACC GT4</span><b>58,5 %</b></button>
+        <button aria-pressed="false" aria-controls="profile-acc-gt2"><span>ACC GT2</span><b>61,8 %</b></button>
+        <button aria-pressed="false" aria-controls="profile-iracing-gt3"><span>iRacing GT3</span><b>45,5 %</b></button>
+        <button aria-pressed="false" aria-controls="profile-iracing-gt4"><span>iRacing GT4</span><b>52 %</b></button>
+        <button aria-pressed="false" aria-controls="profile-ac-gt3"><span>AC GT3</span><b>58,5 %</b></button>
+        <button aria-pressed="false" aria-controls="profile-lmu-lmgt3"><span>LMU LMGT3</span><b>55,3 %</b></button>
+        <button aria-pressed="false" aria-controls="profile-lmu-hypercar"><span>LMU Hypercar</span><b>61,8 %</b></button>
+        <button aria-pressed="false" aria-controls="profile-lmu-lmp2"><span>LMU LMP2 ELMS</span><b>61,8 %</b></button>
         <div class="sim-info" aria-live="polite">
-          <h3>ACC GT3</h3><span>Pico de frenada objetivo</span><b>100%</b><div class="scale"></div><p>Al frenar fuerte, llega pronto al pico. Suelta con suavidad al entrar en curva.</p>
+          <article id="profile-universal" hidden>
+            <h3>Universal</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>65 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>100 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:65%"></div>
+            <p>Perfil básico de SimGym para practicar sin un coche concreto. Todos los perfiles permiten usar el recorrido completo del pedal.</p>
+            <a href="https://github.com/mr-lexus/SimGym/blob/v0.5.1-beta.1/src-tauri/resources/exercises.json">SimGym · ejercicios básicos <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-acc-gt3">
+            <h3>ACC GT3</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>65 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>100 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:65%"></div>
+            <p>Para el McLaren 720S GT3 Evo en Zolder, Nils Naujoks aconseja frenar al 100 % solo en frenadas largas y empezar a soltar al girar el volante.</p>
+            <a href="https://popometer.io/acc/setups/10195">Popometer · Zolder <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-acc-gt4" hidden>
+            <h3>ACC GT4</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>58,5 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>90 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:58.5%"></div>
+            <p>La respuesta del BMW M4 GT4 al soltar depende del equilibrio y el diferencial. Practica una descarga progresiva.</p>
+            <a href="https://coachdaveacademy.com/tutorials/under-the-hood-tips-and-tricks-to-driving-bmw-m4-gt4/">Coach Dave Academy · BMW M4 GT4 <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-acc-gt2" hidden>
+            <h3>ACC GT2</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>61,8 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>95 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:61.8%"></div>
+            <p>El alto par del Mercedes-AMG GT2 exige precisión con el gas en los primeros metros de aceleración.</p>
+            <a href="https://coachdaveacademy.com/tutorials/tips-and-tricks-to-driving-the-mercedes-amg-gt2/">Coach Dave Academy · Mercedes-AMG GT2 <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-iracing-gt3" hidden>
+            <h3>iRacing GT3</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>45,5 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>70 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:45.5%"></div>
+            <p>Sambo Academy propone un 65–70 % en seco. SimGym toma el extremo superior de ese intervalo como máximo del perfil.</p>
+            <a href="https://www.sambosetups.com/trail-braking-brake-release">Sambo Academy · frenada en iRacing <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-iracing-gt4" hidden>
+            <h3>iRacing GT4</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>52 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>80 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:52%"></div>
+            <p>Con el Aston Martin Vantage GT4 como ejemplo, los instructores recomiendan la frenada regresiva para controlar la carga delantera.</p>
+            <a href="https://coachdaveacademy.com/tutorials/iracing-aston-martin-gt4-guide-setups/">Coach Dave Academy · Vantage GT4 <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-ac-gt3" hidden>
+            <h3>AC GT3</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>58,5 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>90 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:58.5%"></div>
+            <p>En la comparativa de Track Titan con el McLaren MP4-12C GT3 en Spa, frenar más tarde retrasó la aceleración. Compara la velocidad de salida.</p>
+            <a href="https://app.tracktitan.io/blogs/en/mclaren_mp412c_gt3-spa-assettoCorsa-Lap-Analysis">Track Titan · Assetto Corsa, Spa <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-lmu-lmgt3" hidden>
+            <h3>LMU LMGT3</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>55,3 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>85 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:55.3%"></div>
+            <p>Los desarrolladores aconsejan mantenerse cerca del umbral del ABS. La posición del pedal depende del coche y los ajustes.</p>
+            <a href="https://guide.lemansultimate.com/hc/en-gb/articles/13211078435983-ABS-Anti-Lock-Braking-System-for-LMGT3-Cars">Le Mans Ultimate · ABS en LMGT3 <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-lmu-hypercar" hidden>
+            <h3>LMU Hypercar</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>61,8 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>95 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:61.8%"></div>
+            <p>A alta velocidad la carga aerodinámica permite frenar fuerte. Reduce la presión al perder velocidad para evitar bloqueos.</p>
+            <a href="https://simracingcockpit.gg/le-mans-ultimate-how-to-drive-the-lmgt3-and-hypercar/">Sim Racing Cockpit · Hypercar <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
+          <article id="profile-lmu-lmp2" hidden>
+            <h3>LMU LMP2 ELMS</h3>
+            <dl>
+              <div><dt>Pico del ejercicio</dt><dd>61,8 %</dd></div>
+              <div><dt>Máximo del perfil</dt><dd>95 %</dd></div>
+            </dl>
+            <div class="scale" style="--peak:61.8%"></div>
+            <p>El Oreca 07 ELMS no tiene ABS de serie. Es vital empezar a soltar a tiempo al perder carga aerodinámica.</p>
+            <a href="https://coachdaveacademy.com/tutorials/lmu-oreca-07-lmp2-elms-the-inside-line/">Coach Dave Academy · Oreca 07 ELMS <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </article>
         </div>
       </div>
+      <p class="profile-note">Los porcentajes indican la señal del freno calibrado. SimGym fija los máximos para entrenar. En el simulador, el pico depende del coche, la velocidad, los ajustes y la curva. La señal por sí sola no indica cuándo se activa el ABS.</p>
     </section>
 
     <section id="tips" class="shade"><div class="wrap block split">
@@ -145,8 +245,8 @@
 <details><summary>¿Lee SimGym la telemetría del juego?</summary><p>No. Los perfiles cambian las metas de entrenamiento. SimGym no lee archivos del simulador, ni detecta el ABS ni predice tiempos por vuelta.</p></details>
 <details><summary>¿Qué archivo debo descargar?</summary><p>El instalador incluye WebView2. Si ya lo tienes, puedes ejecutar simgym.exe directamente. Los dos archivos de la beta carecen de firma digital. La página de la versión incluye las sumas SHA-256.</p></details></div></section>
     <section class="finish"><div class="wrap">
-      <h2>¿Listo para entrenar?</h2><a class="button primary" href="https://github.com/mr-lexus/SimGym/releases/download/v0.5.0-beta.1/SimGym_0.5.0_x64-setup.exe"><svg class="icon windows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></svg>Descargar para Windows<svg class="icon download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><div class="meta"><a href="https://github.com/mr-lexus/SimGym/releases/tag/v0.5.0-beta.1">v0.5.0-beta.1</a><span>Windows 10 / 11 · x64</span><span>285 MiB</span></div>
-      <div class="links"><a href="https://github.com/mr-lexus/SimGym/releases/download/v0.5.0-beta.1/simgym.exe">EXE sin instalación · 11 MiB <svg class="icon download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a href="https://github.com/mr-lexus/SimGym/releases/tag/v0.5.0-beta.1">Notas de la versión y SHA-256 <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+      <h2>¿Listo para entrenar?</h2><a class="button primary" href="https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/SimGym_0.5.1_x64-setup.exe"><svg class="icon windows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></svg>Descargar para Windows<svg class="icon download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><div class="meta"><a href="https://github.com/mr-lexus/SimGym/releases/tag/v0.5.1-beta.1">v0.5.1-beta.1</a><span>Windows 10 / 11 · x64</span><span>285 MiB</span></div>
+      <div class="links"><a href="https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/simgym.exe">EXE sin instalación · 11 MiB <svg class="icon download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a href="https://github.com/mr-lexus/SimGym/releases/tag/v0.5.1-beta.1">Notas de la versión y SHA-256 <svg class="icon external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
     </div></section>
   </main>
   <footer class="wrap"><a class="brand" href="#top" aria-label="SimGym"><svg viewBox="60 130 410 252" aria-hidden="true"><path fill="#d2fc49" d="M66 376 183 136h60L126 376zm89 0 117-240h60L215 376zm89 0L361 136h84l-29 60h-27l-58 120h34l14-30h-24l24-50h82l-68 140z"/></svg><span>Sim<span>Gym</span></span></a><a href="https://github.com/mr-lexus/SimGym">GitHub</a><a href="https://github.com/mr-lexus/SimGym/issues">Informar de un error</a><a href="https://github.com/mr-lexus/SimGym/blob/main/LICENSE">Apache-2.0</a><a href="#top">Volver arriba ↑</a></footer>

@@ -191,11 +191,10 @@
   "resumeWarmup": "Reprendre l’échauffement",
   "startWarmup": "Commencer l’échauffement",
   "simProfile": "Profil du simulateur",
-  "peak": "Pic",
   "aboutProfile": "Profil",
   "dryTarget": "Cible d’entraînement · piste sèche · v",
-  "straightPeak": "Pic en ligne droite",
-  "disclaimer": ". Les pourcentages et courbes servent à l’entraînement. En jeu, ils dépendent de la voiture et du virage. SimGym ne mesure ni l’ABS ni le TC.",
+  "profilePeak": "Maximum du profil",
+  "disclaimer": "Les pourcentages indiquent le signal de freinage après étalonnage. Chaque exercice a sa propre cible. En jeu, le pic varie selon la voiture, les réglages et le virage. SimGym ne détecte ni l’ABS ni le TC.",
   "withHints": "Avec repères",
   "noHints": "Sans repères",
   "phase": "Phase",
@@ -950,8 +949,8 @@
     },
     "acc-gt3": {
       "tip": "En freinage appuyé, atteignez vite le pic. Relâchez progressivement en entrée de virage.",
-      "evidence": "Au Hungaroring, la durée du freinage dégressif varie beaucoup selon le virage. Terminez tôt dans les enchaînements rapides.",
-      "source": "Popometer · Hungaroring"
+      "evidence": "Pour la McLaren 720S GT3 Evo à Zolder, Nils Naujoks conseille de ne freiner à 100 % que dans les longues zones de freinage et de relâcher dès le braquage.",
+      "source": "Popometer · Zolder"
     },
     "acc-gt4": {
       "tip": "Transférez la charge en douceur. Gardez de la vitesse à l’entrée et évitez un relâchement sec.",
@@ -965,7 +964,7 @@
     },
     "iracing-gt3": {
       "tip": "Atteignez vite la cible sans dépasser. Commencez à relâcher avant de braquer.",
-      "evidence": "La plage conseillée sur le sec est de 65 à 70 %. SimGym retient la limite haute. La valeur varie selon la voiture et le virage.",
+      "evidence": "Sur piste sèche, Sambo Academy propose une plage de 65 à 70 %. SimGym en retient la borne haute comme maximum du profil.",
       "source": "Sambo Academy · freinage sur iRacing"
     },
     "iracing-gt4": {
@@ -975,7 +974,7 @@
     },
     "ac-gt3": {
       "tip": "Freinez franchement. Relâchez en douceur en virage et accélérez progressivement.",
-      "evidence": "Au premier virage de Spa en McLaren MP4-12C GT3, l’attaque progressive, le freinage dégressif et la remise des gaz sont essentiels.",
+      "evidence": "Lors de la comparaison de Track Titan à Spa en McLaren MP4-12C GT3, un freinage plus tardif a retardé la remise des gaz. Comparez les vitesses de sortie.",
       "source": "Track Titan · Assetto Corsa, Spa"
     },
     "lmu-lmgt3": {

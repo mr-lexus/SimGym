@@ -5,6 +5,7 @@ import {
   type Settings,
   type Device,
   type Options,
+  type Pedal,
   type Exercise,
   type Snapshot,
   type Summary,
@@ -77,10 +78,14 @@ function Inputs({ p, paint }: Pick<Props, "p" | "paint">) {
   )
 }
 
+function pedalPeak(exercise: Exercise, pedal: Pedal) {
+  const phases = exercise.phases.filter((p) => p.pedal === pedal)
+  return Math.max(0, ...phases.flatMap((p) => p.curve.map(([, y]) => y)))
+}
+
 function Comparison({ a, b }: { a: Exercise; b: Exercise }) {
   const tr = useText()
-  const max = (p: Exercise) =>
-    Math.max(0, ...p.phases.filter((ph) => ph.pedal === "brake").flatMap((ph) => ph.curve.map((k) => k[1])))
+  const peak = pedalPeak(a, "brake")
   const release = a.phases.findIndex((x) => x.pedal === "brake" && targetAt(x, 0) > targetAt(x, 1))
   const gas = a.phases.findIndex((x) => x.pedal === "throttle" && targetAt(x, 1) > targetAt(x, 0))
   const at = (i: number, u = 0.5) => [targetAt(a.phases[i], u), targetAt(b.phases[i], u)] as const
@@ -91,7 +96,7 @@ function Comparison({ a, b }: { a: Exercise; b: Exercise }) {
   )
   return (
     <div className="sim-values">
-      {max(a) > 0 && pair(tr.brakePeak, max(a), max(b))}
+      {peak > 0 && pair(tr.brakePeak, peak, pedalPeak(b, "brake"))}
       {release >= 0 && pair(tr.releaseMid, ...at(release))}
       {gas >= 0 && pair(tr.gasMid, ...at(gas))}
     </div>
@@ -224,14 +229,12 @@ export function Prepare({
         </div>
         <div className="peak-stats">
           {(["brake", "throttle"] as const).map((pedal) => {
-            const peaks = p.phases
-              .filter((ph) => ph.pedal === pedal)
-              .flatMap((ph) => ph.curve.map((k) => k[1]))
+            const peak = pedalPeak(p, pedal)
             return (
-              peaks.length > 0 && (
+              peak > 0 && (
                 <span key={pedal} className={"need-" + pedal}>
-                  {tr[pedal]}
-                  <b>{tr.pressure(Math.max(...peaks))}</b>
+                  {pedal === "brake" ? tr.brakePeak : tr.throttle}
+                  <b>{tr.pressure(peak)}</b>
                 </span>
               )
             )

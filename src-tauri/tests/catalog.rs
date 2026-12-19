@@ -625,6 +625,35 @@ fn simulator_targets_keep_native_knots_and_match_labels() {
 }
 
 #[test]
+fn pedal_targets_use_the_profile_maximum_only_for_full_scale_drills() {
+    use simgym::simulator::{PROFILES, pedal_catalog};
+    let peak = |ex: &Exercise, pedal: Pedal| {
+        ex.phases
+            .iter()
+            .filter(|p| p.pedal == pedal)
+            .flat_map(|p| p.curve.iter().map(|point| point[1]))
+            .fold(0., f64::max)
+    };
+    let base = pedal_catalog("universal").unwrap();
+    for sim in PROFILES.iter() {
+        let drills = pedal_catalog(&sim.id).unwrap();
+        let mut maximum = 0.0_f64;
+        for ex in &drills {
+            let template = base.iter().find(|e| e.id == ex.id).unwrap();
+            let brake = peak(ex, Pedal::Brake);
+            let expected = peak(template, Pedal::Brake) * sim.peak / 100.;
+            assert!((brake - expected).abs() < 1e-9, "{} {}", sim.id, ex.id);
+            assert_eq!(peak(ex, Pedal::Throttle), peak(template, Pedal::Throttle));
+            if ex.id == "switch-clean" {
+                assert!((brake - 0.65 * sim.peak / 100.).abs() < 1e-9);
+            }
+            maximum = maximum.max(brake);
+        }
+        assert_eq!(maximum, sim.peak / 100.);
+    }
+}
+
+#[test]
 fn changing_corners_keeps_the_selected_simulator() {
     for sim in simgym::simulator::PROFILES.iter() {
         let mut run = series_in("acc-hairpin", "race", &sim.id);
