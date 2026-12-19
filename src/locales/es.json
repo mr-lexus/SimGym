@@ -1,0 +1,997 @@
+{
+  "errors": {
+    "inputGap": "Interrupción de más de 50 ms",
+    "centerWheel": "Centra el volante",
+    "turnWheel": "Gira hasta el objetivo",
+    "liftGas": "Suelta el acelerador",
+    "liftBrake": "Suelta el freno",
+    "liftPedal": "Suelta el pedal",
+    "matchLevel": "Ajusta el nivel al objetivo",
+    "unknownSim": "Simulador desconocido",
+    "pedalsOnly": "Elige un ejercicio de pedales",
+    "missingExercise": "Ejercicio no encontrado",
+    "invalidAxis": "Comprueba los límites, el centro y las zonas muertas del eje",
+    "invalidHardware": "Configuración de hardware no válida",
+    "invalidButtons": "Revisa los botones asignados",
+    "wrongVersion": "La versión de los objetivos no coincide",
+    "invalidExercise": "Ajustes de ejercicio no válidos",
+    "invalidSettings": "Revisa la versión y el perfil de ajustes",
+    "wrongProfile": "El perfil no coincide con los ajustes",
+    "saveSettings": "No se pudieron guardar los ajustes",
+    "workerStopped": "Se detuvo la entrada",
+    "returnTraining": "Vuelve a la pantalla de entrenamiento",
+    "switchExercise": "Cambio de ejercicio",
+    "noSession": "No hay sesión activa",
+    "notPaused": "La sesión no está en pausa",
+    "paused": "Sesión en pausa",
+    "exit": "Salir",
+    "unknownCommand": "Comando desconocido",
+    "startCanceled": "Inicio cancelado",
+    "focusLost": "La ventana perdió el foco",
+    "configuring": "Configuración del hardware",
+    "profileChanged": "Perfil modificado",
+    "lostDevice": "Dispositivo desconectado",
+    "invalidSeries": "Elige un ejercicio y una serie compatibles",
+    "selectPhase": "Selecciona una fase para practicar",
+    "drillsOnly": "Solo puedes elegir una fase en el modo de práctica",
+    "needBrake": "Conecta y asigna el freno",
+    "needThrottle": "Conecta y asigna el acelerador",
+    "needWheel": "Conecta y asigna el volante",
+    "invalidAngle": "El ángulo supera la mitad del giro total",
+    "linkUnavailable": "Enlace no disponible",
+    "sourceFailed": "No se pudo abrir la fuente",
+    "settingsReset": "Se restablecieron los ajustes dañados",
+    "historyOffline": "Historial no disponible",
+    "sessionFailed": "No se pudo guardar la sesión",
+    "historyStopped": "Servicio de historial no disponible",
+    "storageSilent": "El almacenamiento no responde",
+    "deviceRead": "Error de lectura del dispositivo",
+    "directInput": "Error de DirectInput",
+    "deviceOpen": "No se pudo abrir el dispositivo",
+    "deviceAcquire": "No se pudo acceder al dispositivo",
+    "disconnected": "Desconectado",
+    "duplicateAxis": "Asigna ejes separados o activa el eje combinado",
+    "independentRequired": "Para medir el solapamiento se necesitan dos ejes independientes",
+    "invalidCombined": "Registra el punto neutro y los dos extremos a lados opuestos",
+    "needBoth": "Conecta y asigna freno y acelerador"
+  },
+  "restore": "Restaurar",
+  "maximize": "Maximizar",
+  "windowControls": "Controles de ventana",
+  "minimize": "Minimizar",
+  "close": "Cerrar",
+  "noProfile": "El perfil no está en el catálogo",
+  "retryFocus": "La ventana perdió el foco. Pulsa Iniciar entrenamiento de nuevo.",
+  "loadingApp": "Cargando SimGym…",
+  "toWarmup": "Volver al calentamiento",
+  "toProgress": "Volver al progreso",
+  "library": "Catálogo",
+  "warmup": "Calentamiento",
+  "progress": "Progreso",
+  "noDevices": "Sin dispositivos",
+  "back": "Atrás",
+  "hardware": "Equipo",
+  "fullscreenKey": "Pantalla completa (F11)",
+  "fullscreen": "Pantalla completa",
+  "holdStill": "No muevas el eje durante 1,5 s",
+  "moveAxis": "Mueve solo el eje deseado",
+  "pressButton": "Pulsa un botón del mando",
+  "noisyAxis": "El ruido supera el 5 %. Revisa la calibración y repite sin mover el eje.",
+  "noiseRange": "Amplitud del ruido ·",
+  "points": "p. p.",
+  "noSignal": "No hay una señal clara. Repite o elige el eje manualmente.",
+  "occupied": "Botón ya asignado ·",
+  "profile": "Perfil",
+  "rigLabel": "Perfil de equipo",
+  "createRig": "Crear perfil",
+  "rigName": "Nombre del perfil",
+  "rate": "Frecuencia de sondeo",
+  "hz": "Hz",
+  "devices": "DISPOSITIVOS ·",
+  "axes": "Ejes",
+  "buttonsCount": "· Botones",
+  "plugIn": "Conecta un mando. La lista se actualiza automáticamente.",
+  "axis": "Eje",
+  "slider": "Deslizador",
+  "notAssigned": "Sin asignar",
+  "disconnected": "Desconectado",
+  "detectAxis": "Detectar eje",
+  "signal": "Señal",
+  "calibration": "Registra el pedal suelto y luego a fondo. El sentido se detecta automáticamente.",
+  "released": "Suelto",
+  "pressed": "A fondo",
+  "record": "Fijar",
+  "deadLow": "Zona muerta inicial, %",
+  "deadHigh": "Zona muerta final, %",
+  "filter": "Filtro, ms",
+  "invert": "Invertir",
+  "measure": "Medir ruido ·",
+  "chooseAxis": "Elige un eje o pulsa Detectar eje y mueve el pedal.",
+  "listening": "Pulsa…",
+  "assign": "Asignar",
+  "remove": "Quitar",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "setup": "Configurar equipo",
+  "brake": "Freno",
+  "throttle": "Acelerador",
+  "unfavorite": "Quitar de favoritos",
+  "favorite": "Añadir a favoritos",
+  "categories": "Categorías de ejercicios",
+  "pedals": "Pedales",
+  "continueTraining": "Seguir entrenando",
+  "quickStart": "Inicio rápido",
+  "start": "Empezar",
+  "warmupDuration": "5, 10 o 15 minutos",
+  "variants": "var.",
+  "difficulty": "Dificultad",
+  "allPedals": "Todos los pedales",
+  "brakeOnly": "Solo freno",
+  "throttleOnly": "Solo acelerador",
+  "both": "Ambos pedales",
+  "ready": "Listos para empezar",
+  "emptyFavorites": "Aquí verás tus favoritos",
+  "emptySearch": "No hay ejercicios que coincidan",
+  "starHint": "Pulsa la estrella de una ficha del catálogo.",
+  "filtersHint": "Cambia los filtros o revisa los ejes asignados.",
+  "resetFilters": "Borrar filtros",
+  "allExercises": "Todos los ejercicios",
+  "last": "Última",
+  "best": "Mejor",
+  "variantsTitle": "var. ·",
+  "variant": "Variante ·",
+  "brakePeak": "Pico de frenado",
+  "releaseMid": "Mitad de la descarga",
+  "gasMid": "Mitad de la apertura",
+  "offsetHint": "Frena en el mismo punto. Cada cinco intentos suelta el freno 100 ms antes. Compara las tres series.",
+  "nearTolerance": "El ruido del eje se acerca a la tolerancia",
+  "exercisePath": "Ruta del ejercicio",
+  "backSelection": "Volver a la selección (Esc)",
+  "variation": "Variante del ejercicio",
+  "secondProfile": "Segundo perfil",
+  "closeComparison": "Cerrar comparación",
+  "compare": "Comparar perfiles",
+  "timeLabel": "Tiempo",
+  "tolerance": "Tolerancia",
+  "loading": "Cargando…",
+  "attempts15": "15 intentos",
+  "series10": "Serie de 10 intentos",
+  "fadeHints": "Las ayudas desaparecen poco a poco",
+  "unlimited": "Intentos ilimitados",
+  "tempo": "Ritmo",
+  "startMode": "Inicio",
+  "byMotion": "Al mover",
+  "onCue": "Con señal",
+  "delay": "Preparación",
+  "sec": "s",
+  "repeat": "Repetir",
+  "auto": "Auto",
+  "manual": "Manual",
+  "hints": "Ayudas",
+  "full": "Completas",
+  "brief": "Breves",
+  "hidden": "Ocultas",
+  "sound": "Sonido",
+  "on": "Sí",
+  "off": "No",
+  "afterCountdown": "Inicio tras la cuenta atrás",
+  "moveIn250": "Muévete en los 250 ms siguientes a la señal",
+  "moveWhenReady": "Muévete cuando estés listo",
+  "starting": "Iniciando…",
+  "configureAxes": "Configurar ejes",
+  "startTraining": "Iniciar entrenamiento",
+  "warmupResults": "Resultados del calentamiento",
+  "warmupTitle": "Calentamiento ·",
+  "min": "min",
+  "warmupHint": "Freno y acelerador. Tras un minuto, el ejercicio cambia automáticamente al acabar el intento en curso.",
+  "pass": "Aprobado",
+  "of": "de",
+  "minuteBlock": "1 min",
+  "restart": "Reiniciar",
+  "resumeWarmup": "Continuar calentamiento",
+  "startWarmup": "Iniciar calentamiento",
+  "simProfile": "Perfil de simulador",
+  "peak": "Pico",
+  "aboutProfile": "Ver perfil",
+  "dryTarget": "Objetivo · pista seca · v",
+  "straightPeak": "Pico en recta",
+  "disclaimer": ". Los porcentajes y curvas son orientativos. En el simulador dependen del coche y la curva. SimGym no mide el ABS ni el TC.",
+  "withHints": "Con ayudas",
+  "noHints": "Sin ayudas",
+  "phase": "Fase",
+  "archive": "Archivo 0.3",
+  "finishForMean": "Completa un intento para ver la precisión media.",
+  "meanAccuracy": "Precisión media",
+  "last20": "· últimas 20",
+  "trendDelta": "Cambio entre el primer y el último punto",
+  "repeatToCompare": "Repite el ejercicio con los mismos ajustes para comparar con tu primera sesión.",
+  "trendLabel": "Precisión media por sesión, de la más antigua a la más reciente.",
+  "progressCaption": "PROGRESO",
+  "firstAttempt": "Te espera tu primer intento",
+  "historyHint": "Completa un ejercicio para fijar tu récord personal. Repítelo con los mismos ajustes para comparar la precisión.",
+  "chooseExercise": "Elegir ejercicio",
+  "total": "Total",
+  "hour": "h",
+  "exerciseLabel": "Ejercicio",
+  "conditions": "Condiciones de comparación",
+  "personalBest": "Récord personal",
+  "noRecord": "Aún no hay récord personal",
+  "bestStreak": "Mejor racha",
+  "passed": "Aprobados",
+  "history": "Historial",
+  "matchingOnly": "Solo con los ajustes elegidos",
+  "dateLabel": "Fecha",
+  "paceWidth": "Ritmo y tolerancia",
+  "accuracy": "Precisión",
+  "accuracySpread": "Dispersión de la precisión",
+  "toLibrary": "Al catálogo",
+  "showMore": "Ver más",
+  "releaseBy": "Suelta",
+  "pressBy": "Aprieta",
+  "actual": "Real",
+  "outside": "Fuera de margen",
+  "liftGas": "↓ Suelta el acelerador",
+  "liftBrake": "↓ Suelta el freno",
+  "inRange": "Dentro del margen",
+  "byMemory": "De memoria",
+  "release": "Descarga",
+  "normal": "normal",
+  "earlier100": "−100 ms",
+  "earlier200": "−200 ms",
+  "attempt": "Intento",
+  "streak": "Racha",
+  "withGraph": "Ver gráfica",
+  "gauges": "Solo barras",
+  "pause": "Pausa",
+  "resume": "Continuar",
+  "fail": "No aprobado",
+  "allPassed": "Todas las fases superadas",
+  "releaseReaction": "Reacción al soltar",
+  "ms": "ms",
+  "reaction": "Reacción",
+  "releaseNow": "¡Suelta ya!",
+  "waitCue": "Espera la señal",
+  "releasing": "Suelta",
+  "pressing": "Aprieta",
+  "startsIn": "Inicio en",
+  "initialPosition": "Posición inicial",
+  "within": "en",
+  "hold": "Mantén",
+  "tolerancePlus": "Tolerancia ±",
+  "next": "Siguiente",
+  "stop": "Finalizar",
+  "finishPhase": "Completa la fase para recibir un consejo.",
+  "repeatPhase": "Repite al mismo ritmo. Intenta mantener la precisión cinco veces seguidas.",
+  "phaseMetrics": "Todas las métricas de la fase",
+  "pedalPeak": "Pico del pedal",
+  "buildUp": "Tiempo hasta el pico",
+  "releaseDelta": "Desfase al soltar",
+  "timeIn": "Tiempo dentro del margen",
+  "peakError": "Error máximo",
+  "atEnd": "Error final",
+  "jerks": "Tirones",
+  "speed": "Velocidad",
+  "perSecond": "/s",
+  "worst": "Peor",
+  "meanError": "Error medio",
+  "spread": "Dispersión",
+  "fiveRequired": "Tras 5 intentos",
+  "results": "Resultados",
+  "completed": "completados ·",
+  "lastAttempt": "Último intento",
+  "compareWith": "Comparar con",
+  "sessionBest": "Mejor de la sesión",
+  "noComparison": "Sin comparación",
+  "releasedAfter": "Descarga tras",
+  "noAttemptsYet": "Aún no hay intentos",
+  "recordLabel": "Récord",
+  "sessionErrors": "Errores de la sesión ·",
+  "noErrors": "Sin errores",
+  "noData": "Sin datos",
+  "phaseReview": "Análisis de fase",
+  "weakPhase": "Fase débil",
+  "selectReview": "Fase que analizar",
+  "sessionMean": "Media de la sesión",
+  "timeTarget": "Duración / objetivo",
+  "nextStep": "Siguiente paso",
+  "drillPhase": "Practicar fase",
+  "wholeExercise": "Ejercicio completo",
+  "repeatTask": "Repetir ejercicio",
+  "startAgain": "Empezar de nuevo",
+  "plotLabel": "Posición de los pedales por fase",
+  "strong": "Buen control. Practica la transición del freno al acelerador.",
+  "focus": "Mejora ·",
+  "repeatCompare": "Repite y compara la precisión.",
+  "finishForReview": "Completa un intento para ver el análisis",
+  "meanScore": "Puntuación media",
+  "noCompleted": "Sin intentos completos",
+  "skillScores": "Puntos por habilidad · media de la sesión",
+  "offsetCompare": "Comparación del momento de descarga",
+  "rounds": "Intentos de la serie",
+  "regular": "Normal",
+  "early100": "100 ms antes",
+  "early200": "200 ms antes",
+  "spreadLabel": "· dispersión",
+  "noAttempts": "Sin intentos",
+  "chooseLanguage": "Elige el idioma",
+  "buttons": "Botones",
+  "button": "Botón",
+  "combined": "Eje combinado",
+  "neutral": "Neutro",
+  "pairHint": "Registra el punto neutro sin pisar y luego cada pedal a fondo. Los extremos deben quedar a lados opuestos del neutro.",
+  "pairLimit": "Solo ejercicios de un pedal.",
+  "noGame": "Sin simulador específico",
+  "universal": "Universal",
+  "streakTemplate": "Racha de {n}",
+  "spreadTemplate": "Dispersión de {n} p. p. Repite a ritmo constante.",
+  "problemTemplate": "{issue} · intentos {n} de {total}",
+  "reduce": "Reduce la presión en {n} al final de la fase.",
+  "increase": "Aumenta la presión en {n} al final de la fase.",
+  "warmupTemplate": "Ejercicios · {n} de {total}　/　Intentos · {attempts}",
+  "controls": {
+    "start": "Inicio / elegir",
+    "pause": "Pausa / seguir",
+    "repeat": "Repetir",
+    "next": "Siguiente ejercicio",
+    "stop": "Finalizar · 0,9 s",
+    "back": "Atrás",
+    "up": "Arriba",
+    "down": "Abajo",
+    "left": "Izquierda",
+    "right": "Derecha"
+  },
+  "scopes": {
+    "all": "Todos los ejercicios",
+    "favorites": "Favoritos",
+    "threshold": "Frenada",
+    "hold": "Control de presión",
+    "brake": "Soltar y modular",
+    "gas": "Acelerador",
+    "switch": "Cambio de pedal"
+  },
+  "modes": {
+    "free": "Práctica libre",
+    "stability": "Constancia",
+    "memory": "Memoria muscular",
+    "warmup": "Calentamiento",
+    "drill": "Práctica por fases",
+    "offset": "Busca el punto de descarga"
+  },
+  "groupHints": {
+    "accAttack": "Llega al objetivo en un movimiento y mantén.",
+    "accHold": "Evita perder presión antes de la señal.",
+    "accRelease": "Llega a la presión residual sin rebotes ni correcciones.",
+    "accMicro": "Modula con suavidad el tramo final.",
+    "threshold": "Llega al objetivo de una vez sin pasarte.",
+    "ramp": "Controla la velocidad del pedal.",
+    "hold": "Mantén el freno dentro del margen estrecho.",
+    "steps": "Cambia de nivel sin correcciones extra.",
+    "brake": "Pisa, mantén y suelta el freno siguiendo la curva.",
+    "timedTrail": "Reduce la presión siguiendo el tiempo marcado.",
+    "gas": "Dosifica el acelerador con precisión.",
+    "switch": "No pises ambos pedales a la vez."
+  },
+  "families": {
+    "acc-attack-150": "Ataque de freno",
+    "acc-hold-medium": "Mantener antes de soltar",
+    "acc-micro-15": "Control fino",
+    "threshold-80": "Umbral de frenado",
+    "ramp-up": "Suavidad",
+    "hold-35": "Presión constante",
+    "steps-up": "Escalones",
+    "brake-linear": "Soltar el freno",
+    "acc-release-35": "Descarga controlada",
+    "timed-double": "Frenada regresiva",
+    "gas-open": "Control del acelerador",
+    "switch-clean": "Cambio de pedal"
+  },
+  "issues": {
+    "UnderPress": "Frenada insuficiente",
+    "SlowPress": "Presión demasiado lenta",
+    "ExcessiveBrake": "Frenada excesiva",
+    "ThrottleLift": "Soltaste el acelerador de nuevo",
+    "AbruptTail": "Último 15 % brusco",
+    "FalseStart": "Salida anticipada",
+    "Timeout": "Tiempo agotado",
+    "Missing": "Pedal sin movimiento",
+    "Overlap": "Pedales solapados",
+    "BrakeDump": "Descarga brusca",
+    "Reapply": "Frenaste de nuevo",
+    "Reaction": "Reacción superior a 250 ms",
+    "EarlyRelease": "Descarga anticipada",
+    "LateRelease": "Descarga tardía",
+    "EarlyThrottle": "Aceleración anticipada",
+    "LateThrottle": "Aceleración tardía",
+    "ExcessiveThrottle": "Exceso de acelerador",
+    "FastRelease": "Descarga rápida",
+    "SlowRelease": "Descarga lenta",
+    "Outside": "Menos del 80 % en el margen",
+    "TooFast": "Demasiado rápido",
+    "TooSlow": "Demasiado lento",
+    "WrongWay": "Sentido incorrecto",
+    "EarlyTurn": "Giro anticipado",
+    "LostAngle": "Pérdida de ángulo",
+    "Correction": "Corrección innecesaria",
+    "Stall": "Movimiento detenido"
+  },
+  "tips": {
+    "UnderPress": "Llega al pico de frenado. Si el pedal ya está a fondo, revisa la calibración.",
+    "SlowPress": "Aumenta la presión en un gesto rápido, sin pausa.",
+    "ExcessiveBrake": "Reduce la presión de frenado hasta el límite superior del margen.",
+    "ThrottleLift": "Aplica el primer 30 % de gas con suavidad para evitar soltar otra vez.",
+    "AbruptTail": "Suelta el último 15 % poco a poco, sin perder contacto.",
+    "FalseStart": "Mantén la posición inicial hasta la señal.",
+    "Timeout": "Muévete con la señal y termina la fase en el tiempo indicado.",
+    "Missing": "Comprueba la posición inicial y recorre todo el pedal.",
+    "Overlap": "Suelta por completo un pedal antes de pisar el otro.",
+    "BrakeDump": "Suelta el freno con más suavidad, sobre todo al principio.",
+    "Reapply": "Suelta el freno de una vez sin volver a pisarlo.",
+    "Reaction": "Mueve el pedal en los 250 ms siguientes a la señal.",
+    "EarlyRelease": "Mantén el freno un poco más antes de soltar.",
+    "LateRelease": "Empieza a soltar el freno antes.",
+    "EarlyThrottle": "Acelera un poco más tarde.",
+    "LateThrottle": "Empieza a acelerar antes.",
+    "ExcessiveThrottle": "Acelera con más suavidad y vigila el límite superior.",
+    "FastRelease": "Suelta el freno más despacio.",
+    "SlowRelease": "Suelta el freno más rápido.",
+    "Outside": "Baja el ritmo y mantén el pedal en el margen al menos el 80 % de la fase."
+  },
+  "levels": [
+    "Todos los niveles",
+    "Inicial",
+    "Intermedio",
+    "Avanzado"
+  ],
+  "hintNames": [
+    "Con ayudas",
+    "Breves",
+    "Objetivo gradual",
+    "Sin ayudas"
+  ],
+  "skills": [
+    "Velocidad de presión",
+    "Pico y mantenimiento",
+    "Inicio de descarga",
+    "Curva de descarga",
+    "Frenada regresiva",
+    "Último 15 %",
+    "Control de gas"
+  ],
+  "programs": {
+    "acc-hold-medium": {
+      "name": "Punto de descarga",
+      "detail": "3 series de 5"
+    },
+    "acc-hold-variable": {
+      "name": "Reacción al soltar",
+      "detail": "Señal tras 0,5–2 s"
+    },
+    "timed-double": {
+      "name": "Trail de memoria",
+      "detail": "Descarga suave"
+    },
+    "switch-clean": {
+      "name": "Freno y gas",
+      "detail": "10 intentos"
+    }
+  },
+  "exercises": {
+    "brake-linear": {
+      "name": "Descarga uniforme desde {b80}",
+      "hint": "Frena hasta {b80}, mantén y suelta con suavidad.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Soltar"
+      ]
+    },
+    "brake-dump": {
+      "name": "Descarga rápida hasta {p2@0.2}",
+      "hint": "Suelta más de la mitad de la presión al inicio. Reduce el resto suavemente a cero.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Soltar"
+      ]
+    },
+    "brake-progressive": {
+      "name": "Descarga acelerada",
+      "hint": "Suelta suavemente desde {b80} y acelera el movimiento al final.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Soltar"
+      ]
+    },
+    "brake-double": {
+      "name": "Descarga en dos fases",
+      "hint": "Suelta hasta {p2@0.3}, ralentiza el movimiento y termina de soltar.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Soltar"
+      ]
+    },
+    "brake-step": {
+      "name": "Descarga escalonada",
+      "hint": "Suelta desde {b80} con pausas en {p2@0.3} y {p2@0.7}.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Soltar"
+      ]
+    },
+    "brake-low": {
+      "name": "Último {b15} de frenada",
+      "hint": "Frena suavemente hasta {b15}. Suelta sin volver a pisar.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Soltar"
+      ]
+    },
+    "brake-attack": {
+      "name": "Ataque rápido al {b80}",
+      "hint": "Llega enseguida a {b80}. Mantén un instante y suelta de forma uniforme.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Soltar"
+      ]
+    },
+    "brake-hold": {
+      "name": "Mantener antes de soltar",
+      "hint": "Estabiliza el freno en {b80}. Espera a que baje la curva y suelta suavemente.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Soltar"
+      ]
+    },
+    "threshold-60": {
+      "name": "Alcanza el {b60}",
+      "hint": "Llega a {b60} de una vez. Mantén y suelta con suavidad.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Descarga"
+      ]
+    },
+    "threshold-80": {
+      "name": "Umbral del {b80}",
+      "hint": "Frena rápido hasta {b80} sin pasarte. Mantén y suelta en un solo gesto.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Descarga"
+      ]
+    },
+    "threshold-95": {
+      "name": "Al límite del {b95}",
+      "hint": "Deja de aumentar la presión en {b95}. Vigila el límite superior.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Descarga"
+      ]
+    },
+    "ramp-up": {
+      "name": "Subida lenta al {b80}",
+      "hint": "Aumenta la presión de forma uniforme hasta {b80}. No aceleres al final.",
+      "phases": [
+        "Subida"
+      ]
+    },
+    "ramp-down": {
+      "name": "Descarga larga desde {b90}",
+      "hint": "Empieza en {b90}. Sigue la línea hasta cero.",
+      "phases": [
+        "Descarga"
+      ]
+    },
+    "ramp-wave": {
+      "name": "Onda hasta {b75}",
+      "hint": "Sube suavemente hasta {b75} e invierte el movimiento de inmediato.",
+      "phases": [
+        "Subida",
+        "Descarga"
+      ]
+    },
+    "ramp-micro": {
+      "name": "Presión fina {b2}–{b12}",
+      "hint": "Empieza en {b2}. Pasa por {b6} hasta {b12} y vuelve a un toque ligero.",
+      "phases": [
+        "Toque",
+        "Sube a {b6}",
+        "Fijar",
+        "Sube a {b12}",
+        "Mantener",
+        "Vuelve a {b2}"
+      ]
+    },
+    "hold-15": {
+      "name": "Toque al {b15}",
+      "hint": "Frena suavemente hasta {b15}. Mantén esa presión hasta la descarga.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Descarga"
+      ]
+    },
+    "hold-35": {
+      "name": "Mantén el {b35}",
+      "hint": "Llega a {b35} y mantén la presión sin oscilaciones.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Descarga"
+      ]
+    },
+    "hold-70": {
+      "name": "Mantén el {b70}",
+      "hint": "Mantén {b70} hasta el fin de la meseta. Evita perder presión.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Descarga"
+      ]
+    },
+    "steps-up": {
+      "name": "Tres escalones arriba",
+      "hint": "Mantén sucesivamente {b30}, {b60} y {b90}. Luego suelta.",
+      "phases": [
+        "Sube a {b30}",
+        "Mantén {b30}",
+        "Sube a {b60}",
+        "Mantén {b60}",
+        "Sube a {b90}",
+        "Mantén {b90}",
+        "Descarga"
+      ]
+    },
+    "steps-down": {
+      "name": "De {b85} a {b10}",
+      "hint": "Empieza en {b85}. Reduce la presión en la misma cantidad en cada escalón.",
+      "phases": [
+        "Mantén {b85}",
+        "Baja a {b60}",
+        "Mantén {b60}",
+        "Baja a {b35}",
+        "Mantén {b35}",
+        "Baja a {b10}",
+        "Mantén {b10}",
+        "Descarga"
+      ]
+    },
+    "steps-mixed": {
+      "name": "Cambio de niveles",
+      "hint": "Alterna entre {b45}, {b80}, {b20} y {b65} sin correcciones extra.",
+      "phases": [
+        "Sube a {b45}",
+        "Mantén {b45}",
+        "Sube a {b80}",
+        "Mantén {b80}",
+        "Baja a {b20}",
+        "Mantén {b20}",
+        "Sube a {b65}",
+        "Mantén {b65}",
+        "Descarga"
+      ]
+    },
+    "timed-short": {
+      "name": "Trail rápido desde {b90}",
+      "hint": "Suelta la mayor parte tras el pico de {b90}. Controla el último {b10}.",
+      "phases": [
+        "Presión",
+        "Trail"
+      ]
+    },
+    "timed-long": {
+      "name": "Trail largo desde {b65}",
+      "hint": "Mantén {b65}. Empieza a soltar rápido y reduce el ritmo poco a poco.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Trail"
+      ]
+    },
+    "timed-double": {
+      "name": "Trail en dos fases",
+      "hint": "Tras el pico de {b85}, baja a {b30}. Alarga suavemente el resto de la descarga.",
+      "phases": [
+        "Presión",
+        "Mantener",
+        "Baja a {b30}",
+        "Ajuste"
+      ]
+    },
+    "gas-open": {
+      "name": "Gas de 0 a 100 %",
+      "hint": "Acelera con suavidad. Pasa más rápido por la mitad y llega suavemente al tope.",
+      "phases": [
+        "Acelerar"
+      ]
+    },
+    "gas-hold": {
+      "name": "Gas al 45 %",
+      "hint": "Llega al 45 % de gas. Mantén y suelta suavemente.",
+      "phases": [
+        "Subida",
+        "Mantener",
+        "Descarga"
+      ]
+    },
+    "gas-return": {
+      "name": "Baja al 25 %",
+      "hint": "Desde el máximo baja suavemente al 25 %, mantén y vuelve a acelerar.",
+      "phases": [
+        "Descarga",
+        "Mantener",
+        "Retorno"
+      ]
+    },
+    "gas-blips": {
+      "name": "Tres golpes de gas",
+      "hint": "Da tres golpes iguales al 65 %. Suelta por completo entre cada uno.",
+      "phases": [
+        "Golpe 1",
+        "Suelta 1",
+        "Pausa",
+        "Golpe 2",
+        "Suelta 2",
+        "Pausa",
+        "Golpe 3",
+        "Suelta 3"
+      ]
+    },
+    "switch-clean": {
+      "name": "Del freno al gas",
+      "hint": "Frena hasta {b65}. En cuanto sueltes por completo, acelera suavemente hasta el 80 %.",
+      "phases": [
+        "Frenada",
+        "Mantener",
+        "Descarga",
+        "Acelerar"
+      ]
+    },
+    "switch-coast": {
+      "name": "Cambio con inercia",
+      "hint": "Tras frenar hasta {b80}, suelta ambos pedales. Espera al final de la pausa y acelera.",
+      "phases": [
+        "Frenada",
+        "Fijar",
+        "Trail",
+        "Inercia",
+        "Acelerar"
+      ]
+    },
+    "switch-hairpin": {
+      "name": "Salida de horquilla",
+      "hint": "Pasa de gas a fondo a {b95} de freno. Suelta, mantén el 20 % de gas y acelera.",
+      "phases": [
+        "Suelta el gas",
+        "Frenada",
+        "Mantener",
+        "Trail",
+        "Acelera",
+        "Mantener",
+        "Acelerar"
+      ]
+    },
+    "switch-double": {
+      "name": "Doble transición",
+      "hint": "Acelera al 55 % entre dos frenadas. Tras la segunda descarga, sube al 100 %.",
+      "phases": [
+        "Primera entrada",
+        "Primer trail",
+        "Retoma",
+        "Suelta el gas",
+        "Segunda entrada",
+        "Segundo trail",
+        "Acelerar"
+      ]
+    },
+    "acc-attack-250": {
+      "name": "{b100} en 250 ms",
+      "hint": "Llega rápido a {b100} y mantén sin pasarte.",
+      "phases": [
+        "Ataque",
+        "Mantener"
+      ]
+    },
+    "acc-attack-200": {
+      "name": "{b100} en 200 ms",
+      "hint": "Llega a {b100} de una vez. Evita perder presión justo tras el pico.",
+      "phases": [
+        "Ataque",
+        "Mantener"
+      ]
+    },
+    "acc-attack-150": {
+      "name": "{b100} en 150 ms",
+      "hint": "En recta llega rápido a {b100} sin pausa. Mantén hasta el final.",
+      "phases": [
+        "Ataque",
+        "Mantener"
+      ]
+    },
+    "acc-reaction": {
+      "name": "Inicio con señal",
+      "hint": "Espera la señal y llega a {b100} en 200 ms. La reacción y el movimiento del pie se evalúan por separado.",
+      "phases": [
+        "Ataque",
+        "Mantener"
+      ]
+    },
+    "acc-hold-short": {
+      "name": "Pausa corta",
+      "hint": "Mantén {b100} un instante. Después suelta la mayor parte de la presión de forma uniforme.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga",
+        "Ajuste"
+      ]
+    },
+    "acc-hold-medium": {
+      "name": "Pausa media",
+      "hint": "Mantén el freno en recta. Espera al punto de descarga y conserva una presión ligera en la entrada.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga",
+        "Ajuste"
+      ]
+    },
+    "acc-hold-long": {
+      "name": "Pausa larga",
+      "hint": "Mantén {b100} sin perder presión. No sueltes hasta que la curva baje.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga",
+        "Ajuste"
+      ]
+    },
+    "acc-hold-variable": {
+      "name": "Pausa variable",
+      "hint": "La señal llega tras 0,5–2 s. Mantén {b100} hasta el destello y el sonido.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga",
+        "Ajuste"
+      ]
+    },
+    "acc-release-50": {
+      "name": "Suelta hasta {b50}",
+      "hint": "Quita la mayor parte de la presión en 300 ms. Frena la descarga en {b50} y baja suavemente a cero.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga",
+        "Ajuste"
+      ]
+    },
+    "acc-release-35": {
+      "name": "Suelta hasta {b35}",
+      "hint": "Quita la mayor parte de la presión en 300 ms. Frena la descarga en {b35} y baja suavemente a cero.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga",
+        "Ajuste"
+      ]
+    },
+    "acc-release-20": {
+      "name": "Suelta hasta {b20}",
+      "hint": "Quita la mayor parte de la presión en 300 ms. Frena la descarga en {b20} y baja suavemente a cero.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga",
+        "Ajuste"
+      ]
+    },
+    "acc-two-stage": {
+      "name": "Dos fases de descarga",
+      "hint": "Baja a {b45} y luego a {b15}. Termina suavemente sin volver a pisar.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga",
+        "Descarga",
+        "Ajuste"
+      ]
+    },
+    "acc-progressive": {
+      "name": "Transición suave",
+      "hint": "Empieza a soltar despacio. Acelera en el centro y cuida el último {b10}.",
+      "phases": [
+        "Ataque",
+        "Mantener",
+        "Descarga"
+      ]
+    },
+    "acc-micro-15": {
+      "name": "Último {b15}",
+      "hint": "Frena hasta {b15}. Suelta sin tirones y mantén el contacto hasta el final.",
+      "phases": [
+        "Ajuste"
+      ]
+    },
+    "acc-micro-10": {
+      "name": "Último {b10}",
+      "hint": "Frena hasta {b10}. Suelta sin tirones y mantén el contacto hasta el final.",
+      "phases": [
+        "Ajuste"
+      ]
+    },
+    "acc-micro-5": {
+      "name": "Último {b5}",
+      "hint": "Frena hasta {b5}. Suelta sin tirones y mantén el contacto hasta el final.",
+      "phases": [
+        "Ajuste"
+      ]
+    },
+    "acc-touch": {
+      "name": "Toque suave",
+      "hint": "Mantén {b7} de freno dos segundos. Evita soltar del todo o volver a pisar.",
+      "phases": [
+        "Mantener"
+      ]
+    }
+  },
+  "simulators": {
+    "universal": {
+      "tip": "Practica movimientos suaves y una transición limpia del freno al acelerador.",
+      "evidence": "Perfil básico de SimGym para practicar sin un coche concreto. Todos los perfiles permiten usar el recorrido completo del pedal.",
+      "source": "SimGym · ejercicios básicos"
+    },
+    "acc-gt3": {
+      "tip": "Al frenar fuerte, llega pronto al pico. Suelta con suavidad al entrar en curva.",
+      "evidence": "En Hungaroring la duración de la frenada regresiva cambia mucho según la curva. Termina de soltar antes en las enlazadas rápidas.",
+      "source": "Popometer · Hungaroring"
+    },
+    "acc-gt4": {
+      "tip": "Transfiere el peso con suavidad. Conserva velocidad en la entrada y evita soltar de golpe.",
+      "evidence": "La respuesta del BMW M4 GT4 al soltar depende del equilibrio y el diferencial. Practica una descarga progresiva.",
+      "source": "Coach Dave Academy · BMW M4 GT4"
+    },
+    "acc-gt2": {
+      "tip": "Quita la mayor parte del freno antes de girar. Dosifica el gas a la salida.",
+      "evidence": "El alto par del Mercedes-AMG GT2 exige precisión con el gas en los primeros metros de aceleración.",
+      "source": "Coach Dave Academy · Mercedes-AMG GT2"
+    },
+    "iracing-gt3": {
+      "tip": "Llega rápido al objetivo sin pasarte. Empieza a soltar antes de girar.",
+      "evidence": "En seco se recomienda practicar al 65–70 %. SimGym usa el extremo superior. El valor varía según el coche y la curva.",
+      "source": "Sambo Academy · frenada en iRacing"
+    },
+    "iracing-gt4": {
+      "tip": "Carga suavemente las ruedas delanteras. Suelta progresivamente al entrar en curva.",
+      "evidence": "Con el Aston Martin Vantage GT4 como ejemplo, los instructores recomiendan la frenada regresiva para controlar la carga delantera.",
+      "source": "Coach Dave Academy · Vantage GT4"
+    },
+    "ac-gt3": {
+      "tip": "Frena con decisión. Suelta con suavidad en curva y acelera progresivamente.",
+      "evidence": "En la primera curva de Spa con el McLaren MP4-12C GT3 importan la frenada progresiva, el trail braking y el gas suave.",
+      "source": "Track Titan · Assetto Corsa, Spa"
+    },
+    "lmu-lmgt3": {
+      "tip": "Practica la precisión en el pico. Termina de girar el coche antes de acelerar fuerte.",
+      "evidence": "Los desarrolladores aconsejan mantenerse cerca del umbral del ABS. La posición del pedal depende del coche y los ajustes.",
+      "source": "Le Mans Ultimate · ABS en LMGT3"
+    },
+    "lmu-hypercar": {
+      "tip": "Empieza a soltar en recta y sigue al entrar en curva.",
+      "evidence": "A alta velocidad la carga aerodinámica permite frenar fuerte. Reduce la presión al perder velocidad para evitar bloqueos.",
+      "source": "Sim Racing Cockpit · Hypercar"
+    },
+    "lmu-lmp2": {
+      "tip": "Frena en recta y reduce la presión al bajar la velocidad. Suelta el freno suavemente hasta cero.",
+      "evidence": "El Oreca 07 ELMS no tiene ABS de serie. Es vital empezar a soltar a tiempo al perder carga aerodinámica.",
+      "source": "Coach Dave Academy · Oreca 07 ELMS"
+    }
+  }
+}

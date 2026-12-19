@@ -1,0 +1,997 @@
+{
+  "errors": {
+    "inputGap": "Eingabelücke über 50 ms",
+    "centerWheel": "Lenkrad zentrieren",
+    "turnWheel": "Bis zum Ziel lenken",
+    "liftGas": "Gas loslassen",
+    "liftBrake": "Bremse lösen",
+    "liftPedal": "Pedal loslassen",
+    "matchLevel": "Zielwert einstellen",
+    "unknownSim": "Unbekannter Simulator",
+    "pedalsOnly": "Pedalübung auswählen",
+    "missingExercise": "Übung nicht gefunden",
+    "invalidAxis": "Grenzen, Mitte und Totzonen der Achse prüfen",
+    "invalidHardware": "Ungültige Hardwareeinstellungen",
+    "invalidButtons": "Tastenbelegung prüfen",
+    "wrongVersion": "Zielversion stimmt nicht überein",
+    "invalidExercise": "Ungültige Übungseinstellungen",
+    "invalidSettings": "Version und Einstellungsprofil prüfen",
+    "wrongProfile": "Profil passt nicht zu den Einstellungen",
+    "saveSettings": "Einstellungen konnten nicht gespeichert werden",
+    "workerStopped": "Eingabe gestoppt",
+    "returnTraining": "Zurück zum Training",
+    "switchExercise": "Übungswechsel",
+    "noSession": "Kein laufendes Training",
+    "notPaused": "Training läuft noch",
+    "paused": "Training pausiert",
+    "exit": "Beenden",
+    "unknownCommand": "Unbekannter Befehl",
+    "startCanceled": "Start abgebrochen",
+    "focusLost": "Fenster nicht mehr aktiv",
+    "configuring": "Hardware einrichten",
+    "profileChanged": "Profil geändert",
+    "lostDevice": "Gerät getrennt",
+    "invalidSeries": "Passende Übung und Serienparameter auswählen",
+    "selectPhase": "Übungsphase auswählen",
+    "drillsOnly": "Phasenauswahl nur im Einzeltraining",
+    "needBrake": "Bremse anschließen und zuweisen",
+    "needThrottle": "Gas anschließen und zuweisen",
+    "needWheel": "Lenkrad anschließen und zuweisen",
+    "invalidAngle": "Winkel überschreitet den halben Lenkradbereich",
+    "linkUnavailable": "Link nicht verfügbar",
+    "sourceFailed": "Quelle konnte nicht geöffnet werden",
+    "settingsReset": "Beschädigte Einstellungen wurden zurückgesetzt",
+    "historyOffline": "Verlauf nicht verfügbar",
+    "sessionFailed": "Training konnte nicht gespeichert werden",
+    "historyStopped": "Verlaufsdienst nicht verfügbar",
+    "storageSilent": "Speicher antwortet nicht",
+    "deviceRead": "Lesefehler am Gerät",
+    "directInput": "DirectInput-Fehler",
+    "deviceOpen": "Gerät konnte nicht geöffnet werden",
+    "deviceAcquire": "Gerätezugriff fehlgeschlagen",
+    "disconnected": "Getrennt",
+    "duplicateAxis": "Separate Achsen zuweisen oder kombinierte Achse aktivieren",
+    "independentRequired": "Für die Überlappungsprüfung sind zwei getrennte Achsen nötig",
+    "invalidCombined": "Neutralstellung und beide Endlagen auf gegenüberliegenden Seiten erfassen",
+    "needBoth": "Bremse und Gas anschließen und zuweisen"
+  },
+  "restore": "Wiederherstellen",
+  "maximize": "Maximieren",
+  "windowControls": "Fenstersteuerung",
+  "minimize": "Minimieren",
+  "close": "Schließen",
+  "noProfile": "Profil nicht im Katalog",
+  "retryFocus": "Fenster inaktiv. Training erneut starten.",
+  "loadingApp": "SimGym wird geladen…",
+  "toWarmup": "Zum Aufwärmen",
+  "toProgress": "Zum Fortschritt",
+  "library": "Katalog",
+  "warmup": "Aufwärmen",
+  "progress": "Fortschritt",
+  "noDevices": "Keine Geräte",
+  "back": "Zurück",
+  "hardware": "Hardware",
+  "fullscreenKey": "Vollbild (F11)",
+  "fullscreen": "Vollbild",
+  "holdStill": "Achse 1,5 s lang stillhalten",
+  "moveAxis": "Nur die gewünschte Achse bewegen",
+  "pressButton": "Taste am Controller drücken",
+  "noisyAxis": "Rauschen über 5 %. Kalibrierung prüfen und bei ruhender Achse erneut messen.",
+  "noiseRange": "Rauschbereich ·",
+  "points": "PP",
+  "noSignal": "Kein eindeutiges Signal. Erneut versuchen oder Achse manuell wählen.",
+  "occupied": "Taste bereits belegt ·",
+  "profile": "Profil",
+  "rigLabel": "Hardwareprofil",
+  "createRig": "Profil erstellen",
+  "rigName": "Profilname",
+  "rate": "Abfragerate",
+  "hz": "Hz",
+  "devices": "GERÄTE ·",
+  "axes": "Achsen",
+  "buttonsCount": "· Tasten",
+  "plugIn": "Controller anschließen. Die Liste wird automatisch aktualisiert.",
+  "axis": "Achse",
+  "slider": "Schieberegler",
+  "notAssigned": "Nicht zugewiesen",
+  "disconnected": "Getrennt",
+  "detectAxis": "Achse erkennen",
+  "signal": "Signal",
+  "calibration": "Gelöste und dann voll gedrückte Pedalposition erfassen. Die Richtung wird automatisch erkannt.",
+  "released": "Gelöst",
+  "pressed": "Gedrückt",
+  "record": "Erfassen",
+  "deadLow": "Totzone unten, %",
+  "deadHigh": "Totzone oben, %",
+  "filter": "Filter, ms",
+  "invert": "Umkehren",
+  "measure": "Rauschen messen ·",
+  "chooseAxis": "Achse auswählen oder auf „Achse erkennen“ klicken und das Pedal bewegen.",
+  "listening": "Drücken…",
+  "assign": "Zuweisen",
+  "remove": "Entfernen",
+  "cancel": "Abbrechen",
+  "save": "Speichern",
+  "setup": "Hardware einrichten",
+  "brake": "Bremse",
+  "throttle": "Gas",
+  "unfavorite": "Aus Favoriten entfernen",
+  "favorite": "Zu Favoriten hinzufügen",
+  "categories": "Übungskategorien",
+  "pedals": "Pedale",
+  "continueTraining": "Training fortsetzen",
+  "quickStart": "Schnellstart",
+  "start": "Start",
+  "warmupDuration": "5, 10 oder 15 Minuten",
+  "variants": "Var.",
+  "difficulty": "Schwierigkeit",
+  "allPedals": "Alle Pedale",
+  "brakeOnly": "Nur Bremse",
+  "throttleOnly": "Nur Gas",
+  "both": "Beide Pedale",
+  "ready": "Startbereit",
+  "emptyFavorites": "Hier erscheinen deine Favoriten",
+  "emptySearch": "Keine passenden Übungen",
+  "starHint": "Auf den Stern einer Übungskarte klicken.",
+  "filtersHint": "Filter ändern oder Achsenzuweisung prüfen.",
+  "resetFilters": "Filter zurücksetzen",
+  "allExercises": "Alle Übungen",
+  "last": "Zuletzt",
+  "best": "Beste",
+  "variantsTitle": "Var. ·",
+  "variant": "Variante ·",
+  "brakePeak": "Bremsspitze",
+  "releaseMid": "Halber Bremsabbau",
+  "gasMid": "Halber Gasaufbau",
+  "offsetHint": "Immer am selben Punkt bremsen. Alle fünf Versuche 100 ms früher lösen. Die drei Serien vergleichen.",
+  "nearTolerance": "Achsrauschen nahe der Toleranz",
+  "exercisePath": "Übungspfad",
+  "backSelection": "Zurück zur Auswahl (Esc)",
+  "variation": "Übungsvariante",
+  "secondProfile": "Zweites Profil",
+  "closeComparison": "Vergleich schließen",
+  "compare": "Profile vergleichen",
+  "timeLabel": "Zeit",
+  "tolerance": "Toleranz",
+  "loading": "Laden…",
+  "attempts15": "15 Versuche",
+  "series10": "Serie mit 10 Versuchen",
+  "fadeHints": "Hinweise verschwinden allmählich",
+  "unlimited": "Unbegrenzte Versuche",
+  "tempo": "Tempo",
+  "startMode": "Start",
+  "byMotion": "Bei Bewegung",
+  "onCue": "Auf Signal",
+  "delay": "Vorbereitung",
+  "sec": "s",
+  "repeat": "Wiederholen",
+  "auto": "Auto",
+  "manual": "Manuell",
+  "hints": "Hinweise",
+  "full": "Alle",
+  "brief": "Kurz",
+  "hidden": "Aus",
+  "sound": "Ton",
+  "on": "Ein",
+  "off": "Aus",
+  "afterCountdown": "Start nach dem Countdown",
+  "moveIn250": "Innerhalb von 250 ms nach dem Signal bewegen",
+  "moveWhenReady": "Bei Bereitschaft bewegen",
+  "starting": "Startet…",
+  "configureAxes": "Achsen einrichten",
+  "startTraining": "Training starten",
+  "warmupResults": "Aufwärmergebnisse",
+  "warmupTitle": "Aufwärmen ·",
+  "min": "min",
+  "warmupHint": "Bremse und Gas. Nach einer Minute wechselt die Übung automatisch am Ende des laufenden Versuchs.",
+  "pass": "Bestanden",
+  "of": "von",
+  "minuteBlock": "1 min",
+  "restart": "Neu starten",
+  "resumeWarmup": "Aufwärmen fortsetzen",
+  "startWarmup": "Aufwärmen starten",
+  "simProfile": "Simulatorprofil",
+  "peak": "Spitze",
+  "aboutProfile": "Zum Profil",
+  "dryTarget": "Trainingsziel · trockene Strecke · v",
+  "straightPeak": "Spitze auf der Geraden",
+  "disclaimer": ". Prozentwerte und Kurven dienen dem Training. Im Spiel hängen sie von Fahrzeug und Kurve ab. SimGym misst weder ABS noch TC.",
+  "withHints": "Mit Hinweisen",
+  "noHints": "Ohne Hinweise",
+  "phase": "Phase",
+  "archive": "Archiv 0.3",
+  "finishForMean": "Versuch abschließen, um die mittlere Genauigkeit zu sehen.",
+  "meanAccuracy": "Ø Genauigkeit",
+  "last20": "· letzte 20",
+  "trendDelta": "Änderung vom ersten zum letzten Punkt",
+  "repeatToCompare": "Übung mit denselben Einstellungen wiederholen und mit dem ersten Training vergleichen.",
+  "trendLabel": "Mittlere Genauigkeit je Training, chronologisch.",
+  "progressCaption": "FORTSCHRITT",
+  "firstAttempt": "Dein erster Versuch wartet",
+  "historyHint": "Übung abschließen, um eine Bestleistung zu erzielen. Mit denselben Einstellungen wiederholen und die Genauigkeit vergleichen.",
+  "chooseExercise": "Übung wählen",
+  "total": "Gesamt",
+  "hour": "Std.",
+  "exerciseLabel": "Übung",
+  "conditions": "Vergleichsbedingungen",
+  "personalBest": "Bestleistung",
+  "noRecord": "Noch keine Bestleistung",
+  "bestStreak": "Beste Serie",
+  "passed": "Bestanden",
+  "history": "Verlauf",
+  "matchingOnly": "Nur gewählte Einstellungen",
+  "dateLabel": "Datum",
+  "paceWidth": "Tempo und Toleranz",
+  "accuracy": "Genauigkeit",
+  "accuracySpread": "Streuung der Genauigkeit",
+  "toLibrary": "Zum Katalog",
+  "showMore": "Mehr anzeigen",
+  "releaseBy": "Lösen um",
+  "pressBy": "Drücken um",
+  "actual": "Ist",
+  "outside": "Außerhalb",
+  "liftGas": "↓ Gas loslassen",
+  "liftBrake": "↓ Bremse lösen",
+  "inRange": "Im Bereich",
+  "byMemory": "Aus dem Gedächtnis",
+  "release": "Lösen",
+  "normal": "normal",
+  "earlier100": "−100 ms",
+  "earlier200": "−200 ms",
+  "attempt": "Versuch",
+  "streak": "Serie",
+  "withGraph": "Mit Grafik",
+  "gauges": "Nur Anzeigen",
+  "pause": "Pause",
+  "resume": "Fortsetzen",
+  "fail": "Verfehlt",
+  "allPassed": "Alle Phasen bestanden",
+  "releaseReaction": "Lösereaktion",
+  "ms": "ms",
+  "reaction": "Reaktion",
+  "releaseNow": "Jetzt lösen!",
+  "waitCue": "Signal abwarten",
+  "releasing": "Lösen",
+  "pressing": "Drücken",
+  "startsIn": "Start in",
+  "initialPosition": "Ausgangsposition",
+  "within": "in",
+  "hold": "Halten",
+  "tolerancePlus": "Toleranz ±",
+  "next": "Weiter",
+  "stop": "Beenden",
+  "finishPhase": "Phase für eine Empfehlung abschließen.",
+  "repeatPhase": "Phase im gleichen Tempo wiederholen. Fünf präzise Versuche in Folge anstreben.",
+  "phaseMetrics": "Alle Phasenwerte",
+  "pedalPeak": "Pedalspitze",
+  "buildUp": "Druckaufbau",
+  "releaseDelta": "Abweichung beim Lösen",
+  "timeIn": "Zeit im Bereich",
+  "peakError": "Größter Fehler",
+  "atEnd": "Endabweichung",
+  "jerks": "Ruckeln",
+  "speed": "Tempo",
+  "perSecond": "/s",
+  "worst": "Minimum",
+  "meanError": "Ø Fehler",
+  "spread": "Streuung",
+  "fiveRequired": "Ab 5 Versuchen",
+  "results": "Ergebnis",
+  "completed": "beendet ·",
+  "lastAttempt": "Letzter Versuch",
+  "compareWith": "Vergleichen mit",
+  "sessionBest": "Beste der Sitzung",
+  "noComparison": "Ohne Vergleich",
+  "releasedAfter": "Gelöst nach",
+  "noAttemptsYet": "Noch keine Versuche",
+  "recordLabel": "Rekord",
+  "sessionErrors": "Fehler im Training ·",
+  "noErrors": "Keine Fehler",
+  "noData": "Keine Daten",
+  "phaseReview": "Phasenanalyse",
+  "weakPhase": "Schwache Phase",
+  "selectReview": "Phase zur Analyse",
+  "sessionMean": "Sitzungsmittel",
+  "timeTarget": "Dauer / Ziel",
+  "nextStep": "Nächster Schritt",
+  "drillPhase": "Phase üben",
+  "wholeExercise": "Ganze Übung",
+  "repeatTask": "Übung wiederholen",
+  "startAgain": "Neu starten",
+  "plotLabel": "Pedalstellung je Phase",
+  "strong": "Präzise Ausführung. Wechsel zwischen Bremse und Gas üben.",
+  "focus": "Übungsschwerpunkt ·",
+  "repeatCompare": "Wiederholen und Genauigkeit vergleichen.",
+  "finishForReview": "Versuch für die Analyse abschließen",
+  "meanScore": "Ø Punkte",
+  "noCompleted": "Kein vollständiger Versuch",
+  "skillScores": "Punkte nach Fähigkeit · Sitzungsmittel",
+  "offsetCompare": "Lösezeitpunkte im Vergleich",
+  "rounds": "Versuche der Serie",
+  "regular": "Normal",
+  "early100": "100 ms früher",
+  "early200": "200 ms früher",
+  "spreadLabel": "· Streuung",
+  "noAttempts": "Keine Versuche",
+  "chooseLanguage": "Sprache wählen",
+  "buttons": "Tasten",
+  "button": "Taste",
+  "combined": "Kombinierte Achse",
+  "neutral": "Neutral",
+  "pairHint": "Erst beide Pedale lösen und Neutralwert erfassen. Dann Bremse und Gas einzeln durchtreten und erfassen. Die Endlagen müssen beidseits des Neutralwerts liegen.",
+  "pairLimit": "Nur Übungen mit einem Pedal.",
+  "noGame": "Ohne festen Simulator",
+  "universal": "Universell",
+  "streakTemplate": "{n} in Folge",
+  "spreadTemplate": "Streuung von {n} PP. In gleichmäßigem Tempo wiederholen.",
+  "problemTemplate": "{issue} · Versuche {n} von {total}",
+  "reduce": "Am Phasenende den Druck um {n} senken.",
+  "increase": "Am Phasenende den Druck um {n} erhöhen.",
+  "warmupTemplate": "Übungen · {n} von {total}　/　Versuche · {attempts}",
+  "controls": {
+    "start": "Start / Auswahl",
+    "pause": "Pause / weiter",
+    "repeat": "Wiederholen",
+    "next": "Nächste Übung",
+    "stop": "Beenden · 0,9 s",
+    "back": "Zurück",
+    "up": "Oben",
+    "down": "Unten",
+    "left": "Links",
+    "right": "Rechts"
+  },
+  "scopes": {
+    "all": "Alle Übungen",
+    "favorites": "Favoriten",
+    "threshold": "Bremsen",
+    "hold": "Druckkontrolle",
+    "brake": "Lösen und Trail",
+    "gas": "Gas",
+    "switch": "Pedalwechsel"
+  },
+  "modes": {
+    "free": "Freies Training",
+    "stability": "Konstanz",
+    "memory": "Muskelgedächtnis",
+    "warmup": "Aufwärmen",
+    "drill": "Phasentraining",
+    "offset": "Lösepunkt finden"
+  },
+  "groupHints": {
+    "accAttack": "Ziel in einer Bewegung erreichen und halten.",
+    "accHold": "Druck bis zum Signal halten.",
+    "accRelease": "Restdruck ohne Rückprall oder Nachdrücken treffen.",
+    "accMicro": "Die letzten Prozent sanft lösen.",
+    "threshold": "Ziel mit einem Druck ohne Überschwingen erreichen.",
+    "ramp": "Auf die Pedalgeschwindigkeit achten.",
+    "hold": "Bremse im engen Zielbereich halten.",
+    "steps": "Stufen ohne Nachkorrekturen wechseln.",
+    "brake": "Bremse drücken, halten und entlang der Kurve sanft lösen.",
+    "timedTrail": "Druck im vorgegebenen Tempo sanft senken.",
+    "gas": "Gas präzise dosieren.",
+    "switch": "Pedale nicht gleichzeitig drücken."
+  },
+  "families": {
+    "acc-attack-150": "Bremsansatz",
+    "acc-hold-medium": "Vor dem Lösen halten",
+    "acc-micro-15": "Feindosierung",
+    "threshold-80": "Bremsschwelle",
+    "ramp-up": "Gleichmäßigkeit",
+    "hold-35": "Halten",
+    "steps-up": "Stufen",
+    "brake-linear": "Bremse lösen",
+    "acc-release-35": "Kontrolliertes Lösen",
+    "timed-double": "Trail-Braking nach Zeit",
+    "gas-open": "Gaskontrolle",
+    "switch-clean": "Pedalwechsel"
+  },
+  "issues": {
+    "UnderPress": "Zu wenig Bremsdruck",
+    "SlowPress": "Langsamer Druckaufbau",
+    "ExcessiveBrake": "Zu viel Bremsdruck",
+    "ThrottleLift": "Erneut Gas weggenommen",
+    "AbruptTail": "Letzte 15 % abrupt gelöst",
+    "FalseStart": "Fehlstart",
+    "Timeout": "Zeit abgelaufen",
+    "Missing": "Keine Pedalbewegung",
+    "Overlap": "Pedalüberlappung",
+    "BrakeDump": "Bremse abrupt gelöst",
+    "Reapply": "Bremse erneut gedrückt",
+    "Reaction": "Reaktion über 250 ms",
+    "EarlyRelease": "Zu früh gelöst",
+    "LateRelease": "Zu spät gelöst",
+    "EarlyThrottle": "Zu früh Gas",
+    "LateThrottle": "Zu spät Gas",
+    "ExcessiveThrottle": "Zu viel Gas",
+    "FastRelease": "Zu schnell gelöst",
+    "SlowRelease": "Zu langsam gelöst",
+    "Outside": "Unter 80 % im Zielbereich",
+    "TooFast": "Zu schnell",
+    "TooSlow": "Zu langsam",
+    "WrongWay": "Falsche Richtung",
+    "EarlyTurn": "Zu früh eingelenkt",
+    "LostAngle": "Lenkwinkel verloren",
+    "Correction": "Unnötige Korrektur",
+    "Stall": "Bewegung gestoppt"
+  },
+  "tips": {
+    "UnderPress": "Zielspitze erreichen. Bei voll gedrücktem Pedal die Kalibrierung prüfen.",
+    "SlowPress": "Druck in einer schnellen Bewegung ohne Pause aufbauen.",
+    "ExcessiveBrake": "Bremsdruck auf die obere Zielgrenze senken.",
+    "ThrottleLift": "Die ersten 30 % Gas sanfter geben, um erneutes Lupfen zu vermeiden.",
+    "AbruptTail": "Die letzten 15 % langsam lösen. Kontakt zum Pedal halten.",
+    "FalseStart": "Ausgangsposition bis zum Signal halten.",
+    "Timeout": "Auf Signal bewegen und die Phase rechtzeitig beenden.",
+    "Missing": "Ausgangsposition prüfen und den gesamten Pedalweg nutzen.",
+    "Overlap": "Ein Pedal ganz lösen, bevor das andere gedrückt wird.",
+    "BrakeDump": "Bremse sanfter lösen, besonders am Anfang.",
+    "Reapply": "Bremse in einem Zug ohne Nachdrücken lösen.",
+    "Reaction": "Pedal innerhalb von 250 ms nach dem Signal bewegen.",
+    "EarlyRelease": "Bremse vor dem Lösen etwas länger halten.",
+    "LateRelease": "Bremse früher lösen.",
+    "EarlyThrottle": "Etwas später Gas geben.",
+    "LateThrottle": "Früher Gas geben.",
+    "ExcessiveThrottle": "Sanfter Gas geben und die Obergrenze beachten.",
+    "FastRelease": "Bremse langsamer lösen.",
+    "SlowRelease": "Bremse schneller lösen.",
+    "Outside": "Tempo senken und mindestens 80 % der Phase im Zielbereich bleiben."
+  },
+  "levels": [
+    "Alle Stufen",
+    "Einsteiger",
+    "Mittel",
+    "Schwer"
+  ],
+  "hintNames": [
+    "Mit Hinweisen",
+    "Kurz",
+    "Ziel verblasst",
+    "Ohne Hinweise"
+  ],
+  "skills": [
+    "Drucktempo",
+    "Spitze und Halten",
+    "Lösepunkt",
+    "Lösekurve",
+    "Trail nach Zeit",
+    "Letzte 15 %",
+    "Gaskontrolle"
+  ],
+  "programs": {
+    "acc-hold-medium": {
+      "name": "Lösezeitpunkt",
+      "detail": "3 Serien à 5"
+    },
+    "acc-hold-variable": {
+      "name": "Lösereaktion",
+      "detail": "Signal nach 0,5–2 s"
+    },
+    "timed-double": {
+      "name": "Trail aus Erinnerung",
+      "detail": "Sanftes Lösen"
+    },
+    "switch-clean": {
+      "name": "Bremse und Gas",
+      "detail": "10 Versuche"
+    }
+  },
+  "exercises": {
+    "brake-linear": {
+      "name": "Gleichmäßig lösen ab {b80}",
+      "hint": "Bis {b80} bremsen, halten und gleichmäßig lösen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "brake-dump": {
+      "name": "Schnell auf {p2@0.2} lösen",
+      "hint": "Anfangs mehr als die Hälfte des Drucks abbauen. Den Rest sanft auf null senken.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "brake-progressive": {
+      "name": "Zunehmend schneller lösen",
+      "hint": "Bei {b80} sanft lösen und zum Ende hin schneller werden.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "brake-double": {
+      "name": "In zwei Stufen lösen",
+      "hint": "Bis {p2@0.3} lösen, langsamer werden und dann ganz lösen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "brake-step": {
+      "name": "Stufenweise lösen",
+      "hint": "Von {b80} aus bei {p2@0.3} und {p2@0.7} kurz halten.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "brake-low": {
+      "name": "Letzte {b15} Bremsdruck",
+      "hint": "Leicht bis {b15} bremsen. Sanft ohne Nachdrücken lösen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "brake-attack": {
+      "name": "Schnell auf {b80}",
+      "hint": "Sofort {b80} treffen. Kurz halten und gleichmäßig lösen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "brake-hold": {
+      "name": "Vor dem Lösen halten",
+      "hint": "Bremse bei {b80} stabilisieren. Auf die fallende Kurve warten und sanft lösen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "threshold-60": {
+      "name": "{b60} treffen",
+      "hint": "Mit einem Druck {b60} erreichen. Halten und sanft lösen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "threshold-80": {
+      "name": "Schwelle bei {b80}",
+      "hint": "Schnell auf {b80} bremsen, ohne zu überziehen. Halten und in einem Zug lösen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "threshold-95": {
+      "name": "Am Limit bei {b95}",
+      "hint": "Bei {b95} den Druck halten. Obere Toleranzgrenze beachten.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "ramp-up": {
+      "name": "Langsam auf {b80}",
+      "hint": "Bremsdruck gleichmäßig bis {b80} erhöhen. Am Ende nicht schneller werden.",
+      "phases": [
+        "Aufbau"
+      ]
+    },
+    "ramp-down": {
+      "name": "Langes Lösen ab {b90}",
+      "hint": "Mit {b90} beginnen. Entlang der Linie bis null lösen.",
+      "phases": [
+        "Lösen"
+      ]
+    },
+    "ramp-wave": {
+      "name": "Welle bis {b75}",
+      "hint": "Sanft auf {b75} bremsen und sofort die Bewegung umkehren.",
+      "phases": [
+        "Aufbau",
+        "Lösen"
+      ]
+    },
+    "ramp-micro": {
+      "name": "Feindruck {b2}–{b12}",
+      "hint": "Bei {b2} beginnen, über {b6} auf {b12} erhöhen und zum leichten Kontakt zurückkehren.",
+      "phases": [
+        "Kontakt",
+        "Auf {b6} drücken",
+        "Halten",
+        "Auf {b12} drücken",
+        "Halten",
+        "Zurück auf {b2}"
+      ]
+    },
+    "hold-15": {
+      "name": "Leicht auf {b15}",
+      "hint": "Sanft auf {b15} bremsen. Leichten Druck bis zum Lösen halten.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "hold-35": {
+      "name": "{b35} halten",
+      "hint": "Auf {b35} bremsen und den Druck konstant halten.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "hold-70": {
+      "name": "{b70} halten",
+      "hint": "Bis zum Ende des Plateaus {b70} halten. Druck nicht abfallen lassen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "steps-up": {
+      "name": "Drei Stufen aufwärts",
+      "hint": "Nacheinander {b30}, {b60} und {b90} halten. Dann lösen.",
+      "phases": [
+        "Auf {b30} drücken",
+        "{b30} halten",
+        "Auf {b60} drücken",
+        "{b60} halten",
+        "Auf {b90} drücken",
+        "{b90} halten",
+        "Lösen"
+      ]
+    },
+    "steps-down": {
+      "name": "Von {b85} auf {b10}",
+      "hint": "Bei {b85} beginnen. Druck in gleich großen Schritten senken.",
+      "phases": [
+        "{b85} halten",
+        "Auf {b60} lösen",
+        "{b60} halten",
+        "Auf {b35} lösen",
+        "{b35} halten",
+        "Auf {b10} lösen",
+        "{b10} halten",
+        "Lösen"
+      ]
+    },
+    "steps-mixed": {
+      "name": "Stufenwechsel",
+      "hint": "Nacheinander {b45}, {b80}, {b20} und {b65} ohne Nachkorrekturen treffen.",
+      "phases": [
+        "Auf {b45} drücken",
+        "{b45} halten",
+        "Auf {b80} drücken",
+        "{b80} halten",
+        "Auf {b20} lösen",
+        "{b20} halten",
+        "Auf {b65} drücken",
+        "{b65} halten",
+        "Lösen"
+      ]
+    },
+    "timed-short": {
+      "name": "Kurzer Trail ab {b90}",
+      "hint": "Nach der Spitze bei {b90} den Großteil des Drucks sofort abbauen. Die letzten {b10} kontrollieren.",
+      "phases": [
+        "Drücken",
+        "Trail"
+      ]
+    },
+    "timed-long": {
+      "name": "Langer Trail ab {b65}",
+      "hint": "Bei {b65} halten. Anfangs schnell lösen und allmählich langsamer werden.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Trail"
+      ]
+    },
+    "timed-double": {
+      "name": "Trail in zwei Stufen",
+      "hint": "Nach der Spitze bei {b85} auf {b30} lösen. Den Rest sanft auslaufen lassen.",
+      "phases": [
+        "Drücken",
+        "Halten",
+        "Auf {b30} lösen",
+        "Feinlösen"
+      ]
+    },
+    "gas-open": {
+      "name": "Gas von 0 bis 100 %",
+      "hint": "Sanft Gas geben. In der Mitte schneller werden und sanft bis zum Anschlag drücken.",
+      "phases": [
+        "Beschleunigen"
+      ]
+    },
+    "gas-hold": {
+      "name": "45 % Gas",
+      "hint": "45 % Gas treffen. Pedal stillhalten und sanft lösen.",
+      "phases": [
+        "Aufbau",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "gas-return": {
+      "name": "Gas auf 25 % senken",
+      "hint": "Von Vollgas sanft auf 25 % gehen, halten und wieder beschleunigen.",
+      "phases": [
+        "Lösen",
+        "Halten",
+        "Rückkehr"
+      ]
+    },
+    "gas-blips": {
+      "name": "Drei Gasstöße",
+      "hint": "Drei gleiche Gasstöße bis 65 % geben. Dazwischen ganz lösen.",
+      "phases": [
+        "Gasstoß 1",
+        "Lösen 1",
+        "Pause",
+        "Gasstoß 2",
+        "Lösen 2",
+        "Pause",
+        "Gasstoß 3",
+        "Lösen 3"
+      ]
+    },
+    "switch-clean": {
+      "name": "Von Bremse zu Gas",
+      "hint": "Bis {b65} bremsen. Nach vollständigem Lösen sanft bis 80 % Gas geben.",
+      "phases": [
+        "Bremsen",
+        "Halten",
+        "Lösen",
+        "Beschleunigen"
+      ]
+    },
+    "switch-coast": {
+      "name": "Wechsel mit Rollphase",
+      "hint": "Nach der Bremsspitze bei {b80} beide Pedale lösen. Pause abwarten und Gas geben.",
+      "phases": [
+        "Bremsen",
+        "Halten",
+        "Trail",
+        "Rollen",
+        "Beschleunigen"
+      ]
+    },
+    "switch-hairpin": {
+      "name": "Haarnadel-Ausgang",
+      "hint": "Von Vollgas auf {b95} Bremse wechseln. Lösen, 20 % Gas halten und beschleunigen.",
+      "phases": [
+        "Gas weg",
+        "Bremsen",
+        "Halten",
+        "Trail",
+        "Gas geben",
+        "Halten",
+        "Beschleunigen"
+      ]
+    },
+    "switch-double": {
+      "name": "Doppelwechsel",
+      "hint": "Zwischen den Bremsungen 55 % Gas geben. Nach dem zweiten Lösen auf 100 % beschleunigen.",
+      "phases": [
+        "Erster Eingang",
+        "Erster Trail",
+        "Gas geben",
+        "Gas weg",
+        "Zweiter Eingang",
+        "Zweiter Trail",
+        "Beschleunigen"
+      ]
+    },
+    "acc-attack-250": {
+      "name": "{b100} in 250 ms",
+      "hint": "Schnell {b100} erreichen und ohne Überschwingen halten.",
+      "phases": [
+        "Ansatz",
+        "Halten"
+      ]
+    },
+    "acc-attack-200": {
+      "name": "{b100} in 200 ms",
+      "hint": "Mit einem Druck {b100} erreichen. Direkt nach der Spitze nicht nachlassen.",
+      "phases": [
+        "Ansatz",
+        "Halten"
+      ]
+    },
+    "acc-attack-150": {
+      "name": "{b100} in 150 ms",
+      "hint": "Auf der Geraden schnell und ohne Pause {b100} erreichen. Bis zum Ende halten.",
+      "phases": [
+        "Ansatz",
+        "Halten"
+      ]
+    },
+    "acc-reaction": {
+      "name": "Start auf Signal",
+      "hint": "Signal abwarten und in 200 ms auf {b100} drücken. Reaktion und Fußbewegung werden getrennt bewertet.",
+      "phases": [
+        "Ansatz",
+        "Halten"
+      ]
+    },
+    "acc-hold-short": {
+      "name": "Kurz halten",
+      "hint": "Kurz {b100} halten. Dann den Großteil des Drucks gleichmäßig abbauen.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen",
+        "Feinlösen"
+      ]
+    },
+    "acc-hold-medium": {
+      "name": "Mittellang halten",
+      "hint": "Auf der Geraden halten. Lösepunkt abwarten und am Kurveneingang leichten Druck halten.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen",
+        "Feinlösen"
+      ]
+    },
+    "acc-hold-long": {
+      "name": "Lange halten",
+      "hint": "{b100} ohne Nachlassen halten. Erst lösen, wenn die Kurve fällt.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen",
+        "Feinlösen"
+      ]
+    },
+    "acc-hold-variable": {
+      "name": "Variabel halten",
+      "hint": "Das Signal kommt nach 0,5–2 s. Bis zum Licht- und Tonsignal {b100} halten.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen",
+        "Feinlösen"
+      ]
+    },
+    "acc-release-50": {
+      "name": "Auf {b50} lösen",
+      "hint": "In 300 ms den Großteil des Drucks abbauen. Bei {b50} verlangsamen und sanft auf null lösen.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen",
+        "Feinlösen"
+      ]
+    },
+    "acc-release-35": {
+      "name": "Auf {b35} lösen",
+      "hint": "In 300 ms den Großteil des Drucks abbauen. Bei {b35} verlangsamen und sanft auf null lösen.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen",
+        "Feinlösen"
+      ]
+    },
+    "acc-release-20": {
+      "name": "Auf {b20} lösen",
+      "hint": "In 300 ms den Großteil des Drucks abbauen. Bei {b20} verlangsamen und sanft auf null lösen.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen",
+        "Feinlösen"
+      ]
+    },
+    "acc-two-stage": {
+      "name": "Zwei Lösestufen",
+      "hint": "Druck auf {b45}, dann auf {b15} senken. Sanft ohne Nachdrücken beenden.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen",
+        "Lösen",
+        "Feinlösen"
+      ]
+    },
+    "acc-progressive": {
+      "name": "Sanfter Übergang",
+      "hint": "Sanft beginnen. In der Mitte schneller lösen und die letzten {b10} fein dosieren.",
+      "phases": [
+        "Ansatz",
+        "Halten",
+        "Lösen"
+      ]
+    },
+    "acc-micro-15": {
+      "name": "Letzte {b15}",
+      "hint": "Bremse auf {b15} stellen. Ruckfrei lösen und bis zum letzten Millimeter Kontakt halten.",
+      "phases": [
+        "Feinlösen"
+      ]
+    },
+    "acc-micro-10": {
+      "name": "Letzte {b10}",
+      "hint": "Bremse auf {b10} stellen. Ruckfrei lösen und bis zum letzten Millimeter Kontakt halten.",
+      "phases": [
+        "Feinlösen"
+      ]
+    },
+    "acc-micro-5": {
+      "name": "Letzte {b5}",
+      "hint": "Bremse auf {b5} stellen. Ruckfrei lösen und bis zum letzten Millimeter Kontakt halten.",
+      "phases": [
+        "Feinlösen"
+      ]
+    },
+    "acc-touch": {
+      "name": "Leichter Kontakt",
+      "hint": "Zwei Sekunden {b7} Bremsdruck halten. Nicht ganz lösen oder erneut drücken.",
+      "phases": [
+        "Halten"
+      ]
+    }
+  },
+  "simulators": {
+    "universal": {
+      "tip": "Sanfte Pedalbewegung und sauberen Wechsel von Bremse zu Gas üben.",
+      "evidence": "Das SimGym-Grundprofil ist fahrzeugunabhängig. In jedem Profil steht der volle Pedalweg zur Verfügung.",
+      "source": "SimGym · Grundlagen"
+    },
+    "acc-gt3": {
+      "tip": "Beim starken Bremsen schnell die Spitze erreichen. Am Kurveneingang sanft lösen.",
+      "evidence": "Am Hungaroring variiert die Dauer des Trail-Brakings je nach Kurve stark. In schnellen Kombinationen früh fertig lösen.",
+      "source": "Popometer · Hungaroring"
+    },
+    "acc-gt4": {
+      "tip": "Last sanft verlagern. Geschwindigkeit am Eingang halten und abruptes Lösen vermeiden.",
+      "evidence": "Beim BMW M4 GT4 beeinflussen Balance und Differenzialeinstellung das Verhalten beim Lösen. Gleichmäßige Entlastung üben.",
+      "source": "Coach Dave Academy · BMW M4 GT4"
+    },
+    "acc-gt2": {
+      "tip": "Vor dem Einlenken den Großteil des Drucks abbauen. Am Ausgang Gas vorsichtig dosieren.",
+      "evidence": "Das hohe Drehmoment des Mercedes-AMG GT2 erfordert beim Beschleunigen von Beginn an präzise Gasdosierung.",
+      "source": "Coach Dave Academy · Mercedes-AMG GT2"
+    },
+    "iracing-gt3": {
+      "tip": "Ziel schnell und ohne Überschwingen erreichen. Vor dem Einlenken mit dem Lösen beginnen.",
+      "evidence": "Der Trainingsbereich auf trockener Strecke liegt bei 65–70 %. SimGym nutzt die Obergrenze. Der Wert kann je nach Fahrzeug und Kurve abweichen.",
+      "source": "Sambo Academy · Bremsen in iRacing"
+    },
+    "iracing-gt4": {
+      "tip": "Last sanft auf die Vorderräder verlagern. Am Kurveneingang allmählich lösen.",
+      "evidence": "Am Beispiel des Aston Martin Vantage GT4 empfehlen Trainer Trail-Braking zur Kontrolle der Vorderachslast.",
+      "source": "Coach Dave Academy · Vantage GT4"
+    },
+    "ac-gt3": {
+      "tip": "Druck entschlossen aufbauen. In der Kurve sanft lösen und allmählich Gas geben.",
+      "evidence": "In der ersten Kurve von Spa sind beim McLaren MP4-12C GT3 progressives Bremsen, Trail-Braking und sanftes Gasgeben wichtig.",
+      "source": "Track Titan · Assetto Corsa, Spa"
+    },
+    "lmu-lmgt3": {
+      "tip": "Die Spitze präzise treffen. Vor starker Beschleunigung die Fahrzeugdrehung abschließen.",
+      "evidence": "Die Entwickler empfehlen, nahe der ABS-Schwelle zu bleiben. Die Pedalstellung hängt von Fahrzeug und Setup ab.",
+      "source": "Le Mans Ultimate · ABS in LMGT3"
+    },
+    "lmu-hypercar": {
+      "tip": "Schon auf der Geraden Druck abbauen. Am Kurveneingang weiter lösen.",
+      "evidence": "Bei hohem Tempo hilft der Abtrieb beim starken Bremsen. Mit sinkender Geschwindigkeit Druck abbauen, damit die Räder nicht blockieren.",
+      "source": "Sim Racing Cockpit · Hypercar"
+    },
+    "lmu-lmp2": {
+      "tip": "Auf der Geraden bremsen und mit sinkendem Tempo den Druck abbauen. Sanft auf null lösen.",
+      "evidence": "Der Oreca 07 ELMS hat serienmäßig kein ABS. Mit abnehmendem Abtrieb ist rechtzeitiges Lösen besonders wichtig.",
+      "source": "Coach Dave Academy · Oreca 07 ELMS"
+    }
+  }
+}

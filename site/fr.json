@@ -1,0 +1,152 @@
+{
+  "title": "SimGym — Entraînement au pédalier pour le simracing sur Windows",
+  "nav": [
+    "Entraînement",
+    "Galerie",
+    "Profils",
+    "Démarrage",
+    "FAQ"
+  ],
+  "language": "Langue",
+  "menu": "Menu",
+  "skip": "Aller à l’entraînement",
+  "kicker": "Entraînement au pédalier pour le simracing",
+  "hero": [
+    "Maîtrisez",
+    "vos pédales."
+  ],
+  "intro": "Travaillez le freinage, le freinage dégressif et la remise des gaz avec SimGym. Utilisez votre pédalier ou une manette sans lancer le simulateur.",
+  "download": "Télécharger pour Windows",
+  "watch": "Essayer la démo",
+  "hardware": [
+    "Pédalier",
+    "Cockpit",
+    "Manette"
+  ],
+  "illustrations": "Illustrations du matériel",
+  "previous": "Image précédente",
+  "next": "Image suivante",
+  "zoom": "Afficher en grand",
+  "close": "Fermer la galerie",
+  "stats": [
+    "Variantes d’exercices",
+    "Profils d’entraînement",
+    "Niveaux de difficulté",
+    "Programmes guidés"
+  ],
+  "demo": "Exercice interactif",
+  "demoLead": "Suivez la consigne du profil Universel. Lancez la lecture ou faites glisser le curseur pour voir la pression demandée à chaque phase.",
+  "play": "Lire l’exercice",
+  "pause": "Pause",
+  "time": "Position dans l’exercice",
+  "cues": [
+    "Appuyez sur le frein jusqu’à 65 % en un seul geste.",
+    "Maintenez 65 % pendant six dixièmes de seconde.",
+    "Relâchez vite au début, puis ralentissez sur les derniers pourcents.",
+    "Une fois le frein à zéro, remettez progressivement les gaz jusqu’à 80 %."
+  ],
+  "gallery": "Au cœur de SimGym",
+  "screens": "Écrans de l’application",
+  "galleryLead": "Six captures de l’application Windows avec des données simulées. Ouvrez une image pour examiner les détails.",
+  "shots": [
+    [
+      "Séance en direct",
+      "Suivez la consigne. La ligne blanche indique votre pression et passe à l’orange si vous sortez de la zone de tolérance."
+    ],
+    [
+      "Catalogue d’exercices",
+      "Choisissez un geste, filtrez par difficulté et ajoutez une variante à vos favoris."
+    ],
+    [
+      "Étalonnage",
+      "Affectez chaque axe puis enregistrez les positions de repos et de fin de course."
+    ],
+    [
+      "Comparaison des profils",
+      "Observez la différence entre ACC GT3 et iRacing GT3 sur le même exercice."
+    ],
+    [
+      "Bilan de séance",
+      "Comparez deux essais et reprenez seulement la phase qui vous a fait perdre en précision."
+    ],
+    [
+      "Progression",
+      "Suivez la précision moyenne et la dispersion de vos résultats dans les mêmes conditions."
+    ]
+  ],
+  "profileTitle": "Un exercice, plusieurs consignes",
+  "profileLead": "Choisissez un profil pour voir son pic de freinage. Ces repères servent à travailler sur piste sèche. La pression idéale varie selon la voiture et le virage.",
+  "peak": "Pic de freinage visé",
+  "profiles": "Profils de simulation",
+  "advice": "Conseils pratiques",
+  "tipsTitle": "Profitez de chaque essai",
+  "tips": [
+    [
+      "Retrouvez la même pression",
+      "Commencez par « Atteindre 60 % » dans le profil Universel. Repérez le premier pic avant de corriger. Après dix essais, regardez la dispersion en plus de la moyenne."
+    ],
+    [
+      "Relâchez plus lentement",
+      "Dans « Trail en deux temps », réglez le rythme sur 0,75×. Passez de 85 % à 30 %, puis relâchez doucement le reste sans appuyer à nouveau."
+    ],
+    [
+      "Soignez les derniers 15 %",
+      "Ouvrez « Derniers 15 % ». Gardez un contact léger avec la pédale en relâchant. Vérifiez que la ligne blanche ne chute pas brutalement à zéro."
+    ],
+    [
+      "Repérez le chevauchement",
+      "Dans « Frein et gaz », vérifiez que le frein revient à zéro avant la remise des gaz. Si les deux pédales se chevauchent, répétez la transition à mi-vitesse."
+    ],
+    [
+      "Testez votre mémoire musculaire",
+      "Lancez « Trail de mémoire ». La cible disparaît au septième essai. Comparez votre dernier relâchement au meilleur et reprenez la phase la moins précise."
+    ]
+  ],
+  "start": "Votre première séance",
+  "steps": [
+    [
+      "Installez SimGym",
+      "Lancez le programme d’installation x64 et choisissez votre langue. Branchez le pédalier ou une manette XInput."
+    ],
+    [
+      "Réglez les axes",
+      "Ouvrez Matériel → Axes. Affectez le frein et l’accélérateur, enregistrez les deux extrémités puis vérifiez la plage de 0 à 100 %. Enregistrez."
+    ],
+    [
+      "Visez 60 %",
+      "Sélectionnez Universel → Seuil de freinage → Atteindre 60 %. Cliquez sur « Commencer la séance ». Seul le frein est nécessaire."
+    ]
+  ],
+  "faq": "Questions fréquentes",
+  "questions": [
+    [
+      "Faut-il un jeu ou un compte ?",
+      "Non. SimGym fonctionne hors ligne, lit directement les axes et conserve vos réglages et votre historique sur cet ordinateur."
+    ],
+    [
+      "Quel matériel puis-je utiliser ?",
+      "Branchez un pédalier DirectInput, une base de volant ou plusieurs périphériques USB. Sur une manette XInput, affectez LT au frein et RT à l’accélérateur. SimGym ne commande pas le moteur du volant."
+    ],
+    [
+      "Mes pédales partagent un axe. Que faire ?",
+      "Activez l’axe combiné, puis enregistrez le neutre et les deux extrémités. Vous avez accès à 45 variantes sur 49. Les quatre transitions entre les pédales exigent deux axes pour mesurer le chevauchement."
+    ],
+    [
+      "Comment la précision est-elle calculée ?",
+      "SimGym mesure le temps passé dans la zone de tolérance. Il faut au moins 80 % dans chaque phase. Pour une cible de 40 % avec ±4 points de tolérance, la plage va de 36 à 44 %."
+    ],
+    [
+      "SimGym lit-il la télémétrie du jeu ?",
+      "Non. Les profils ajustent les consignes. SimGym ne lit pas les fichiers du simulateur, ne détecte pas l’ABS et ne prédit pas le temps au tour."
+    ],
+    [
+      "Quel fichier télécharger ?",
+      "Le programme d’installation inclut WebView2. Si vous avez déjà ce composant, lancez directement simgym.exe. Les deux fichiers bêta sont sans signature numérique. Les sommes SHA-256 figurent sur la page de la version."
+    ]
+  ],
+  "final": "Prêt à vous entraîner ?",
+  "portable": "EXE sans installation",
+  "notes": "Notes de version et SHA-256",
+  "issues": "Signaler un problème",
+  "top": "Haut de page"
+}

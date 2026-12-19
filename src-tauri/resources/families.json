@@ -1,0 +1,22 @@
+[
+  {"name":"Гоночные повороты","skill":"corner","variants":["acc-hairpin","acc-medium","acc-fast","acc-long"]},
+  {"name":"Атака тормоза","skill":"threshold","variants":["acc-attack-150","acc-attack-200","acc-attack-250","acc-reaction"]},
+  {"name":"Трейл на входе","skill":"trail","variants":["acc-trail-classic","trail-linear","trail-fast","acc-trail-early","acc-trail-deep"]},
+  {"name":"Удержание перед сбросом","skill":"threshold","variants":["acc-hold-medium","acc-hold-short","acc-hold-long","acc-hold-variable","brake-hold"]},
+  {"name":"Микроконтроль","skill":"hold","variants":["acc-micro-15","acc-micro-10","acc-micro-5","acc-touch","brake-low"]},
+  {"name":"Распрямление с газом","skill":"throttle","variants":["acc-exit-smooth","throttle-linear","throttle-smooth"]},
+  {"name":"Порог торможения","skill":"threshold","variants":["threshold-80","threshold-60","threshold-95"]},
+  {"name":"Плавность","skill":"hold","variants":["ramp-up","ramp-down","ramp-wave","ramp-micro"]},
+  {"name":"Удержание","skill":"hold","variants":["hold-35","hold-15","hold-70"]},
+  {"name":"Ступени","skill":"hold","variants":["steps-up","steps-down","steps-mixed"]},
+  {"name":"Отпускание тормоза","skill":"brake","variants":["brake-linear","brake-progressive","brake-double","brake-dump","brake-step","brake-attack"]},
+  {"name":"Контролируемый сброс","skill":"brake","variants":["acc-release-35","acc-release-20","acc-release-50","acc-two-stage","acc-progressive"]},
+  {"name":"Трейл по времени","skill":"brake","variants":["timed-double","timed-short","timed-long"]},
+  {"name":"Управление газом","skill":"gas","variants":["gas-open","gas-hold","gas-return","gas-blips"]},
+  {"name":"Смена педалей","skill":"switch","variants":["switch-clean","switch-coast","switch-hairpin","switch-double"]},
+  {"name":"Длительность трейла","skill":"trail","variants":["acc-trail-long","acc-trail-short","trail-long","trail-short"]},
+  {"name":"Трейл на малом давлении","skill":"trail","variants":["trail-light","trail-low","trail-fine"]},
+  {"name":"Момент открытия газа","skill":"throttle","variants":["acc-exit-early","throttle-fast","throttle-late"]},
+  {"name":"Поддерживающий газ","skill":"throttle","variants":["acc-exit-support","throttle-support","acc-exit-fine","throttle-low"]},
+  {"name":"Базовый полный поворот","skill":"corner","variants":["corner-linear","corner-smooth","corner-long"]}
+]

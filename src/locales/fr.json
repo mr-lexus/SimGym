@@ -1,0 +1,997 @@
+{
+  "errors": {
+    "inputGap": "Interruption de plus de 50 ms",
+    "centerWheel": "Recentrez le volant",
+    "turnWheel": "Tournez jusqu’à la cible",
+    "liftGas": "Relâchez l’accélérateur",
+    "liftBrake": "Relâchez le frein",
+    "liftPedal": "Relâchez la pédale",
+    "matchLevel": "Alignez le niveau sur la cible",
+    "unknownSim": "Simulateur inconnu",
+    "pedalsOnly": "Choisissez un exercice de pédales",
+    "missingExercise": "Exercice introuvable",
+    "invalidAxis": "Vérifiez les limites, le centre et les zones mortes de l’axe",
+    "invalidHardware": "Réglages du matériel incorrects",
+    "invalidButtons": "Vérifiez l’affectation des boutons",
+    "wrongVersion": "Version des cibles incompatible",
+    "invalidExercise": "Paramètres d’exercice incorrects",
+    "invalidSettings": "Vérifiez la version et le profil des paramètres",
+    "wrongProfile": "Le profil ne correspond pas aux paramètres",
+    "saveSettings": "Enregistrement des paramètres impossible",
+    "workerStopped": "Lecture des commandes interrompue",
+    "returnTraining": "Revenez à l’écran d’entraînement",
+    "switchExercise": "Changement d’exercice",
+    "noSession": "Aucune séance en cours",
+    "notPaused": "La séance n’est pas en pause",
+    "paused": "Séance en pause",
+    "exit": "Quitter",
+    "unknownCommand": "Commande inconnue",
+    "startCanceled": "Démarrage annulé",
+    "focusLost": "Fenêtre inactive",
+    "configuring": "Configuration du matériel",
+    "profileChanged": "Profil modifié",
+    "lostDevice": "Appareil déconnecté",
+    "invalidSeries": "Choisissez un exercice et une série compatibles",
+    "selectPhase": "Choisissez une phase à travailler",
+    "drillsOnly": "Choix de la phase réservé au mode ciblé",
+    "needBrake": "Branchez et assignez le frein",
+    "needThrottle": "Branchez et assignez l’accélérateur",
+    "needWheel": "Branchez et assignez le volant",
+    "invalidAngle": "L’angle dépasse la moitié de la course",
+    "linkUnavailable": "Lien indisponible",
+    "sourceFailed": "Impossible d’ouvrir la source",
+    "settingsReset": "Les paramètres endommagés ont été réinitialisés",
+    "historyOffline": "Historique indisponible",
+    "sessionFailed": "Impossible d’enregistrer la séance",
+    "historyStopped": "Service d’historique indisponible",
+    "storageSilent": "Le stockage ne répond pas",
+    "deviceRead": "Échec de lecture de l’appareil",
+    "directInput": "Erreur DirectInput",
+    "deviceOpen": "Impossible d’ouvrir l’appareil",
+    "deviceAcquire": "Accès à l’appareil impossible",
+    "disconnected": "Déconnecté",
+    "duplicateAxis": "Affectez des axes distincts ou activez l’axe combiné",
+    "independentRequired": "Deux axes indépendants sont nécessaires pour mesurer le chevauchement",
+    "invalidCombined": "Enregistrez le neutre et les deux extrémités de part et d’autre",
+    "needBoth": "Branchez et assignez les deux pédales"
+  },
+  "restore": "Restaurer",
+  "maximize": "Agrandir",
+  "windowControls": "Commandes de la fenêtre",
+  "minimize": "Réduire",
+  "close": "Fermer",
+  "noProfile": "Profil absent du catalogue",
+  "retryFocus": "Fenêtre inactive. Relancez l’entraînement.",
+  "loadingApp": "Chargement de SimGym…",
+  "toWarmup": "Retour à l’échauffement",
+  "toProgress": "Retour aux progrès",
+  "library": "Catalogue",
+  "warmup": "Échauffement",
+  "progress": "Progrès",
+  "noDevices": "Aucun appareil",
+  "back": "Retour",
+  "hardware": "Matériel",
+  "fullscreenKey": "Plein écran (F11)",
+  "fullscreen": "Plein écran",
+  "holdStill": "Ne bougez pas l’axe pendant 1,5 s",
+  "moveAxis": "Bougez uniquement l’axe souhaité",
+  "pressButton": "Appuyez sur un bouton du contrôleur",
+  "noisyAxis": "Le bruit dépasse 5 %. Vérifiez l’étalonnage et recommencez sans bouger l’axe.",
+  "noiseRange": "Amplitude du bruit ·",
+  "points": "pts",
+  "noSignal": "Signal ambigu. Réessayez ou choisissez l’axe manuellement.",
+  "occupied": "Bouton déjà affecté ·",
+  "profile": "Profil",
+  "rigLabel": "Profil matériel",
+  "createRig": "Créer un profil",
+  "rigName": "Nom du profil",
+  "rate": "Fréquence de lecture",
+  "hz": "Hz",
+  "devices": "APPAREILS ·",
+  "axes": "Axes",
+  "buttonsCount": "· Boutons",
+  "plugIn": "Branchez un contrôleur. La liste s’actualise automatiquement.",
+  "axis": "Axe",
+  "slider": "Curseur",
+  "notAssigned": "Non affecté",
+  "disconnected": "Déconnecté",
+  "detectAxis": "Détecter l’axe",
+  "signal": "Signal",
+  "calibration": "Enregistrez la pédale relâchée, puis enfoncée à fond. Le sens est détecté automatiquement.",
+  "released": "Relâchée",
+  "pressed": "À fond",
+  "record": "Relever",
+  "deadLow": "Zone morte basse, %",
+  "deadHigh": "Zone morte haute, %",
+  "filter": "Filtre, ms",
+  "invert": "Inverser",
+  "measure": "Mesurer le bruit ·",
+  "chooseAxis": "Choisissez un axe ou cliquez sur Détecter l’axe et actionnez la pédale.",
+  "listening": "Appuyez…",
+  "assign": "Affecter",
+  "remove": "Retirer",
+  "cancel": "Annuler",
+  "save": "Enregistrer",
+  "setup": "Configurer le matériel",
+  "brake": "Frein",
+  "throttle": "Accélérateur",
+  "unfavorite": "Retirer des favoris",
+  "favorite": "Ajouter aux favoris",
+  "categories": "Catégories d’exercices",
+  "pedals": "Pédales",
+  "continueTraining": "Poursuivre l’entraînement",
+  "quickStart": "Démarrage rapide",
+  "start": "Démarrer",
+  "warmupDuration": "5, 10 ou 15 minutes",
+  "variants": "var.",
+  "difficulty": "Difficulté",
+  "allPedals": "Toutes les pédales",
+  "brakeOnly": "Frein seul",
+  "throttleOnly": "Accélérateur seul",
+  "both": "Deux pédales",
+  "ready": "Prêts à démarrer",
+  "emptyFavorites": "Vos favoris apparaîtront ici",
+  "emptySearch": "Aucun exercice correspondant",
+  "starHint": "Cliquez sur l’étoile d’une fiche du catalogue.",
+  "filtersHint": "Modifiez les filtres ou vérifiez les axes affectés.",
+  "resetFilters": "Réinitialiser les filtres",
+  "allExercises": "Tous les exercices",
+  "last": "Dernier",
+  "best": "Meilleur",
+  "variantsTitle": "var. ·",
+  "variant": "Variante ·",
+  "brakePeak": "Pic de freinage",
+  "releaseMid": "Mi-relâchement",
+  "gasMid": "Mi-accélération",
+  "offsetHint": "Freinez au même moment. Toutes les cinq tentatives, relâchez 100 ms plus tôt. Comparez les trois séries.",
+  "nearTolerance": "Bruit de l’axe proche de la tolérance",
+  "exercisePath": "Chemin de l’exercice",
+  "backSelection": "Retour à la sélection (Esc)",
+  "variation": "Variante de l’exercice",
+  "secondProfile": "Second profil",
+  "closeComparison": "Fermer la comparaison",
+  "compare": "Comparer les profils",
+  "timeLabel": "Temps",
+  "tolerance": "Tolérance",
+  "loading": "Chargement…",
+  "attempts15": "15 tentatives",
+  "series10": "Série de 10 tentatives",
+  "fadeHints": "Les repères disparaissent peu à peu",
+  "unlimited": "Tentatives illimitées",
+  "tempo": "Rythme",
+  "startMode": "Départ",
+  "byMotion": "Au mouvement",
+  "onCue": "Au signal",
+  "delay": "Préparation",
+  "sec": "s",
+  "repeat": "Répéter",
+  "auto": "Auto",
+  "manual": "Manuel",
+  "hints": "Repères",
+  "full": "Complets",
+  "brief": "Réduits",
+  "hidden": "Masqués",
+  "sound": "Son",
+  "on": "Oui",
+  "off": "Non",
+  "afterCountdown": "Départ après le décompte",
+  "moveIn250": "Bougez dans les 250 ms après le signal",
+  "moveWhenReady": "Bougez dès que vous êtes prêt",
+  "starting": "Démarrage…",
+  "configureAxes": "Régler les axes",
+  "startTraining": "Commencer la séance",
+  "warmupResults": "Bilan de l’échauffement",
+  "warmupTitle": "Échauffement ·",
+  "min": "min",
+  "warmupHint": "Frein et accélérateur. Après une minute, l’exercice change automatiquement à la fin de la tentative en cours.",
+  "pass": "Réussi",
+  "of": "sur",
+  "minuteBlock": "1 min",
+  "restart": "Recommencer",
+  "resumeWarmup": "Reprendre l’échauffement",
+  "startWarmup": "Commencer l’échauffement",
+  "simProfile": "Profil du simulateur",
+  "peak": "Pic",
+  "aboutProfile": "Profil",
+  "dryTarget": "Cible d’entraînement · piste sèche · v",
+  "straightPeak": "Pic en ligne droite",
+  "disclaimer": ". Les pourcentages et courbes servent à l’entraînement. En jeu, ils dépendent de la voiture et du virage. SimGym ne mesure ni l’ABS ni le TC.",
+  "withHints": "Avec repères",
+  "noHints": "Sans repères",
+  "phase": "Phase",
+  "archive": "Archive 0.3",
+  "finishForMean": "Terminez une tentative pour voir la précision moyenne.",
+  "meanAccuracy": "Précision moyenne",
+  "last20": "· 20 dernières",
+  "trendDelta": "Écart entre le premier et le dernier point",
+  "repeatToCompare": "Refaites l’exercice avec les mêmes réglages pour comparer avec la première séance.",
+  "trendLabel": "Précision moyenne par séance, de la plus ancienne à la plus récente.",
+  "progressCaption": "PROGRÈS",
+  "firstAttempt": "Votre première tentative vous attend",
+  "historyHint": "Terminez un exercice pour établir votre record. Recommencez avec les mêmes réglages pour comparer la précision.",
+  "chooseExercise": "Choisir un exercice",
+  "total": "Total",
+  "hour": "h",
+  "exerciseLabel": "Exercice",
+  "conditions": "Critères de comparaison",
+  "personalBest": "Record personnel",
+  "noRecord": "Aucun record personnel",
+  "bestStreak": "Meilleure série",
+  "passed": "Réussites",
+  "history": "Historique",
+  "matchingOnly": "Réglages sélectionnés uniquement",
+  "dateLabel": "Date",
+  "paceWidth": "Rythme et tolérance",
+  "accuracy": "Précision",
+  "accuracySpread": "Dispersion de la précision",
+  "toLibrary": "Au catalogue",
+  "showMore": "Voir plus",
+  "releaseBy": "Relâchez de",
+  "pressBy": "Appuyez de",
+  "actual": "Réel",
+  "outside": "Hors tolérance",
+  "liftGas": "↓ Relâchez l’accélérateur",
+  "liftBrake": "↓ Relâchez le frein",
+  "inRange": "Dans la zone",
+  "byMemory": "De mémoire",
+  "release": "Relâchement",
+  "normal": "normal",
+  "earlier100": "−100 ms",
+  "earlier200": "−200 ms",
+  "attempt": "Tentative",
+  "streak": "Série",
+  "withGraph": "Voir le graphe",
+  "gauges": "Jauges seules",
+  "pause": "Pause",
+  "resume": "Reprendre",
+  "fail": "Échec",
+  "allPassed": "Toutes les phases réussies",
+  "releaseReaction": "Réaction au relâchement",
+  "ms": "ms",
+  "reaction": "Réaction",
+  "releaseNow": "Relâchez !",
+  "waitCue": "Attendez le signal",
+  "releasing": "Relâchez",
+  "pressing": "Appuyez",
+  "startsIn": "Départ dans",
+  "initialPosition": "Position initiale",
+  "within": "en",
+  "hold": "Maintenez",
+  "tolerancePlus": "Tolérance ±",
+  "next": "Suivant",
+  "stop": "Terminer",
+  "finishPhase": "Terminez la phase pour obtenir un conseil.",
+  "repeatPhase": "Répétez au même rythme. Visez cinq tentatives précises de suite.",
+  "phaseMetrics": "Toutes les mesures de la phase",
+  "pedalPeak": "Pic de pression",
+  "buildUp": "Montée en pression",
+  "releaseDelta": "Écart au relâchement",
+  "timeIn": "Temps dans la zone",
+  "peakError": "Erreur maximale",
+  "atEnd": "Écart final",
+  "jerks": "À-coups",
+  "speed": "Vitesse",
+  "perSecond": "/s",
+  "worst": "Minimum",
+  "meanError": "Erreur moyenne",
+  "spread": "Dispersion",
+  "fiveRequired": "Dès 5 essais",
+  "results": "Résultats",
+  "completed": "terminées ·",
+  "lastAttempt": "Dernière tentative",
+  "compareWith": "Comparer avec",
+  "sessionBest": "Meilleur de la séance",
+  "noComparison": "Sans comparaison",
+  "releasedAfter": "Relâchement après",
+  "noAttemptsYet": "Aucune tentative",
+  "recordLabel": "Record",
+  "sessionErrors": "Erreurs de la séance ·",
+  "noErrors": "Aucune erreur",
+  "noData": "Aucune donnée",
+  "phaseReview": "Analyse de phase",
+  "weakPhase": "Point faible",
+  "selectReview": "Phase à analyser",
+  "sessionMean": "Moyenne de séance",
+  "timeTarget": "Durée / cible",
+  "nextStep": "Étape suivante",
+  "drillPhase": "Travailler la phase",
+  "wholeExercise": "Exercice complet",
+  "repeatTask": "Refaire l’exercice",
+  "startAgain": "Recommencer",
+  "plotLabel": "Position des pédales par phase",
+  "strong": "Bonne précision. Travaillez le passage du frein à l’accélérateur.",
+  "focus": "À travailler ·",
+  "repeatCompare": "Recommencez et comparez la précision.",
+  "finishForReview": "Terminez une tentative pour voir l’analyse",
+  "meanScore": "Score moyen",
+  "noCompleted": "Aucune tentative terminée",
+  "skillScores": "Scores par compétence · moyenne de séance",
+  "offsetCompare": "Comparaison du moment de relâchement",
+  "rounds": "Tentatives de la série",
+  "regular": "Normal",
+  "early100": "100 ms plus tôt",
+  "early200": "200 ms plus tôt",
+  "spreadLabel": "· dispersion",
+  "noAttempts": "Aucune tentative",
+  "chooseLanguage": "Choisissez la langue",
+  "buttons": "Boutons",
+  "button": "Bouton",
+  "combined": "Axe combiné",
+  "neutral": "Neutre",
+  "pairHint": "Relevez le neutre pédales relâchées, puis chaque pédale à fond. Les extrémités doivent être de part et d’autre du neutre.",
+  "pairLimit": "Exercices à une pédale uniquement.",
+  "noGame": "Sans simulateur particulier",
+  "universal": "Universel",
+  "streakTemplate": "{n} de suite",
+  "spreadTemplate": "Dispersion de {n} pts. Recommencez à rythme constant.",
+  "problemTemplate": "{issue} · tentatives {n} sur {total}",
+  "reduce": "Réduisez la pression de {n} en fin de phase.",
+  "increase": "Augmentez la pression de {n} en fin de phase.",
+  "warmupTemplate": "Exercices · {n} sur {total}　/　Tentatives · {attempts}",
+  "controls": {
+    "start": "Départ / choisir",
+    "pause": "Pause / reprise",
+    "repeat": "Répéter",
+    "next": "Exercice suivant",
+    "stop": "Terminer · 0,9 s",
+    "back": "Retour",
+    "up": "Haut",
+    "down": "Bas",
+    "left": "Gauche",
+    "right": "Droite"
+  },
+  "scopes": {
+    "all": "Tous les exercices",
+    "favorites": "Favoris",
+    "threshold": "Freinage",
+    "hold": "Dosage de la force",
+    "brake": "Relâchement",
+    "gas": "Accélérateur",
+    "switch": "Changement de pédale"
+  },
+  "modes": {
+    "free": "Séance libre",
+    "stability": "Régularité",
+    "memory": "Mémoire musculaire",
+    "warmup": "Échauffement",
+    "drill": "Travail ciblé",
+    "offset": "Trouvez le point de relâchement"
+  },
+  "groupHints": {
+    "accAttack": "Atteignez la cible d’un geste et maintenez.",
+    "accHold": "Gardez la pression jusqu’au signal.",
+    "accRelease": "Atteignez la pression résiduelle sans rebond ni nouvel appui.",
+    "accMicro": "Soignez les derniers pourcents de la course.",
+    "threshold": "Atteignez la cible en un seul appui sans la dépasser.",
+    "ramp": "Surveillez la vitesse du geste.",
+    "hold": "Maintenez le frein dans la zone étroite.",
+    "steps": "Passez d’un niveau à l’autre sans corrections superflues.",
+    "brake": "Appuyez, maintenez et relâchez le frein en suivant la courbe.",
+    "timedTrail": "Réduisez progressivement la pression au rythme indiqué.",
+    "gas": "Dosez précisément l’accélérateur.",
+    "switch": "Évitez d’appuyer sur les deux pédales à la fois."
+  },
+  "families": {
+    "acc-attack-150": "Attaque du frein",
+    "acc-hold-medium": "Maintien avant relâchement",
+    "acc-micro-15": "Dosage fin",
+    "threshold-80": "Seuil de freinage",
+    "ramp-up": "Fluidité",
+    "hold-35": "Maintien",
+    "steps-up": "Paliers",
+    "brake-linear": "Relâchement du frein",
+    "acc-release-35": "Relâchement contrôlé",
+    "timed-double": "Freinage dégressif",
+    "gas-open": "Dosage des gaz",
+    "switch-clean": "Changement de pédale"
+  },
+  "issues": {
+    "UnderPress": "Freinage insuffisant",
+    "SlowPress": "Montée trop lente",
+    "ExcessiveBrake": "Freinage excessif",
+    "ThrottleLift": "Nouvelle coupure des gaz",
+    "AbruptTail": "Derniers 15 % brusques",
+    "FalseStart": "Faux départ",
+    "Timeout": "Temps écoulé",
+    "Missing": "Pédale immobile",
+    "Overlap": "Chevauchement",
+    "BrakeDump": "Frein relâché brusquement",
+    "Reapply": "Nouvel appui sur le frein",
+    "Reaction": "Réaction au-delà de 250 ms",
+    "EarlyRelease": "Relâchement trop tôt",
+    "LateRelease": "Relâchement tardif",
+    "EarlyThrottle": "Gaz trop tôt",
+    "LateThrottle": "Gaz trop tard",
+    "ExcessiveThrottle": "Trop de gaz",
+    "FastRelease": "Relâchement trop rapide",
+    "SlowRelease": "Relâchement trop lent",
+    "Outside": "Moins de 80 % dans la zone",
+    "TooFast": "Trop rapide",
+    "TooSlow": "Trop lent",
+    "WrongWay": "Mauvais sens",
+    "EarlyTurn": "Braquage anticipé",
+    "LostAngle": "Perte d’angle",
+    "Correction": "Correction superflue",
+    "Stall": "Mouvement arrêté"
+  },
+  "tips": {
+    "UnderPress": "Atteignez le pic de freinage. Vérifiez l’étalonnage si la pédale est déjà en butée.",
+    "SlowPress": "Montez en pression d’un geste rapide, sans palier.",
+    "ExcessiveBrake": "Ramenez le frein à la limite supérieure de la zone.",
+    "ThrottleLift": "Dosez les premiers 30 % de gaz pour éviter de devoir relâcher.",
+    "AbruptTail": "Relâchez les derniers 15 % progressivement, sans lâcher la pédale.",
+    "FalseStart": "Gardez la position initiale jusqu’au signal.",
+    "Timeout": "Bougez au signal et terminez la phase dans le temps indiqué.",
+    "Missing": "Vérifiez la position initiale et utilisez toute la course de la pédale.",
+    "Overlap": "Relâchez complètement une pédale avant d’appuyer sur l’autre.",
+    "BrakeDump": "Relâchez le frein plus progressivement, surtout au début.",
+    "Reapply": "Relâchez le frein d’un geste sans appuyer à nouveau.",
+    "Reaction": "Bougez la pédale dans les 250 ms après le signal.",
+    "EarlyRelease": "Maintenez le frein un peu plus longtemps avant de relâcher.",
+    "LateRelease": "Commencez à relâcher le frein plus tôt.",
+    "EarlyThrottle": "Remettez les gaz un peu plus tard.",
+    "LateThrottle": "Remettez les gaz plus tôt.",
+    "ExcessiveThrottle": "Accélérez en douceur et surveillez la limite haute.",
+    "FastRelease": "Relâchez le frein plus lentement.",
+    "SlowRelease": "Relâchez le frein plus vite.",
+    "Outside": "Ralentissez et restez dans la zone au moins 80 % de la phase."
+  },
+  "levels": [
+    "Tous niveaux",
+    "Débutant",
+    "Intermédiaire",
+    "Avancé"
+  ],
+  "hintNames": [
+    "Avec repères",
+    "Réduits",
+    "Cible progressive",
+    "Sans repères"
+  ],
+  "skills": [
+    "Vitesse d’appui",
+    "Pic et maintien",
+    "Point de relâchement",
+    "Courbe de relâchement",
+    "Freinage dégressif",
+    "Derniers 15 %",
+    "Dosage des gaz"
+  ],
+  "programs": {
+    "acc-hold-medium": {
+      "name": "Point de relâchement",
+      "detail": "3 séries de 5"
+    },
+    "acc-hold-variable": {
+      "name": "Réaction au signal",
+      "detail": "Signal après 0,5–2 s"
+    },
+    "timed-double": {
+      "name": "Trail de mémoire",
+      "detail": "Relâchement doux"
+    },
+    "switch-clean": {
+      "name": "Frein et gaz",
+      "detail": "10 tentatives"
+    }
+  },
+  "exercises": {
+    "brake-linear": {
+      "name": "Relâchement régulier depuis {b80}",
+      "hint": "Freinez à {b80}, stabilisez puis relâchez en douceur.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "brake-dump": {
+      "name": "Chute rapide à {p2@0.2}",
+      "hint": "Relâchez plus de la moitié de la pression au départ. Revenez en douceur à zéro.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "brake-progressive": {
+      "name": "Relâchement accéléré",
+      "hint": "Relâchez doucement à partir de {b80} et accélérez le geste à la fin.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "brake-double": {
+      "name": "Relâchement en deux temps",
+      "hint": "Relâchez jusqu’à {p2@0.3}, ralentissez puis relâchez complètement.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "brake-step": {
+      "name": "Relâchement par paliers",
+      "hint": "Partez de {b80} et marquez deux pauses à {p2@0.3} et {p2@0.7}.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "brake-low": {
+      "name": "Derniers {b15} du freinage",
+      "hint": "Freinez légèrement à {b15}. Relâchez doucement sans nouvel appui.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "brake-attack": {
+      "name": "Attaque rapide à {b80}",
+      "hint": "Atteignez aussitôt {b80}. Maintenez brièvement puis relâchez régulièrement.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "brake-hold": {
+      "name": "Maintien avant relâchement",
+      "hint": "Stabilisez à {b80}. Attendez la descente de la courbe puis relâchez en douceur.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "threshold-60": {
+      "name": "Atteindre {b60}",
+      "hint": "Atteignez {b60} d’un seul appui. Maintenez puis relâchez en douceur.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "threshold-80": {
+      "name": "Seuil à {b80}",
+      "hint": "Freinez rapidement à {b80} sans dépasser. Maintenez puis relâchez en un geste.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "threshold-95": {
+      "name": "À la limite à {b95}",
+      "hint": "Arrêtez la montée à {b95}. Surveillez la limite haute.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "ramp-up": {
+      "name": "Montée lente à {b80}",
+      "hint": "Augmentez régulièrement la pression jusqu’à {b80}. N’accélérez pas à la fin.",
+      "phases": [
+        "Montée"
+      ]
+    },
+    "ramp-down": {
+      "name": "Long relâchement depuis {b90}",
+      "hint": "Réglez le frein à {b90}. Suivez la ligne jusqu’à zéro.",
+      "phases": [
+        "Relâchement"
+      ]
+    },
+    "ramp-wave": {
+      "name": "Vague à {b75}",
+      "hint": "Montez en douceur à {b75} puis inversez aussitôt le geste.",
+      "phases": [
+        "Montée",
+        "Relâchement"
+      ]
+    },
+    "ramp-micro": {
+      "name": "Pression fine {b2}–{b12}",
+      "hint": "Partez de {b2}, passez par {b6} jusqu’à {b12}, puis revenez à un appui léger.",
+      "phases": [
+        "Contact",
+        "Montez à {b6}",
+        "Stabilisation",
+        "Montez à {b12}",
+        "Maintien",
+        "Retour à {b2}"
+      ]
+    },
+    "hold-15": {
+      "name": "Effleurer à {b15}",
+      "hint": "Freinez doucement à {b15}. Gardez cette faible pression jusqu’au relâchement.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "hold-35": {
+      "name": "Maintien à {b35}",
+      "hint": "Atteignez {b35} et gardez une pression constante.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "hold-70": {
+      "name": "Maintien à {b70}",
+      "hint": "Gardez {b70} jusqu’à la fin du palier sans perte de pression.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "steps-up": {
+      "name": "Trois paliers montants",
+      "hint": "Tenez successivement {b30}, {b60} et {b90}, puis relâchez.",
+      "phases": [
+        "Montez à {b30}",
+        "Tenez {b30}",
+        "Montez à {b60}",
+        "Tenez {b60}",
+        "Montez à {b90}",
+        "Tenez {b90}",
+        "Relâchement"
+      ]
+    },
+    "steps-down": {
+      "name": "Descente de {b85} à {b10}",
+      "hint": "Partez de {b85}. Réduisez la pression du même montant à chaque palier.",
+      "phases": [
+        "Tenez {b85}",
+        "Baissez à {b60}",
+        "Tenez {b60}",
+        "Baissez à {b35}",
+        "Tenez {b35}",
+        "Baissez à {b10}",
+        "Tenez {b10}",
+        "Relâchement"
+      ]
+    },
+    "steps-mixed": {
+      "name": "Changements de niveau",
+      "hint": "Visez {b45}, {b80}, {b20} et {b65} sans corrections superflues.",
+      "phases": [
+        "Montez à {b45}",
+        "Tenez {b45}",
+        "Montez à {b80}",
+        "Tenez {b80}",
+        "Baissez à {b20}",
+        "Tenez {b20}",
+        "Montez à {b65}",
+        "Tenez {b65}",
+        "Relâchement"
+      ]
+    },
+    "timed-short": {
+      "name": "Trail rapide depuis {b90}",
+      "hint": "Relâchez l’essentiel après le pic à {b90}. Maîtrisez les derniers {b10}.",
+      "phases": [
+        "Appui",
+        "Dégressif"
+      ]
+    },
+    "timed-long": {
+      "name": "Trail long depuis {b65}",
+      "hint": "Maintenez {b65}. Relâchez vite au début, puis de plus en plus lentement.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Dégressif"
+      ]
+    },
+    "timed-double": {
+      "name": "Trail en deux temps",
+      "hint": "Après le pic à {b85}, revenez à {b30}. Prolongez doucement la fin du relâchement.",
+      "phases": [
+        "Appui",
+        "Maintien",
+        "Baissez à {b30}",
+        "Finition"
+      ]
+    },
+    "gas-open": {
+      "name": "Gaz de 0 à 100 %",
+      "hint": "Accélérez en douceur. Passez plus vite à mi-course puis finissez en douceur.",
+      "phases": [
+        "Accélération"
+      ]
+    },
+    "gas-hold": {
+      "name": "Gaz à 45 %",
+      "hint": "Atteignez 45 % de gaz. Maintenez puis relâchez en douceur.",
+      "phases": [
+        "Montée",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "gas-return": {
+      "name": "Revenir à 25 %",
+      "hint": "À plein gaz, revenez doucement à 25 %, maintenez puis accélérez de nouveau.",
+      "phases": [
+        "Relâchement",
+        "Maintien",
+        "Retour"
+      ]
+    },
+    "gas-blips": {
+      "name": "Trois coups de gaz",
+      "hint": "Donnez trois coups de gaz identiques à 65 %. Relâchez complètement entre les appuis.",
+      "phases": [
+        "Impulsion 1",
+        "Relâcher 1",
+        "Pause",
+        "Impulsion 2",
+        "Relâcher 2",
+        "Pause",
+        "Impulsion 3",
+        "Relâcher 3"
+      ]
+    },
+    "switch-clean": {
+      "name": "Du frein aux gaz",
+      "hint": "Freinez à {b65}. Dès que le frein est relâché, accélérez doucement à 80 %.",
+      "phases": [
+        "Freinage",
+        "Maintien",
+        "Relâchement",
+        "Accélération"
+      ]
+    },
+    "switch-coast": {
+      "name": "Transition en roue libre",
+      "hint": "Après le pic à {b80}, relâchez les deux pédales. Attendez la fin de la pause puis accélérez.",
+      "phases": [
+        "Freinage",
+        "Stabilisation",
+        "Dégressif",
+        "Roue libre",
+        "Accélération"
+      ]
+    },
+    "switch-hairpin": {
+      "name": "Sortie d’épingle",
+      "hint": "Passez de plein gaz à {b95} de frein. Relâchez, tenez 20 % de gaz puis accélérez.",
+      "phases": [
+        "Coupez les gaz",
+        "Freinage",
+        "Maintien",
+        "Dégressif",
+        "Remise des gaz",
+        "Maintien",
+        "Accélération"
+      ]
+    },
+    "switch-double": {
+      "name": "Double enchaînement",
+      "hint": "Mettez 55 % de gaz entre deux freinages. Après le second relâchement, accélérez à 100 %.",
+      "phases": [
+        "Entrée 1",
+        "Trail 1",
+        "Reprise",
+        "Lever de pied",
+        "Entrée 2",
+        "Trail 2",
+        "Accélération"
+      ]
+    },
+    "acc-attack-250": {
+      "name": "{b100} en 250 ms",
+      "hint": "Atteignez vite {b100} et maintenez sans dépasser.",
+      "phases": [
+        "Attaque",
+        "Maintien"
+      ]
+    },
+    "acc-attack-200": {
+      "name": "{b100} en 200 ms",
+      "hint": "Atteignez {b100} d’un geste. Évitez la chute de pression juste après le pic.",
+      "phases": [
+        "Attaque",
+        "Maintien"
+      ]
+    },
+    "acc-attack-150": {
+      "name": "{b100} en 150 ms",
+      "hint": "En ligne droite, atteignez vite {b100} sans palier. Tenez jusqu’au bout.",
+      "phases": [
+        "Attaque",
+        "Maintien"
+      ]
+    },
+    "acc-reaction": {
+      "name": "Départ au signal",
+      "hint": "Attendez le signal puis atteignez {b100} en 200 ms. Réaction et mouvement du pied sont évalués séparément.",
+      "phases": [
+        "Attaque",
+        "Maintien"
+      ]
+    },
+    "acc-hold-short": {
+      "name": "Maintien court",
+      "hint": "Tenez brièvement {b100}. Relâchez ensuite l’essentiel de la pression régulièrement.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement",
+        "Finition"
+      ]
+    },
+    "acc-hold-medium": {
+      "name": "Maintien moyen",
+      "hint": "Gardez le frein en ligne droite. Attendez le point de relâchement et gardez un léger appui en entrée.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement",
+        "Finition"
+      ]
+    },
+    "acc-hold-long": {
+      "name": "Maintien long",
+      "hint": "Maintenez {b100} sans perdre de pression. Attendez que la courbe descende pour relâcher.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement",
+        "Finition"
+      ]
+    },
+    "acc-hold-variable": {
+      "name": "Maintien variable",
+      "hint": "Le signal vient après 0,5 à 2 s. Maintenez {b100} jusqu’au flash et au bip.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement",
+        "Finition"
+      ]
+    },
+    "acc-release-50": {
+      "name": "Relâcher à {b50}",
+      "hint": "Relâchez l’essentiel en 300 ms. Ralentissez à {b50} puis revenez doucement à zéro.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement",
+        "Finition"
+      ]
+    },
+    "acc-release-35": {
+      "name": "Relâcher à {b35}",
+      "hint": "Relâchez l’essentiel en 300 ms. Ralentissez à {b35} puis revenez doucement à zéro.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement",
+        "Finition"
+      ]
+    },
+    "acc-release-20": {
+      "name": "Relâcher à {b20}",
+      "hint": "Relâchez l’essentiel en 300 ms. Ralentissez à {b20} puis revenez doucement à zéro.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement",
+        "Finition"
+      ]
+    },
+    "acc-two-stage": {
+      "name": "Deux temps de relâchement",
+      "hint": "Baissez à {b45}, puis à {b15}. Terminez en douceur sans nouvel appui.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement",
+        "Relâchement",
+        "Finition"
+      ]
+    },
+    "acc-progressive": {
+      "name": "Transition douce",
+      "hint": "Relâchez doucement au début. Accélérez à mi-course et soignez les derniers {b10}.",
+      "phases": [
+        "Attaque",
+        "Maintien",
+        "Relâchement"
+      ]
+    },
+    "acc-micro-15": {
+      "name": "Derniers {b15}",
+      "hint": "Freinez à {b15}. Relâchez sans à-coup en gardant le contact jusqu’au bout.",
+      "phases": [
+        "Finition"
+      ]
+    },
+    "acc-micro-10": {
+      "name": "Derniers {b10}",
+      "hint": "Freinez à {b10}. Relâchez sans à-coup en gardant le contact jusqu’au bout.",
+      "phases": [
+        "Finition"
+      ]
+    },
+    "acc-micro-5": {
+      "name": "Derniers {b5}",
+      "hint": "Freinez à {b5}. Relâchez sans à-coup en gardant le contact jusqu’au bout.",
+      "phases": [
+        "Finition"
+      ]
+    },
+    "acc-touch": {
+      "name": "Appui léger",
+      "hint": "Tenez {b7} de frein deux secondes. Ne relâchez pas complètement et ne rappuyez pas.",
+      "phases": [
+        "Maintien"
+      ]
+    }
+  },
+  "simulators": {
+    "universal": {
+      "tip": "Travaillez la fluidité du geste et la transition du frein à l’accélérateur.",
+      "evidence": "Profil de base de SimGym, sans voiture imposée. Toute la course est disponible dans chaque profil.",
+      "source": "SimGym · exercices de base"
+    },
+    "acc-gt3": {
+      "tip": "En freinage appuyé, atteignez vite le pic. Relâchez progressivement en entrée de virage.",
+      "evidence": "Au Hungaroring, la durée du freinage dégressif varie beaucoup selon le virage. Terminez tôt dans les enchaînements rapides.",
+      "source": "Popometer · Hungaroring"
+    },
+    "acc-gt4": {
+      "tip": "Transférez la charge en douceur. Gardez de la vitesse à l’entrée et évitez un relâchement sec.",
+      "evidence": "La BMW M4 GT4 réagit au relâchement selon son équilibre et le réglage du différentiel. Travaillez le délestage progressif.",
+      "source": "Coach Dave Academy · BMW M4 GT4"
+    },
+    "acc-gt2": {
+      "tip": "Relâchez l’essentiel du frein avant de braquer. Dosez les gaz en sortie.",
+      "evidence": "Le couple élevé de la Mercedes-AMG GT2 exige de la précision dès les premiers mètres d’accélération.",
+      "source": "Coach Dave Academy · Mercedes-AMG GT2"
+    },
+    "iracing-gt3": {
+      "tip": "Atteignez vite la cible sans dépasser. Commencez à relâcher avant de braquer.",
+      "evidence": "La plage conseillée sur le sec est de 65 à 70 %. SimGym retient la limite haute. La valeur varie selon la voiture et le virage.",
+      "source": "Sambo Academy · freinage sur iRacing"
+    },
+    "iracing-gt4": {
+      "tip": "Chargez progressivement les roues avant. Relâchez peu à peu en entrée de virage.",
+      "evidence": "Sur l’Aston Martin Vantage GT4, les instructeurs conseillent le freinage dégressif pour doser la charge avant.",
+      "source": "Coach Dave Academy · Vantage GT4"
+    },
+    "ac-gt3": {
+      "tip": "Freinez franchement. Relâchez en douceur en virage et accélérez progressivement.",
+      "evidence": "Au premier virage de Spa en McLaren MP4-12C GT3, l’attaque progressive, le freinage dégressif et la remise des gaz sont essentiels.",
+      "source": "Track Titan · Assetto Corsa, Spa"
+    },
+    "lmu-lmgt3": {
+      "tip": "Visez précisément le pic. Finissez de faire pivoter la voiture avant de réaccélérer franchement.",
+      "evidence": "Les développeurs recommandent de rester au seuil de l’ABS. La position de la pédale dépend du véhicule et de ses réglages.",
+      "source": "Le Mans Ultimate · ABS en LMGT3"
+    },
+    "lmu-hypercar": {
+      "tip": "Commencez à relâcher en ligne droite et continuez en entrée de virage.",
+      "evidence": "À haute vitesse, l’appui permet de freiner fort. Réduisez la pression en ralentissant pour éviter le blocage.",
+      "source": "Sim Racing Cockpit · Hypercar"
+    },
+    "lmu-lmp2": {
+      "tip": "Freinez en ligne droite et relâchez à mesure que la vitesse baisse. Revenez en douceur à zéro.",
+      "evidence": "L’Oreca 07 ELMS n’a pas d’ABS de série. Anticipez le relâchement quand l’appui diminue.",
+      "source": "Coach Dave Academy · Oreca 07 ELMS"
+    }
+  }
+}

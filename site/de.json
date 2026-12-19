@@ -1,0 +1,152 @@
+{
+  "title": "SimGym — Pedaltraining für Simracing unter Windows",
+  "nav": [
+    "Training",
+    "Galerie",
+    "Profile",
+    "Schnellstart",
+    "FAQ"
+  ],
+  "language": "Sprache",
+  "menu": "Menü",
+  "skip": "Zum Training",
+  "kicker": "Pedaltrainer für Simracing",
+  "hero": [
+    "Präzise",
+    "am Pedal."
+  ],
+  "intro": "Trainiere Bremsdruck, Trail Braking und Gasannahme mit SimGym. Nutze deine Pedale oder ein Gamepad, ohne die Simulation zu starten.",
+  "download": "Für Windows laden",
+  "watch": "Demo starten",
+  "hardware": [
+    "Pedale",
+    "Cockpit",
+    "Gamepad"
+  ],
+  "illustrations": "Abbildungen der Hardware",
+  "previous": "Vorheriges Bild",
+  "next": "Nächstes Bild",
+  "zoom": "In voller Größe anzeigen",
+  "close": "Galerie schließen",
+  "stats": [
+    "Übungs­varianten",
+    "Trainings­profile",
+    "Schwierigkeits­stufen",
+    "Trainings­programme"
+  ],
+  "demo": "Interaktive Übung",
+  "demoLead": "Folge der Zielkurve aus dem Profil „Universell“. Starte die Wiedergabe oder ziehe den Zeiger, um die Vorgabe für jede Phase zu sehen.",
+  "play": "Übung abspielen",
+  "pause": "Pause",
+  "time": "Position in der Übung",
+  "cues": [
+    "Bremse mit einer gleichmäßigen Bewegung auf 65 %.",
+    "Halte 65 % für sechs Zehntelsekunden.",
+    "Löse die Bremse zunächst zügig und nimm dir für die letzten Prozent mehr Zeit.",
+    "Sobald die Bremse bei null steht, gib gleichmäßig Gas bis 80 %."
+  ],
+  "gallery": "Ein Blick in SimGym",
+  "screens": "App-Ansichten",
+  "galleryLead": "Sechs Ansichten der Windows-App mit simulierten Pedalwerten. Öffne ein Bild, um die Details zu sehen.",
+  "shots": [
+    [
+      "Live-Training",
+      "Folge der Zielkurve. Die weiße Linie zeigt deine Eingabe. Außerhalb der Toleranz wird sie orange."
+    ],
+    [
+      "Übungskatalog",
+      "Wähle eine Technik, filtere nach Schwierigkeit und speichere deine Lieblingsvariante."
+    ],
+    [
+      "Kalibrierung",
+      "Ordne die Achsen zu und erfasse jeweils die Ruheposition und den vollen Pedalweg."
+    ],
+    [
+      "Profilvergleich",
+      "Vergleiche die Zielkurven derselben Übung in ACC GT3 und iRacing GT3."
+    ],
+    [
+      "Auswertung",
+      "Vergleiche zwei Versuche und wiederhole gezielt die Phase mit der größten Abweichung."
+    ],
+    [
+      "Fortschritt",
+      "Beobachte den Mittelwert und die Streuung bei gleichbleibenden Bedingungen."
+    ]
+  ],
+  "profileTitle": "Eine Übung, mehrere Zielkurven",
+  "profileLead": "Wähle ein Profil, um den Zielwert für den maximalen Bremsdruck zu sehen. Die Werte dienen dem Training auf trockener Strecke. Der ideale Druck hängt von Fahrzeug und Kurve ab.",
+  "peak": "Zielwert für die Bremsspitze",
+  "profiles": "Simulationsprofile",
+  "advice": "Praxistipps",
+  "tipsTitle": "Lerne aus jedem Versuch",
+  "tips": [
+    [
+      "Denselben Druck wiederholen",
+      "Starte mit „60 % treffen“ im Profil „Universell“. Achte vor der Korrektur auf die erste Spitze. Vergleiche nach zehn Versuchen Mittelwert und Streuung."
+    ],
+    [
+      "Die Bremse langsamer lösen",
+      "Stelle bei „Trail in zwei Stufen“ das Tempo auf 0,75×. Reduziere von 85 % auf 30 % und löse den Rest gleichmäßig, ohne erneut zu drücken."
+    ],
+    [
+      "Die letzten 15 % verfeinern",
+      "Öffne „Letzte 15 %“. Halte beim Lösen leichten Kontakt zum Pedal. Prüfe, ob die weiße Linie am Ende abrupt auf null fällt."
+    ],
+    [
+      "Überlappung erkennen",
+      "Prüfe bei „Bremse und Gas“, ob die Bremse vor dem Gasgeben auf null zurückkehrt. Bei einer Überlappung übe den Wechsel mit halbem Tempo."
+    ],
+    [
+      "Muskelgedächtnis testen",
+      "Starte „Trail aus Erinnerung“. Ab dem siebten Versuch verschwindet das Ziel. Vergleiche das letzte Lösen mit dem besten Versuch und wiederhole die schwächere Phase."
+    ]
+  ],
+  "start": "Deine erste Sitzung",
+  "steps": [
+    [
+      "SimGym installieren",
+      "Starte das x64-Setup und wähle deine Sprache. Schließe die Pedale oder ein XInput-Gamepad an."
+    ],
+    [
+      "Achsen einrichten",
+      "Öffne Hardware → Achsen. Weise Bremse und Gas zu, erfasse die Endpunkte und prüfe den Bereich von 0 bis 100 %. Speichere die Einstellungen."
+    ],
+    [
+      "60 % treffen",
+      "Wähle Universell → Bremsschwelle → 60 % treffen. Klicke auf „Training starten“. Für diese Übung reicht die Bremse."
+    ]
+  ],
+  "faq": "Häufige Fragen",
+  "questions": [
+    [
+      "Brauche ich ein Spiel oder ein Konto?",
+      "Nein. SimGym funktioniert offline, liest deine Eingaben direkt und speichert Einstellungen und Trainingsverlauf auf deinem PC."
+    ],
+    [
+      "Welche Geräte kann ich anschließen?",
+      "Nutze DirectInput-Pedale, eine Lenkradbasis oder getrennte USB-Geräte. Bei einem XInput-Gamepad kannst du LT der Bremse und RT dem Gas zuweisen. SimGym steuert den Lenkradmotor nicht."
+    ],
+    [
+      "Meine Pedale teilen sich eine Achse. Geht das?",
+      "Ja. Aktiviere die kombinierte Achse und erfasse die Neutralstellung sowie beide Endpunkte. 45 von 49 Varianten stehen zur Verfügung. Die vier Pedalwechsel benötigen unabhängige Achsen, um die Überlappung zu messen."
+    ],
+    [
+      "Wie wird die Genauigkeit berechnet?",
+      "SimGym misst die Zeit im Zielbereich. Für jede Phase sind mindestens 80 % erforderlich. Bei einem Ziel von 40 % und ±4 Prozentpunkten Toleranz zählen Werte zwischen 36 und 44 %."
+    ],
+    [
+      "Liest SimGym Spieltelemetrie aus?",
+      "Nein. Die Profile ändern die Übungsziele. SimGym liest keine Dateien der Simulation, erkennt keine ABS-Eingriffe und sagt keine Rundenzeiten voraus."
+    ],
+    [
+      "Welche Datei soll ich herunterladen?",
+      "Das Setup enthält WebView2. Ist die Laufzeitumgebung bereits installiert, kannst du simgym.exe direkt starten. Beide Betadateien sind unsigniert. Die Versionsseite enthält SHA-256-Prüfsummen."
+    ]
+  ],
+  "final": "Bereit fürs Training?",
+  "portable": "EXE ohne Installation",
+  "notes": "Versionshinweise und SHA-256",
+  "issues": "Problem melden",
+  "top": "Nach oben"
+}

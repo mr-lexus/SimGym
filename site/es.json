@@ -1,0 +1,152 @@
+{
+  "title": "SimGym — Entrenamiento de pedales para simracing en Windows",
+  "nav": [
+    "Entrenamiento",
+    "Galería",
+    "Perfiles",
+    "Primeros pasos",
+    "Preguntas"
+  ],
+  "language": "Idioma",
+  "menu": "Menú",
+  "skip": "Ir al entrenamiento",
+  "kicker": "Entrenador de pedales para simracing",
+  "hero": [
+    "Domina los",
+    "pedales."
+  ],
+  "intro": "Practica la frenada, el trail braking y el control del acelerador con SimGym. Usa tus pedales o un mando sin abrir el simulador.",
+  "download": "Descargar para Windows",
+  "watch": "Probar la demo",
+  "hardware": [
+    "Pedales",
+    "Cockpit",
+    "Mando"
+  ],
+  "illustrations": "Ilustraciones del equipo",
+  "previous": "Imagen anterior",
+  "next": "Imagen siguiente",
+  "zoom": "Ver a tamaño completo",
+  "close": "Cerrar galería",
+  "stats": [
+    "Variantes de ejercicios",
+    "Perfiles de entrenamiento",
+    "Niveles de dificultad",
+    "Programas guiados"
+  ],
+  "demo": "Ejercicio interactivo",
+  "demoLead": "Sigue la curva objetivo del perfil Universal. Inicia la reproducción o arrastra el cursor para ver la presión que requiere cada fase.",
+  "play": "Reproducir ejercicio",
+  "pause": "Pausa",
+  "time": "Posición del ejercicio",
+  "cues": [
+    "Pisa el freno hasta el 65 % con un movimiento fluido.",
+    "Mantén el 65 % durante seis décimas de segundo.",
+    "Suelta rápido al principio y reserva más tiempo para el último tramo.",
+    "Cuando el freno llegue a cero, acelera poco a poco hasta el 80 %."
+  ],
+  "gallery": "SimGym por dentro",
+  "screens": "Pantallas de la aplicación",
+  "galleryLead": "Seis capturas de la aplicación para Windows con datos simulados. Abre cualquiera para ver los detalles.",
+  "shots": [
+    [
+      "Entrenamiento en vivo",
+      "Sigue la curva objetivo. La línea blanca muestra tu presión y cambia a ámbar cuando sales de la zona de tolerancia."
+    ],
+    [
+      "Catálogo de ejercicios",
+      "Elige la técnica, filtra por dificultad y guarda la variante en favoritos."
+    ],
+    [
+      "Calibración",
+      "Asigna los ejes y registra las posiciones de reposo y de presión máxima."
+    ],
+    [
+      "Comparación de perfiles",
+      "Observa cómo cambia el mismo ejercicio entre ACC GT3 e iRacing GT3."
+    ],
+    [
+      "Análisis de la sesión",
+      "Compara dos intentos y repite solo la fase en la que perdiste precisión."
+    ],
+    [
+      "Progreso",
+      "Compara la precisión media y la dispersión de las sesiones realizadas en las mismas condiciones."
+    ]
+  ],
+  "profileTitle": "Un ejercicio, distintas metas",
+  "profileLead": "Elige un perfil para ver su pico de frenada. Son referencias para entrenar en seco. La presión óptima depende del coche y de la curva.",
+  "peak": "Pico de frenada objetivo",
+  "profiles": "Perfiles de simulador",
+  "advice": "Consejos de práctica",
+  "tipsTitle": "Aprovecha cada intento",
+  "tips": [
+    [
+      "Repite la misma presión",
+      "Empieza por «Alcanza el 60 %» en Universal. Observa el primer pico antes de corregir. Tras diez intentos, mira la dispersión además de la media."
+    ],
+    [
+      "Suelta el freno más despacio",
+      "En «Trail en dos fases», baja el ritmo a 0,75×. Pasa del 85 % al 30 % y suelta el resto con suavidad, sin volver a pisar."
+    ],
+    [
+      "Afina el último 15 %",
+      "Abre «Último 15 %». Mantén el pie en contacto con el pedal al soltarlo. Busca caídas bruscas al final de la línea blanca."
+    ],
+    [
+      "Detecta el solapamiento",
+      "En «Freno y gas», comprueba que el freno vuelve a cero antes de acelerar. Si pisas ambos a la vez, practica el cambio a media velocidad."
+    ],
+    [
+      "Pon a prueba la memoria muscular",
+      "Inicia «Trail de memoria». La referencia desaparece en el séptimo intento. Compara la última descarga con la mejor y repite la fase más débil."
+    ]
+  ],
+  "start": "Tu primera sesión",
+  "steps": [
+    [
+      "Instala SimGym",
+      "Ejecuta el instalador x64 y elige un idioma. Conecta los pedales o un mando XInput."
+    ],
+    [
+      "Configura los ejes",
+      "Abre Equipo → Ejes. Asigna el freno y el acelerador, registra los extremos y comprueba el recorrido del 0 al 100 %. Guarda los ajustes."
+    ],
+    [
+      "Llega al 60 %",
+      "Elige Universal → Umbral de frenado → Alcanza el 60 %. Pulsa «Iniciar entrenamiento». Solo necesitas el freno."
+    ]
+  ],
+  "faq": "Preguntas frecuentes",
+  "questions": [
+    [
+      "¿Necesito un juego o una cuenta?",
+      "No. SimGym funciona sin conexión, lee el mando directamente y guarda tus ajustes y el historial de sesiones en el equipo."
+    ],
+    [
+      "¿Qué dispositivos puedo conectar?",
+      "Puedes usar pedales DirectInput, una base de volante o varios dispositivos USB. En un mando XInput, asigna LT al freno y RT al acelerador. SimGym no controla el motor del volante."
+    ],
+    [
+      "¿Puedo usar pedales con un eje común?",
+      "Sí. Activa el eje combinado y registra el punto neutro y los dos extremos. Podrás usar 45 de las 49 variantes. Las cuatro de cambio de pedal necesitan ejes independientes para medir el solapamiento."
+    ],
+    [
+      "¿Cómo se calcula la precisión?",
+      "SimGym mide el tiempo dentro del margen. Debes alcanzar el 80 % en cada fase. Con un objetivo del 40 % y un margen de ±4 puntos porcentuales, cuenta el intervalo del 36 al 44 %."
+    ],
+    [
+      "¿Lee SimGym la telemetría del juego?",
+      "No. Los perfiles cambian las metas de entrenamiento. SimGym no lee archivos del simulador, ni detecta el ABS ni predice tiempos por vuelta."
+    ],
+    [
+      "¿Qué archivo debo descargar?",
+      "El instalador incluye WebView2. Si ya lo tienes, puedes ejecutar simgym.exe directamente. Los dos archivos de la beta carecen de firma digital. La página de la versión incluye las sumas SHA-256."
+    ]
+  ],
+  "final": "¿Listo para entrenar?",
+  "portable": "EXE sin instalación",
+  "notes": "Notas de la versión y SHA-256",
+  "issues": "Informar de un error",
+  "top": "Volver arriba"
+}

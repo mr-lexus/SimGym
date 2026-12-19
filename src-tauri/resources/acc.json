@@ -1,0 +1,393 @@
+[
+  {
+    "group": "accAttack",
+    "id": "acc-attack-250",
+    "name": "До {b100} за 250 мс",
+    "level": 1,
+    "precision": 0.04,
+    "hint": "Быстро наберите {b100} и зафиксируйте педаль. Избегайте перелёта.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.25,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.45,"curve":[[0,1],[1,1]]}
+    ]
+  },
+  {
+    "group": "accAttack",
+    "id": "acc-attack-200",
+    "name": "До {b100} за 200 мс",
+    "level": 2,
+    "precision": 0.04,
+    "hint": "Наберите {b100} одним движением. Следите, чтобы сразу после пика тормоз не просел.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.45,"curve":[[0,1],[1,1]]}
+    ]
+  },
+  {
+    "group": "accAttack",
+    "id": "acc-attack-150",
+    "name": "До {b100} за 150 мс",
+    "level": 3,
+    "precision": 0.04,
+    "hint": "На прямой быстро выйдите на {b100} без промежуточной ступени. Удерживайте усилие до конца.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.15,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.45,"curve":[[0,1],[1,1]]}
+    ]
+  },
+  {
+    "group": "accAttack",
+    "id": "acc-reaction",
+    "name": "Старт по сигналу",
+    "level": 2,
+    "precision": 0.04,
+    "hint": "Дождитесь сигнала и нажмите до {b100} за 200 мс. Реакция и движение ноги оцениваются отдельно.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.5,"curve":[[0,1],[1,1]]}
+    ]
+  },
+  {
+    "group": "accHold",
+    "id": "acc-hold-short",
+    "name": "Короткое удержание",
+    "level": 1,
+    "precision": 0.04,
+    "hint": "Поймайте короткое плато на {b100}. После него равномерно снимите основное усилие.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.4,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.545],[1,0.3]]},
+      {"kind":"release","name":"Доводка","pedal":"brake","seconds":1.1,"curve":[[0,0.3],[0.24,0.162],[0.55,0.066],[0.84,0.024],[1,0]]}
+    ]
+  },
+  {
+    "group": "accHold",
+    "id": "acc-hold-medium",
+    "name": "Среднее удержание",
+    "level": 2,
+    "precision": 0.04,
+    "hint": "Зафиксируйте тормоз на прямой. Дождитесь точки сброса и оставьте лёгкое давление на входе.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.8,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.545],[1,0.3]]},
+      {"kind":"release","name":"Доводка","pedal":"brake","seconds":1.1,"curve":[[0,0.3],[0.24,0.162],[0.55,0.066],[0.84,0.024],[1,0]]}
+    ]
+  },
+  {
+    "group": "accHold",
+    "id": "acc-hold-long",
+    "name": "Длинное удержание",
+    "level": 2,
+    "precision": 0.04,
+    "hint": "Удерживайте {b100} без просадки. Не отпускайте тормоз раньше начала спуска на графике.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":1.6,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.545],[1,0.3]]},
+      {"kind":"release","name":"Доводка","pedal":"brake","seconds":1.1,"curve":[[0,0.3],[0.24,0.162],[0.55,0.066],[0.84,0.024],[1,0]]}
+    ]
+  },
+  {
+    "group": "accHold",
+    "id": "acc-hold-variable",
+    "name": "Переменное удержание",
+    "level": 3,
+    "precision": 0.04,
+    "hint": "Момент сброса меняется от 0,5 до 2 с. Удерживайте {b100} до вспышки и звукового сигнала.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":1.25,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.545],[1,0.3]]},
+      {"kind":"release","name":"Доводка","pedal":"brake","seconds":1.1,"curve":[[0,0.3],[0.24,0.162],[0.55,0.066],[0.84,0.024],[1,0]]}
+    ]
+  },
+  {
+    "group": "accRelease",
+    "id": "acc-release-50",
+    "name": "Сброс до {b50}",
+    "level": 1,
+    "precision": 0.035,
+    "hint": "Снимите основное усилие за 300 мс. Остановите быстрый сброс на {b50} и мягко доведите тормоз до нуля.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.6,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.675],[1,0.5]]},
+      {"kind":"release","name":"Доводка","pedal":"brake","seconds":1.1,"curve":[[0,0.5],[0.24,0.27],[0.55,0.11],[0.84,0.04],[1,0]]}
+    ]
+  },
+  {
+    "group": "accRelease",
+    "id": "acc-release-35",
+    "name": "Сброс до {b35}",
+    "level": 2,
+    "precision": 0.035,
+    "hint": "Снимите основное усилие за 300 мс. Остановите быстрый сброс на {b35} и мягко доведите тормоз до нуля.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.6,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.577],[1,0.35]]},
+      {"kind":"release","name":"Доводка","pedal":"brake","seconds":1.1,"curve":[[0,0.35],[0.24,0.189],[0.55,0.077],[0.84,0.028],[1,0]]}
+    ]
+  },
+  {
+    "group": "accRelease",
+    "id": "acc-release-20",
+    "name": "Сброс до {b20}",
+    "level": 3,
+    "precision": 0.035,
+    "hint": "Снимите основное усилие за 300 мс. Остановите быстрый сброс на {b20} и мягко доведите тормоз до нуля.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.6,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.48],[1,0.2]]},
+      {"kind":"release","name":"Доводка","pedal":"brake","seconds":1.1,"curve":[[0,0.2],[0.24,0.108],[0.55,0.044],[0.84,0.016],[1,0]]}
+    ]
+  },
+  {
+    "group": "accRelease",
+    "id": "acc-two-stage",
+    "name": "Два этапа сброса",
+    "level": 2,
+    "precision": 0.035,
+    "hint": "Снизьте давление до {b45}, затем до {b15}. Перейдите к тонкой доводке без повторного нажатия.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.18,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.7,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.643],[1,0.45]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.55,"curve":[[0,0.45],[0.55,0.255],[1,0.15]]},
+      {"kind":"release","name":"Доводка","pedal":"brake","seconds":0.8,"curve":[[0,0.15],[0.24,0.081],[0.55,0.033],[0.84,0.012],[1,0]]}
+    ]
+  },
+  {
+    "group": "accRelease",
+    "id": "acc-progressive",
+    "name": "Плавный переход",
+    "level": 2,
+    "precision": 0.04,
+    "hint": "Начните отпускать плавно. Ускорьте сброс в середине и аккуратно пройдите последние {b10}.",
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.2,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.6,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":1.8,"curve":[[0,1],[0.12,0.96],[0.3,0.75],[0.56,0.31],[0.78,0.09],[1,0]]}
+    ]
+  },
+  {
+    "group": "accMicro",
+    "id": "acc-micro-15",
+    "name": "Последние {b15}",
+    "level": 1,
+    "precision": 0.02,
+    "hint": "Установите {b15} тормоза. Отпускайте без рывка и не бросайте педаль на последних миллиметрах.",
+    "phases": [
+      {"kind":"micro","name":"Доводка","pedal":"brake","seconds":1.5,"curve":[[0,0.15],[0.35,0.09],[0.75,0.03],[1,0]]}
+    ]
+  },
+  {
+    "group": "accMicro",
+    "id": "acc-micro-10",
+    "name": "Последние {b10}",
+    "level": 2,
+    "precision": 0.015,
+    "hint": "Установите {b10} тормоза. Отпускайте без рывка и не бросайте педаль на последних миллиметрах.",
+    "phases": [
+      {"kind":"micro","name":"Доводка","pedal":"brake","seconds":1.5,"curve":[[0,0.1],[0.35,0.06],[0.75,0.02],[1,0]]}
+    ]
+  },
+  {
+    "group": "accMicro",
+    "id": "acc-micro-5",
+    "name": "Последние {b5}",
+    "level": 3,
+    "precision": 0.01,
+    "hint": "Установите {b5} тормоза. Отпускайте без рывка и не бросайте педаль на последних миллиметрах.",
+    "phases": [
+      {"kind":"micro","name":"Доводка","pedal":"brake","seconds":1.5,"curve":[[0,0.05],[0.35,0.03],[0.75,0.01],[1,0]]}
+    ]
+  },
+  {
+    "group": "accMicro",
+    "id": "acc-touch",
+    "name": "Лёгкое касание",
+    "level": 3,
+    "precision": 0.01,
+    "hint": "Удерживайте {b7} тормоза две секунды. Не допускайте полного отпускания или повторного дожима.",
+    "phases": [
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":2,"curve":[[0,0.07],[1,0.07]]}
+    ]
+  },
+  {
+    "group": "accTrail",
+    "id": "acc-trail-classic",
+    "name": "Классический трейл",
+    "level": 1,
+    "precision": 0.035,
+    "hint": "Начните с {b35}. На половине угла оставьте {p0@0.5} и мягко отпустите тормоз к концу поворота.",
+    "recommended_angle": 90,
+    "phases": [
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":1.2,"curve":[[0,0.35],[0.25,0.22],[0.5,0.12],[0.75,0.05],[1,0]],"angles":[0,1]}
+    ]
+  },
+  {
+    "group": "accTrail",
+    "id": "acc-trail-early",
+    "name": "Ранний сброс",
+    "level": 2,
+    "precision": 0.035,
+    "hint": "Снимите большую часть давления в первой четверти угла. Завершите поворот без тормоза.",
+    "recommended_angle": 75,
+    "phases": [
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":1,"curve":[[0,0.3],[0.25,0.12],[0.5,0.04],[0.75,0],[1,0]],"angles":[0,1]}
+    ]
+  },
+  {
+    "group": "accTrail",
+    "id": "acc-trail-deep",
+    "name": "Глубокий трейл",
+    "level": 3,
+    "precision": 0.035,
+    "hint": "Дольше сохраняйте тормоз на входе. Следите за дозировкой при большом угле руля.",
+    "recommended_angle": 135,
+    "phases": [
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":1.5,"curve":[[0,0.4],[0.25,0.31],[0.5,0.2],[0.75,0.1],[1,0]],"angles":[0,1]}
+    ]
+  },
+  {
+    "group": "accTrail",
+    "id": "acc-trail-short",
+    "name": "Короткий трейл",
+    "level": 3,
+    "precision": 0.02,
+    "hint": "Работайте малым углом. Даже при быстром входе последние {b5} снимайте без рывка.",
+    "recommended_angle": 35,
+    "phases": [
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":0.65,"curve":[[0,0.15],[0.25,0.095],[0.5,0.05],[0.75,0.015],[1,0]],"angles":[0,1]}
+    ]
+  },
+  {
+    "group": "accTrail",
+    "id": "acc-trail-long",
+    "name": "Затяжной трейл",
+    "level": 2,
+    "precision": 0.035,
+    "hint": "Держите лёгкое давление до последней четверти угла и завершайте поворот плавно.",
+    "recommended_angle": 105,
+    "phases": [
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":2,"curve":[[0,0.35],[0.25,0.21],[0.5,0.15],[0.75,0.08],[1,0]],"angles":[0,1]}
+    ]
+  },
+  {
+    "group": "accExit",
+    "id": "acc-exit-support",
+    "name": "Поддерживающий газ",
+    "level": 1,
+    "precision": 0.04,
+    "hint": "Начните с 12% газа на повёрнутом руле. При распрямлении плавно увеличьте тягу до 30%.",
+    "recommended_angle": 90,
+    "phases": [
+      {"kind":"exit","name":"На газ","pedal":"throttle","seconds":1.6,"curve":[[0,0.12],[0.25,0.15],[0.5,0.2],[0.75,0.25],[1,0.3]],"angles":[1,0]}
+    ]
+  },
+  {
+    "group": "accExit",
+    "id": "acc-exit-smooth",
+    "name": "Плавный разгон",
+    "level": 2,
+    "precision": 0.04,
+    "hint": "Возвращайте руль и одновременно добавляйте газ. Избегайте резкой подачи тяги и повторного сброса.",
+    "recommended_angle": 105,
+    "phases": [
+      {"kind":"exit","name":"На газ","pedal":"throttle","seconds":1.5,"curve":[[0,0],[0.25,0.12],[0.5,0.33],[0.75,0.68],[1,1]],"angles":[1,0]}
+    ]
+  },
+  {
+    "group": "accExit",
+    "id": "acc-exit-early",
+    "name": "Раннее открытие",
+    "level": 3,
+    "precision": 0.04,
+    "hint": "Плавно откройте газ в начале выхода. Достигните 100% к последней четверти распрямления.",
+    "recommended_angle": 60,
+    "phases": [
+      {"kind":"exit","name":"На газ","pedal":"throttle","seconds":0.95,"curve":[[0,0],[0.25,0.28],[0.5,0.7],[0.75,1],[1,1]],"angles":[1,0]}
+    ]
+  },
+  {
+    "group": "accExit",
+    "id": "acc-exit-fine",
+    "name": "Первые 30% газа",
+    "level": 2,
+    "precision": 0.02,
+    "hint": "Дозируйте первые 10% особенно точно. Остановите разгон на 30% без лишнего сброса.",
+    "recommended_angle": 120,
+    "phases": [
+      {"kind":"exit","name":"На газ","pedal":"throttle","seconds":1.2,"curve":[[0,0],[0.25,0.05],[0.5,0.1],[0.75,0.18],[1,0.3]],"angles":[1,0]}
+    ]
+  },
+  {
+    "group": "accCorner",
+    "id": "acc-hairpin",
+    "name": "Шпилька",
+    "level": 2,
+    "precision": 0.04,
+    "hint": "На прямой наберите {b100}. Оставьте {b40} на входе, пройдите короткий накат и откройте газ при возврате руля.",
+    "recommended_angle": 135,
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.15,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":1.4,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.61],[1,0.4]]},
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":1.2,"curve":[[0,0.4],[0.25,0.23],[0.5,0.12],[0.75,0.055],[1,0]],"angles":[0,1]},
+      {"kind":"coast","name":"Накат","pedal":"brake","seconds":0.22,"curve":[[0,0],[1,0]],"angles":[1,1]},
+      {"kind":"exit","name":"На газ","pedal":"throttle","seconds":1.5,"curve":[[0,0],[0.25,0.1],[0.5,0.3],[0.75,0.68],[1,1]],"angles":[1,0]}
+    ]
+  },
+  {
+    "group": "accCorner",
+    "id": "acc-medium",
+    "name": "Среднескоростной",
+    "level": 2,
+    "precision": 0.04,
+    "hint": "После пика {b100} снимите усилие до {b30}. Свяжите конец трейла с началом разгона без паузы.",
+    "recommended_angle": 90,
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.18,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.7,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.25,"curve":[[0,1],[0.55,0.545],[1,0.3]]},
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":1,"curve":[[0,0.3],[0.25,0.19],[0.5,0.1],[0.75,0.045],[1,0]],"angles":[0,1]},
+      {"kind":"exit","name":"На газ","pedal":"throttle","seconds":1.1,"curve":[[0,0],[0.25,0.18],[0.5,0.46],[0.75,0.84],[1,1]],"angles":[1,0]}
+    ]
+  },
+  {
+    "group": "accCorner",
+    "id": "acc-fast",
+    "name": "Быстрый поворот",
+    "level": 3,
+    "precision": 0.03,
+    "hint": "Дозируйте тормоз до {b45} без удержания. Отпустите его до полного угла и рано откройте газ.",
+    "recommended_angle": 35,
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.22,"curve":[[0,0],[0.5,0.315],[1,0.45]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.18,"curve":[[0,0.45],[0.55,0.255],[1,0.15]]},
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":0.6,"curve":[[0,0.15],[0.25,0.08],[0.5,0.04],[0.75,0],[1,0]],"angles":[0,1]},
+      {"kind":"exit","name":"На газ","pedal":"throttle","seconds":0.6,"curve":[[0,0],[0.25,0.33],[0.5,0.68],[0.75,1],[1,1]],"angles":[1,0]}
+    ]
+  },
+  {
+    "group": "accCorner",
+    "id": "acc-long",
+    "name": "Длинная дуга",
+    "level": 3,
+    "precision": 0.035,
+    "hint": "Удержите лёгкий тормоз на дуге. Выдержите накат при постоянном угле и плавно добавляйте газ.",
+    "recommended_angle": 105,
+    "phases": [
+      {"kind":"attack","name":"Атака","pedal":"brake","seconds":0.18,"curve":[[0,0],[0.5,0.7],[1,1]]},
+      {"kind":"hold","name":"Удержание","pedal":"brake","seconds":0.9,"curve":[[0,1],[1,1]]},
+      {"kind":"release","name":"Сброс","pedal":"brake","seconds":0.3,"curve":[[0,1],[0.55,0.577],[1,0.35]]},
+      {"kind":"trail","name":"Трейл","pedal":"brake","seconds":2,"curve":[[0,0.35],[0.25,0.21],[0.5,0.15],[0.75,0.08],[1,0]],"angles":[0,1]},
+      {"kind":"coast","name":"Накат","pedal":"brake","seconds":0.35,"curve":[[0,0],[1,0]],"angles":[1,1]},
+      {"kind":"exit","name":"На газ","pedal":"throttle","seconds":1.6,"curve":[[0,0],[0.25,0.15],[0.5,0.27],[0.75,0.54],[1,1]],"angles":[1,0]}
+    ]
+  }
+]

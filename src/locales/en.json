@@ -1,0 +1,997 @@
+{
+  "errors": {
+    "inputGap": "Input gap over 50 ms",
+    "centerWheel": "Center the wheel",
+    "turnWheel": "Turn to the target",
+    "liftGas": "Release the throttle",
+    "liftBrake": "Release the brake",
+    "liftPedal": "Release the pedal",
+    "matchLevel": "Match the target level",
+    "unknownSim": "Unknown simulator",
+    "pedalsOnly": "Choose a pedal exercise",
+    "missingExercise": "Exercise not found",
+    "invalidAxis": "Check the axis limits, center and dead zones",
+    "invalidHardware": "Invalid hardware settings",
+    "invalidButtons": "Check the button assignments",
+    "wrongVersion": "Target version mismatch",
+    "invalidExercise": "Invalid exercise settings",
+    "invalidSettings": "Check the settings version and profile",
+    "wrongProfile": "Profile does not match settings",
+    "saveSettings": "Could not save settings",
+    "workerStopped": "Input stopped",
+    "returnTraining": "Return to the training screen",
+    "switchExercise": "Changing exercise",
+    "noSession": "No active session",
+    "notPaused": "Session is not paused",
+    "paused": "Session paused",
+    "exit": "Exit",
+    "unknownCommand": "Unknown command",
+    "startCanceled": "Start canceled",
+    "focusLost": "Window lost focus",
+    "configuring": "Hardware setup",
+    "profileChanged": "Profile changed",
+    "lostDevice": "Device disconnected",
+    "invalidSeries": "Choose a compatible exercise and set of options",
+    "selectPhase": "Choose a phase to practice",
+    "drillsOnly": "Select a phase only in drill mode",
+    "needBrake": "Connect and assign the brake",
+    "needThrottle": "Connect and assign the throttle",
+    "needWheel": "Connect and assign the wheel",
+    "invalidAngle": "Angle exceeds half the steering range",
+    "linkUnavailable": "Link unavailable",
+    "sourceFailed": "Could not open source",
+    "settingsReset": "Corrupt settings were reset",
+    "historyOffline": "History unavailable",
+    "sessionFailed": "Could not save session",
+    "historyStopped": "History service unavailable",
+    "storageSilent": "Storage did not respond",
+    "deviceRead": "Device read failed",
+    "directInput": "DirectInput error",
+    "deviceOpen": "Could not open device",
+    "deviceAcquire": "Could not access device",
+    "disconnected": "Disconnected",
+    "duplicateAxis": "Assign separate axes or enable combined pedals",
+    "independentRequired": "Overlap detection requires two independent axes",
+    "invalidCombined": "Record neutral and both endpoints on opposite sides of it",
+    "needBoth": "Connect and assign brake and throttle"
+  },
+  "restore": "Restore",
+  "maximize": "Maximize",
+  "windowControls": "Window controls",
+  "minimize": "Minimize",
+  "close": "Close",
+  "noProfile": "Profile not found in library",
+  "retryFocus": "Window lost focus. Press Start training again.",
+  "loadingApp": "Loading SimGym…",
+  "toWarmup": "Back to warm-up",
+  "toProgress": "Back to progress",
+  "library": "Library",
+  "warmup": "Warm-up",
+  "progress": "Progress",
+  "noDevices": "No devices",
+  "back": "Back",
+  "hardware": "Hardware",
+  "fullscreenKey": "Full screen (F11)",
+  "fullscreen": "Full screen",
+  "holdStill": "Keep the axis still for 1.5 s",
+  "moveAxis": "Move only the desired axis",
+  "pressButton": "Press a controller button",
+  "noisyAxis": "Noise exceeds 5%. Check calibration and measure again with the axis still.",
+  "noiseRange": "Noise range ·",
+  "points": "pp",
+  "noSignal": "No clear input. Try again or select an axis manually.",
+  "occupied": "Button already assigned ·",
+  "profile": "Profile",
+  "rigLabel": "Hardware profile",
+  "createRig": "Create profile",
+  "rigName": "Profile name",
+  "rate": "Polling rate",
+  "hz": "Hz",
+  "devices": "DEVICES ·",
+  "axes": "Axes",
+  "buttonsCount": "· Buttons",
+  "plugIn": "Connect a controller. The list refreshes automatically.",
+  "axis": "Axis",
+  "slider": "Slider",
+  "notAssigned": "Unassigned",
+  "disconnected": "Disconnected",
+  "detectAxis": "Detect axis",
+  "signal": "Signal",
+  "calibration": "Record the released pedal, then full travel. Direction is detected automatically.",
+  "released": "Released",
+  "pressed": "Fully pressed",
+  "record": "Set",
+  "deadLow": "Low dead zone, %",
+  "deadHigh": "High dead zone, %",
+  "filter": "Filter, ms",
+  "invert": "Invert",
+  "measure": "Measure noise ·",
+  "chooseAxis": "Choose an axis or click Detect axis and move the pedal.",
+  "listening": "Press…",
+  "assign": "Assign",
+  "remove": "Remove",
+  "cancel": "Cancel",
+  "save": "Save",
+  "setup": "Configure hardware",
+  "brake": "Brake",
+  "throttle": "Throttle",
+  "unfavorite": "Remove from favorites",
+  "favorite": "Add to favorites",
+  "categories": "Exercise categories",
+  "pedals": "Pedals",
+  "continueTraining": "Continue training",
+  "quickStart": "Quick start",
+  "start": "Start",
+  "warmupDuration": "5, 10 or 15 minutes",
+  "variants": "var.",
+  "difficulty": "Difficulty",
+  "allPedals": "All pedals",
+  "brakeOnly": "Brake only",
+  "throttleOnly": "Throttle only",
+  "both": "Both pedals",
+  "ready": "Ready to start",
+  "emptyFavorites": "Your favorites will appear here",
+  "emptySearch": "No matching exercises",
+  "starHint": "Click the star on an exercise card.",
+  "filtersHint": "Change the filters or check the axis assignments.",
+  "resetFilters": "Reset filters",
+  "allExercises": "All exercises",
+  "last": "Last",
+  "best": "Best",
+  "variantsTitle": "var. ·",
+  "variant": "Variant ·",
+  "brakePeak": "Peak braking",
+  "releaseMid": "Mid-release",
+  "gasMid": "Mid-throttle application",
+  "offsetHint": "Start braking at the same point. Every five attempts release 100 ms earlier. Compare the three sets.",
+  "nearTolerance": "Axis noise is close to the tolerance",
+  "exercisePath": "Exercise path",
+  "backSelection": "Back to selection (Esc)",
+  "variation": "Exercise variant",
+  "secondProfile": "Second profile",
+  "closeComparison": "Close comparison",
+  "compare": "Compare profiles",
+  "timeLabel": "Time",
+  "tolerance": "Tolerance",
+  "loading": "Loading…",
+  "attempts15": "15 attempts",
+  "series10": "Set of 10 attempts",
+  "fadeHints": "Cues gradually fade",
+  "unlimited": "Unlimited attempts",
+  "tempo": "Pace",
+  "startMode": "Start",
+  "byMotion": "On movement",
+  "onCue": "On cue",
+  "delay": "Preparation",
+  "sec": "s",
+  "repeat": "Repeat",
+  "auto": "Auto",
+  "manual": "Manual",
+  "hints": "Cues",
+  "full": "Full",
+  "brief": "Brief",
+  "hidden": "Hidden",
+  "sound": "Sound",
+  "on": "On",
+  "off": "Off",
+  "afterCountdown": "Start after countdown",
+  "moveIn250": "Move within 250 ms of the cue",
+  "moveWhenReady": "Move when ready",
+  "starting": "Starting…",
+  "configureAxes": "Set up axes",
+  "startTraining": "Start training",
+  "warmupResults": "Warm-up results",
+  "warmupTitle": "Warm-up ·",
+  "min": "min",
+  "warmupHint": "Brake and throttle. After one minute the exercise changes automatically when you finish the current attempt.",
+  "pass": "Pass",
+  "of": "of",
+  "minuteBlock": "1 min",
+  "restart": "Restart",
+  "resumeWarmup": "Resume warm-up",
+  "startWarmup": "Start warm-up",
+  "simProfile": "Simulator profile",
+  "peak": "Peak",
+  "aboutProfile": "About profile",
+  "dryTarget": "Training target · dry track · v",
+  "straightPeak": "Straight-line peak",
+  "disclaimer": ". Percentages and curves are training targets. In the sim they vary by car and corner. SimGym does not measure ABS or TC.",
+  "withHints": "With cues",
+  "noHints": "No cues",
+  "phase": "Phase",
+  "archive": "Archive 0.3",
+  "finishForMean": "Finish an attempt to see average accuracy.",
+  "meanAccuracy": "Average accuracy",
+  "last20": "· last 20",
+  "trendDelta": "Change from the first to the last point",
+  "repeatToCompare": "Repeat with the same settings to compare against your first session.",
+  "trendLabel": "Average accuracy by session, oldest to newest.",
+  "progressCaption": "PROGRESS",
+  "firstAttempt": "Your first attempt awaits",
+  "historyHint": "Complete an exercise to set a personal best. Repeat with the same settings to compare accuracy.",
+  "chooseExercise": "Choose exercise",
+  "total": "Total",
+  "hour": "h",
+  "exerciseLabel": "Exercise",
+  "conditions": "Comparison settings",
+  "personalBest": "Personal best",
+  "noRecord": "No personal best yet",
+  "bestStreak": "Best streak",
+  "passed": "Passed",
+  "history": "History",
+  "matchingOnly": "Matching settings only",
+  "dateLabel": "Date",
+  "paceWidth": "Pace and tolerance",
+  "accuracy": "Accuracy",
+  "accuracySpread": "Accuracy spread",
+  "toLibrary": "Back to library",
+  "showMore": "Show more",
+  "releaseBy": "Ease off by",
+  "pressBy": "Press by",
+  "actual": "Actual",
+  "outside": "Out of range",
+  "liftGas": "↓ Release throttle",
+  "liftBrake": "↓ Release brake",
+  "inRange": "In range",
+  "byMemory": "From memory",
+  "release": "Release",
+  "normal": "normal",
+  "earlier100": "−100 ms",
+  "earlier200": "−200 ms",
+  "attempt": "Attempt",
+  "streak": "Streak",
+  "withGraph": "Show graph",
+  "gauges": "Gauges only",
+  "pause": "Pause",
+  "resume": "Resume",
+  "fail": "Miss",
+  "allPassed": "All phases passed",
+  "releaseReaction": "Release reaction",
+  "ms": "ms",
+  "reaction": "Reaction",
+  "releaseNow": "Release now!",
+  "waitCue": "Wait for the cue",
+  "releasing": "Release",
+  "pressing": "Press",
+  "startsIn": "Start in",
+  "initialPosition": "Starting position",
+  "within": "in",
+  "hold": "Hold",
+  "tolerancePlus": "Tolerance ±",
+  "next": "Next",
+  "stop": "Finish",
+  "finishPhase": "Finish the phase for a recommendation.",
+  "repeatPhase": "Repeat at the same pace. Aim for five accurate attempts in a row.",
+  "phaseMetrics": "All phase metrics",
+  "pedalPeak": "Peak input",
+  "buildUp": "Time to peak",
+  "releaseDelta": "Release timing error",
+  "timeIn": "Time in range",
+  "peakError": "Peak error",
+  "atEnd": "End error",
+  "jerks": "Jerks",
+  "speed": "Speed",
+  "perSecond": "/s",
+  "worst": "Worst",
+  "meanError": "Mean error",
+  "spread": "Spread",
+  "fiveRequired": "After 5 attempts",
+  "results": "Results",
+  "completed": "completed ·",
+  "lastAttempt": "Last attempt",
+  "compareWith": "Compare with",
+  "sessionBest": "Session best",
+  "noComparison": "No comparison",
+  "releasedAfter": "Released after",
+  "noAttemptsYet": "No attempts yet",
+  "recordLabel": "Record",
+  "sessionErrors": "Session errors ·",
+  "noErrors": "No errors",
+  "noData": "No data",
+  "phaseReview": "Phase review",
+  "weakPhase": "Weak phase",
+  "selectReview": "Phase to review",
+  "sessionMean": "Session average",
+  "timeTarget": "Duration / target",
+  "nextStep": "Next step",
+  "drillPhase": "Practice phase",
+  "wholeExercise": "Full exercise",
+  "repeatTask": "Repeat exercise",
+  "startAgain": "Start again",
+  "plotLabel": "Pedal position by phase",
+  "strong": "Accurate work. Practice switching between brake and throttle.",
+  "focus": "Focus on ·",
+  "repeatCompare": "Repeat and compare accuracy.",
+  "finishForReview": "Finish an attempt for feedback",
+  "meanScore": "Average score",
+  "noCompleted": "No completed attempts",
+  "skillScores": "Skill scores · session average",
+  "offsetCompare": "Release timing comparison",
+  "rounds": "Attempts in this set",
+  "regular": "Normal",
+  "early100": "100 ms earlier",
+  "early200": "200 ms earlier",
+  "spreadLabel": "· spread",
+  "noAttempts": "No attempts",
+  "chooseLanguage": "Choose language",
+  "buttons": "Buttons",
+  "button": "Button",
+  "combined": "Combined pedal axis",
+  "neutral": "Neutral",
+  "pairHint": "Set neutral with both pedals released, then full brake and full throttle. The endpoints must lie on opposite sides of neutral.",
+  "pairLimit": "Single-pedal exercises only.",
+  "noGame": "No specific simulator",
+  "universal": "Universal",
+  "streakTemplate": "{n} in a row",
+  "spreadTemplate": "Spread of {n} pp. Repeat at a steady pace.",
+  "problemTemplate": "{issue} · attempts {n} of {total}",
+  "reduce": "Reduce pressure by {n} at the end of the phase.",
+  "increase": "Increase pressure by {n} at the end of the phase.",
+  "warmupTemplate": "Exercises · {n} of {total}　/　Attempts · {attempts}",
+  "controls": {
+    "start": "Start / select",
+    "pause": "Pause / resume",
+    "repeat": "Repeat",
+    "next": "Next exercise",
+    "stop": "Finish · 0.9 s",
+    "back": "Back",
+    "up": "Up",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right"
+  },
+  "scopes": {
+    "all": "All exercises",
+    "favorites": "Favorites",
+    "threshold": "Braking",
+    "hold": "Pressure control",
+    "brake": "Release and trail",
+    "gas": "Throttle",
+    "switch": "Pedal switch"
+  },
+  "modes": {
+    "free": "Free practice",
+    "stability": "Consistency",
+    "memory": "Muscle memory",
+    "warmup": "Warm-up",
+    "drill": "Phase practice",
+    "offset": "Find the release point"
+  },
+  "groupHints": {
+    "accAttack": "Reach the target in one motion and hold.",
+    "accHold": "Avoid letting pressure drop before the cue.",
+    "accRelease": "Reach residual pressure without bouncing or pressing again.",
+    "accMicro": "Keep the final few percent smooth.",
+    "threshold": "Hit the target in one press without overshooting.",
+    "ramp": "Watch your pedal speed.",
+    "hold": "Hold the brake within the narrow range.",
+    "steps": "Change levels without extra corrections.",
+    "brake": "Press, hold and smoothly release the brake along the curve.",
+    "timedTrail": "Ease off smoothly in time with the timer.",
+    "gas": "Control throttle position precisely.",
+    "switch": "Avoid pedal overlap."
+  },
+  "families": {
+    "acc-attack-150": "Brake attack",
+    "acc-hold-medium": "Hold before release",
+    "acc-micro-15": "Fine control",
+    "threshold-80": "Braking threshold",
+    "ramp-up": "Smoothness",
+    "hold-35": "Hold",
+    "steps-up": "Steps",
+    "brake-linear": "Brake release",
+    "acc-release-35": "Controlled release",
+    "timed-double": "Timed trail braking",
+    "gas-open": "Throttle control",
+    "switch-clean": "Pedal switch"
+  },
+  "issues": {
+    "UnderPress": "Too little brake",
+    "SlowPress": "Slow pressure buildup",
+    "ExcessiveBrake": "Too much brake",
+    "ThrottleLift": "Lifted off again",
+    "AbruptTail": "Abrupt last 15%",
+    "FalseStart": "False start",
+    "Timeout": "Time up",
+    "Missing": "No pedal movement",
+    "Overlap": "Pedal overlap",
+    "BrakeDump": "Abrupt brake release",
+    "Reapply": "Brake reapplied",
+    "Reaction": "Reaction over 250 ms",
+    "EarlyRelease": "Early release",
+    "LateRelease": "Late release",
+    "EarlyThrottle": "Early throttle",
+    "LateThrottle": "Late throttle",
+    "ExcessiveThrottle": "Too much throttle",
+    "FastRelease": "Release too fast",
+    "SlowRelease": "Release too slow",
+    "Outside": "Under 80% in range",
+    "TooFast": "Too fast",
+    "TooSlow": "Too slow",
+    "WrongWay": "Wrong direction",
+    "EarlyTurn": "Early turn",
+    "LostAngle": "Lost steering angle",
+    "Correction": "Extra correction",
+    "Stall": "Movement stopped"
+  },
+  "tips": {
+    "UnderPress": "Reach peak brake pressure. Check calibration if the pedal is already at full travel.",
+    "SlowPress": "Build pressure quickly in one motion without pausing.",
+    "ExcessiveBrake": "Reduce brake pressure to the upper limit of the target range.",
+    "ThrottleLift": "Ease into the first 30% of throttle so you need not lift again.",
+    "AbruptTail": "Ease off the last 15% gradually. Keep contact with the pedal.",
+    "FalseStart": "Keep the starting position until the cue.",
+    "Timeout": "Move on cue and finish the phase within the time shown.",
+    "Missing": "Check the starting position and use the full pedal travel.",
+    "Overlap": "Fully release one pedal before pressing the other.",
+    "BrakeDump": "Release the brake more smoothly, especially at first.",
+    "Reapply": "Release in one motion without braking again.",
+    "Reaction": "Move the pedal within 250 ms of the cue.",
+    "EarlyRelease": "Hold the brake a little longer before releasing.",
+    "LateRelease": "Start releasing the brake earlier.",
+    "EarlyThrottle": "Apply throttle a little later.",
+    "LateThrottle": "Apply throttle earlier.",
+    "ExcessiveThrottle": "Apply throttle smoothly and watch the upper limit.",
+    "FastRelease": "Release the brake more slowly.",
+    "SlowRelease": "Release the brake faster.",
+    "Outside": "Slow down and keep the pedal in range for at least 80% of the phase."
+  },
+  "levels": [
+    "All levels",
+    "Beginner",
+    "Intermediate",
+    "Advanced"
+  ],
+  "hintNames": [
+    "With cues",
+    "Brief",
+    "Fading target",
+    "No cues"
+  ],
+  "skills": [
+    "Press speed",
+    "Peak and hold",
+    "Release point",
+    "Release curve",
+    "Timed trail",
+    "Last 15%",
+    "Throttle control"
+  ],
+  "programs": {
+    "acc-hold-medium": {
+      "name": "Release timing",
+      "detail": "3 sets of 5"
+    },
+    "acc-hold-variable": {
+      "name": "Release reaction",
+      "detail": "Cue after 0.5–2 s"
+    },
+    "timed-double": {
+      "name": "Trail from memory",
+      "detail": "Smooth release"
+    },
+    "switch-clean": {
+      "name": "Brake and throttle",
+      "detail": "10 attempts"
+    }
+  },
+  "exercises": {
+    "brake-linear": {
+      "name": "Steady release from {b80}",
+      "hint": "Brake to {b80}, hold steady and release smoothly.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "brake-dump": {
+      "name": "Quick drop to {p2@0.2}",
+      "hint": "Release more than half the pressure at first. Ease the rest down to zero.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "brake-progressive": {
+      "name": "Accelerating release",
+      "hint": "Ease off from {b80} and release faster toward the end.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "brake-double": {
+      "name": "Two-stage release",
+      "hint": "Release to {p2@0.3}, slow down, then release fully.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "brake-step": {
+      "name": "Stepped release",
+      "hint": "Release from {b80} with pauses at {p2@0.3} and {p2@0.7}.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "brake-low": {
+      "name": "Last {b15} of braking",
+      "hint": "Press lightly to {b15}. Release smoothly without pressing again.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "brake-attack": {
+      "name": "Quick press to {b80}",
+      "hint": "Hit {b80} immediately. Hold briefly and release evenly.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "brake-hold": {
+      "name": "Hold before release",
+      "hint": "Stabilize at {b80}. Wait for the curve to fall and release smoothly.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "threshold-60": {
+      "name": "Hit {b60}",
+      "hint": "Reach {b60} in one press. Hold and release smoothly.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "threshold-80": {
+      "name": "Threshold at {b80}",
+      "hint": "Brake quickly to {b80} without overshooting. Hold, then release in one motion.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "threshold-95": {
+      "name": "Near the limit at {b95}",
+      "hint": "Stop pressing at {b95}. Watch the upper tolerance limit.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "ramp-up": {
+      "name": "Slow build to {b80}",
+      "hint": "Increase brake pressure evenly to {b80}. Do not speed up at the end.",
+      "phases": [
+        "Build"
+      ]
+    },
+    "ramp-down": {
+      "name": "Long release from {b90}",
+      "hint": "Set the brake to {b90}. Follow the line down to zero.",
+      "phases": [
+        "Release"
+      ]
+    },
+    "ramp-wave": {
+      "name": "Wave to {b75}",
+      "hint": "Ease up to {b75}, then immediately reverse the motion.",
+      "phases": [
+        "Build",
+        "Release"
+      ]
+    },
+    "ramp-micro": {
+      "name": "Fine pressure {b2}–{b12}",
+      "hint": "Start at {b2}. Pass through {b6} to {b12}, then return to a light touch.",
+      "phases": [
+        "Touch",
+        "Build to {b6}",
+        "Steady",
+        "Build to {b12}",
+        "Hold",
+        "Return to {b2}"
+      ]
+    },
+    "hold-15": {
+      "name": "Light touch at {b15}",
+      "hint": "Ease the brake to {b15}. Keep the light pressure steady until release.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "hold-35": {
+      "name": "Hold {b35}",
+      "hint": "Reach {b35} and maintain steady pressure.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "hold-70": {
+      "name": "Hold {b70}",
+      "hint": "Hold {b70} to the end of the plateau. Do not let the pressure drop.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Release"
+      ]
+    },
+    "steps-up": {
+      "name": "Three steps up",
+      "hint": "Hold {b30}, {b60} and {b90} in sequence, then release.",
+      "phases": [
+        "Build to {b30}",
+        "Hold {b30}",
+        "Build to {b60}",
+        "Hold {b60}",
+        "Build to {b90}",
+        "Hold {b90}",
+        "Release"
+      ]
+    },
+    "steps-down": {
+      "name": "Down from {b85} to {b10}",
+      "hint": "Start at {b85}. Reduce pressure by the same amount at each step.",
+      "phases": [
+        "Hold {b85}",
+        "Drop to {b60}",
+        "Hold {b60}",
+        "Drop to {b35}",
+        "Hold {b35}",
+        "Drop to {b10}",
+        "Hold {b10}",
+        "Release"
+      ]
+    },
+    "steps-mixed": {
+      "name": "Changing levels",
+      "hint": "Alternate pressure between {b45}, {b80}, {b20} and {b65} without extra corrections.",
+      "phases": [
+        "Build to {b45}",
+        "Hold {b45}",
+        "Build to {b80}",
+        "Hold {b80}",
+        "Drop to {b20}",
+        "Hold {b20}",
+        "Build to {b65}",
+        "Hold {b65}",
+        "Release"
+      ]
+    },
+    "timed-short": {
+      "name": "Quick trail from {b90}",
+      "hint": "Drop most pressure right after the {b90} peak. Control the last {b10}.",
+      "phases": [
+        "Press",
+        "Trail"
+      ]
+    },
+    "timed-long": {
+      "name": "Long trail from {b65}",
+      "hint": "Hold {b65}. Start releasing quickly, then gradually slow the release.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Trail"
+      ]
+    },
+    "timed-double": {
+      "name": "Two-stage trail",
+      "hint": "After peaking at {b85}, drop to {b30}. Stretch out the remaining release smoothly.",
+      "phases": [
+        "Press",
+        "Hold",
+        "Drop to {b30}",
+        "Fine release"
+      ]
+    },
+    "gas-open": {
+      "name": "Throttle from 0 to 100%",
+      "hint": "Apply throttle smoothly. Move faster through the middle and ease up to full throttle.",
+      "phases": [
+        "Accelerate"
+      ]
+    },
+    "gas-hold": {
+      "name": "45% throttle",
+      "hint": "Reach 45% throttle. Hold steady and ease off.",
+      "phases": [
+        "Build",
+        "Maintain",
+        "Release"
+      ]
+    },
+    "gas-return": {
+      "name": "Lift to 25%",
+      "hint": "Ease off from full throttle to 25%, hold, then accelerate again.",
+      "phases": [
+        "Release",
+        "Maintain",
+        "Return"
+      ]
+    },
+    "gas-blips": {
+      "name": "Three throttle blips",
+      "hint": "Make three equal blips to 65% throttle. Release completely in between.",
+      "phases": [
+        "Blip 1",
+        "Release 1",
+        "Pause",
+        "Blip 2",
+        "Release 2",
+        "Pause",
+        "Blip 3",
+        "Release 3"
+      ]
+    },
+    "switch-clean": {
+      "name": "Brake to throttle",
+      "hint": "Brake to {b65}. As soon as you release fully, smoothly apply 80% throttle.",
+      "phases": [
+        "Braking",
+        "Hold",
+        "Release",
+        "Accelerate"
+      ]
+    },
+    "switch-coast": {
+      "name": "Coasting transition",
+      "hint": "After braking to {b80}, release both pedals. Wait until the pause ends and accelerate.",
+      "phases": [
+        "Braking",
+        "Steady",
+        "Trail",
+        "Coast",
+        "Accelerate"
+      ]
+    },
+    "switch-hairpin": {
+      "name": "Hairpin exit",
+      "hint": "Go from full throttle to {b95} braking. Release, hold 20% throttle, then accelerate.",
+      "phases": [
+        "Lift off",
+        "Braking",
+        "Hold",
+        "Trail",
+        "Throttle on",
+        "Maintain",
+        "Accelerate"
+      ]
+    },
+    "switch-double": {
+      "name": "Double transition",
+      "hint": "Apply 55% throttle between braking events. After the second release accelerate to 100%.",
+      "phases": [
+        "First entry",
+        "First trail",
+        "Pick up",
+        "Throttle off",
+        "Second entry",
+        "Second trail",
+        "Accelerate"
+      ]
+    },
+    "acc-attack-250": {
+      "name": "{b100} in 250 ms",
+      "hint": "Reach {b100} quickly and hold. Avoid overshooting.",
+      "phases": [
+        "Attack",
+        "Hold"
+      ]
+    },
+    "acc-attack-200": {
+      "name": "{b100} in 200 ms",
+      "hint": "Reach {b100} in one motion. Avoid losing pressure right after the peak.",
+      "phases": [
+        "Attack",
+        "Hold"
+      ]
+    },
+    "acc-attack-150": {
+      "name": "{b100} in 150 ms",
+      "hint": "On the straight, reach {b100} quickly without pausing. Hold to the end.",
+      "phases": [
+        "Attack",
+        "Hold"
+      ]
+    },
+    "acc-reaction": {
+      "name": "Start on cue",
+      "hint": "Wait for the cue and reach {b100} in 200 ms. Reaction and foot movement are scored separately.",
+      "phases": [
+        "Attack",
+        "Hold"
+      ]
+    },
+    "acc-hold-short": {
+      "name": "Short hold",
+      "hint": "Hold {b100} briefly. Then release most of the pressure evenly.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release",
+        "Fine release"
+      ]
+    },
+    "acc-hold-medium": {
+      "name": "Medium hold",
+      "hint": "Hold the brake on the straight. Wait for the release point and keep light pressure on entry.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release",
+        "Fine release"
+      ]
+    },
+    "acc-hold-long": {
+      "name": "Long hold",
+      "hint": "Hold {b100} without fading. Wait until the curve starts to fall before releasing.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release",
+        "Fine release"
+      ]
+    },
+    "acc-hold-variable": {
+      "name": "Variable hold",
+      "hint": "The cue comes after 0.5–2 s. Hold {b100} until the flash and beep.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release",
+        "Fine release"
+      ]
+    },
+    "acc-release-50": {
+      "name": "Release to {b50}",
+      "hint": "Shed most pressure in 300 ms. Stop the quick release at {b50}, then ease down to zero.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release",
+        "Fine release"
+      ]
+    },
+    "acc-release-35": {
+      "name": "Release to {b35}",
+      "hint": "Shed most pressure in 300 ms. Stop the quick release at {b35}, then ease down to zero.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release",
+        "Fine release"
+      ]
+    },
+    "acc-release-20": {
+      "name": "Release to {b20}",
+      "hint": "Shed most pressure in 300 ms. Stop the quick release at {b20}, then ease down to zero.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release",
+        "Fine release"
+      ]
+    },
+    "acc-two-stage": {
+      "name": "Two release stages",
+      "hint": "Reduce pressure to {b45}, then {b15}. Finish gently without pressing again.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release",
+        "Release",
+        "Fine release"
+      ]
+    },
+    "acc-progressive": {
+      "name": "Smooth transition",
+      "hint": "Ease off slowly at first. Speed up in the middle and carefully release the last {b10}.",
+      "phases": [
+        "Attack",
+        "Hold",
+        "Release"
+      ]
+    },
+    "acc-micro-15": {
+      "name": "Last {b15}",
+      "hint": "Set the brake to {b15}. Release smoothly and keep contact through the final millimeters.",
+      "phases": [
+        "Fine release"
+      ]
+    },
+    "acc-micro-10": {
+      "name": "Last {b10}",
+      "hint": "Set the brake to {b10}. Release smoothly and keep contact through the final millimeters.",
+      "phases": [
+        "Fine release"
+      ]
+    },
+    "acc-micro-5": {
+      "name": "Last {b5}",
+      "hint": "Set the brake to {b5}. Release smoothly and keep contact through the final millimeters.",
+      "phases": [
+        "Fine release"
+      ]
+    },
+    "acc-touch": {
+      "name": "Light touch",
+      "hint": "Hold {b7} brake for two seconds. Avoid fully releasing or pressing again.",
+      "phases": [
+        "Hold"
+      ]
+    }
+  },
+  "simulators": {
+    "universal": {
+      "tip": "Practice smooth pedal movement and a clean transition from brake to throttle.",
+      "evidence": "SimGym’s basic profile works independently of any car. Full pedal travel is available in every profile.",
+      "source": "SimGym · fundamentals"
+    },
+    "acc-gt3": {
+      "tip": "Reach peak pressure quickly under heavy braking. Ease off smoothly on corner entry.",
+      "evidence": "At the Hungaroring, trail braking duration varies greatly by corner. Finish releasing early in fast combinations.",
+      "source": "Popometer · Hungaroring"
+    },
+    "acc-gt4": {
+      "tip": "Transfer load smoothly. Carry speed into the corner and avoid an abrupt release.",
+      "evidence": "Brake release in the BMW M4 GT4 depends on balance and differential setup. Practice unloading the front gradually.",
+      "source": "Coach Dave Academy · BMW M4 GT4"
+    },
+    "acc-gt2": {
+      "tip": "Release most of the brake before turn-in. Meter throttle carefully on exit.",
+      "evidence": "The high torque of the Mercedes-AMG GT2 calls for precise throttle control in the first meters of acceleration.",
+      "source": "Coach Dave Academy · Mercedes-AMG GT2"
+    },
+    "iracing-gt3": {
+      "tip": "Reach the target quickly without overshooting. Start releasing before turn-in.",
+      "evidence": "The dry-track coaching range is 65–70%. SimGym uses its upper end. The optimum varies by car and corner.",
+      "source": "Sambo Academy · braking in iRacing"
+    },
+    "iracing-gt4": {
+      "tip": "Transfer load smoothly onto the front tires. Ease off the brake into the corner.",
+      "evidence": "Using the Aston Martin Vantage GT4 as an example, coaches suggest trail braking to manage front axle load.",
+      "source": "Coach Dave Academy · Vantage GT4"
+    },
+    "ac-gt3": {
+      "tip": "Build brake pressure decisively. Release smoothly in the corner and apply throttle gradually.",
+      "evidence": "At Spa’s first corner in the McLaren MP4-12C GT3, progressive braking, trail braking and smooth throttle application matter.",
+      "source": "Track Titan · Assetto Corsa, Spa"
+    },
+    "lmu-lmgt3": {
+      "tip": "Practice hitting the peak precisely. Finish rotating the car before accelerating hard.",
+      "evidence": "The developers suggest staying near the ABS threshold. Pedal position at that point depends on the car and setup.",
+      "source": "Le Mans Ultimate · ABS in LMGT3"
+    },
+    "lmu-hypercar": {
+      "tip": "Start releasing on the straight. Continue into the corner.",
+      "evidence": "At high speed downforce supports heavy braking. Reduce pressure as you slow to avoid locking up.",
+      "source": "Sim Racing Cockpit · Hypercar"
+    },
+    "lmu-lmp2": {
+      "tip": "Brake on the straight and ease off as speed falls. Bring brake pressure gently to zero.",
+      "evidence": "The Oreca 07 ELMS has no factory ABS. Timely release is especially important as downforce drops.",
+      "source": "Coach Dave Academy · Oreca 07 ELMS"
+    }
+  }
+}

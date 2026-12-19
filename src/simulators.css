@@ -1,0 +1,366 @@
+.app[data-game="base"] {
+  --accent: #d1f855;
+}
+.app[data-game="iRacing"] {
+  --accent: #83c1ff;
+}
+.app[data-game="AC"] {
+  --accent: #ff8587;
+}
+.app[data-game="LMU"] {
+  --accent: #5de3d5;
+}
+.app[data-game] {
+  --tint: color-mix(in srgb, var(--accent) 13%, #111519);
+  --edge: color-mix(in srgb, var(--accent) 33%, #171c22);
+  --light: color-mix(in srgb, var(--accent) 72%, white);
+}
+.gt3 .mode-select button[aria-pressed="true"],
+.app .sim-tabs button[aria-pressed="true"] {
+  background: var(--tint);
+  border-color: var(--edge);
+  color: var(--light);
+}
+.gt3 .primary {
+  color: #111518;
+}
+.gt3 .primary:hover:not(:disabled) {
+  background: var(--light);
+  border-color: var(--light);
+}
+.gt3 .launchpad {
+  border-color: var(--edge);
+  background: linear-gradient(112deg, var(--tint), #191d22 57%, var(--tint));
+}
+.gt3 .launchpad small {
+  color: #c6cfd6;
+}
+.gt3 .sidebar nav button[aria-pressed="true"],
+.gt3 .bolt {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+.gt3 .warmup-link:hover:not(:disabled),
+.gt3 .program > button:first-child:hover {
+  border-color: var(--edge);
+}
+.sim-head,
+.sim-tabs,
+.sim-group > div,
+.compare-pick,
+.sim-values,
+.compare-key {
+  display: flex;
+  align-items: center;
+}
+.sim-head {
+  gap: 16px;
+  justify-content: space-between;
+}
+.sim-tabs {
+  gap: clamp(7px, 1vw, 20px);
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+  padding: 4px 0 5px;
+}
+.sim-group {
+  flex: none;
+}
+.sim-group + .sim-group {
+  padding-left: clamp(7px, 1vw, 20px);
+  border-left: 1px solid var(--line);
+}
+.sim-group > span {
+  display: block;
+  color: #aab5bf;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 10px;
+  font-weight: 650;
+  margin: 0 0 5px 3px;
+}
+.sim-group:has([aria-pressed="true"]) > span {
+  color: var(--accent);
+}
+.sim-group > div {
+  gap: 3px;
+}
+.sim-tabs button {
+  min-height: 32px;
+  font-size: 13px;
+  border-radius: 7px;
+  padding: 0 clamp(9px, 0.83vw, 17px);
+  background: #191e23;
+  border-color: #292f35;
+  color: #ced6de;
+}
+.sim-tabs button:focus-visible {
+  outline-offset: -2px;
+}
+.sim-about {
+  gap: 10px;
+  padding: 5px 12px;
+  min-height: 49px;
+  text-align: left;
+  background: #161b20;
+  border-color: #2d353d;
+  font-size: 13px;
+}
+.sim-about svg,
+.sim-about i {
+  color: var(--accent);
+}
+.sim-about small {
+  display: block;
+  color: var(--sub);
+  font-size: 11px;
+  font-weight: 500;
+}
+.sim-about i {
+  font-style: normal;
+  font-size: 16px;
+}
+.sim-info {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding: 16px 18px;
+  font-size: 14px;
+}
+.sim-info p {
+  margin: 5px 0;
+}
+.sim-info h3 {
+  font-size: 15px;
+  color: var(--accent);
+}
+.sim-info button {
+  display: inline;
+  padding: 0;
+  min-height: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  white-space: normal;
+  text-align: left;
+}
+.sim-info small {
+  color: #afbbc6;
+  font-size: 13px;
+}
+.shelf {
+  min-width: 0;
+}
+.shelf .sim-switch {
+  padding-top: 8px;
+  margin-bottom: 5px;
+}
+.shelf-head .variant-count {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.program > button:first-child {
+  padding-bottom: 52px;
+}
+.program .variant-select {
+  position: absolute;
+  bottom: 10px;
+  left: var(--inset);
+  width: calc(100% - 2 * var(--inset));
+  font-size: 13px;
+  min-height: 34px;
+  background-color: #12161a;
+  color: #dde3e8;
+  border-color: #313a42;
+}
+.program .variant-select:hover {
+  border-color: var(--edge);
+}
+.program .spark {
+  height: clamp(50px, 7.5vh, 100px);
+  margin: 7px 0;
+}
+.gt3 .prep {
+  gap: clamp(8px, 1.25vh, 15px);
+  padding: 5px 0 7px;
+}
+.prep-nav {
+  gap: 10px;
+}
+.exercise-path,
+.prep-nav .family-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.exercise-path > svg,
+.family-name svg {
+  color: #78868f;
+  flex: none;
+}
+.exercise-path .back:last-of-type {
+  color: var(--accent);
+}
+.prep-nav .family-name {
+  color: var(--sub);
+  white-space: nowrap;
+}
+.prep-nav select,
+.compare-pick button {
+  min-height: 34px;
+  font-size: 13px;
+}
+.prep-nav select {
+  min-width: 120px;
+  text-overflow: ellipsis;
+}
+.compare-pick {
+  margin-left: auto;
+  gap: 7px;
+}
+.compare-pick button[aria-pressed="true"] {
+  padding: 0 9px;
+}
+.prep-nav .save-star {
+  margin-left: 0;
+}
+.gt3 .prep-plot {
+  height: clamp(163px, 26vh, 340px);
+}
+.gt3 .plot-key small {
+  line-height: 1.28;
+  text-align: right;
+}
+.compare-key {
+  gap: 19px;
+}
+.compare-key b,
+.compare-key em {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.compare-key b:before,
+.compare-key em:before {
+  content: "";
+  width: 22px;
+  border-top: 2px solid currentColor;
+}
+.compare-key b {
+  color: var(--fg);
+}
+.compare-key em:before {
+  border-top-style: dashed;
+}
+.sim-values {
+  gap: clamp(12px, 2vw, 30px);
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding: 10px 0 2px;
+  color: #aab7bf;
+}
+.sim-values b {
+  color: var(--fg);
+  margin: 0 6px;
+}
+.sim-values em,
+.compare-key em {
+  color: #d4c2ff;
+  font-weight: 600;
+  font-style: normal;
+}
+.sim-history {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.sim-history .sim-switch {
+  padding-top: 12px;
+}
+@media (max-width: 1190px) {
+  .sim-tabs {
+    gap: 8px;
+  }
+  .sim-head {
+    gap: 10px;
+  }
+  .sim-group + .sim-group {
+    padding-left: 8px;
+  }
+  .sim-tabs button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .sim-about {
+    gap: 6px;
+    padding: 4px 8px;
+  }
+  .prep-nav .difficulty,
+  .prep-nav .family-name,
+  .sim-about svg {
+    display: none;
+  }
+}
+@media (max-width: 1090px) {
+  .shelf .sim-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .shelf .sim-head {
+    align-items: flex-start;
+  }
+  .shelf .sim-about {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 1030px) {
+  .variant-count {
+    display: none;
+  }
+  .sim-values {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .gt3 .plot-key small {
+    font-size: 12px;
+  }
+}
+@media (max-height: 760px) {
+  .gt3 .prep {
+    gap: 8px;
+    padding: 4px 0 8px;
+  }
+  .gt3 .prep .setup-curve {
+    padding: 9px 14px;
+  }
+  .gt3 .prep-plot {
+    margin-top: 6px;
+    height: 165px;
+  }
+  .sim-tabs button {
+    min-height: 29px;
+  }
+  .sim-group > span {
+    margin-bottom: 3px;
+  }
+  .sim-values {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+}
+@media (max-height: 680px) {
+  .gt3 .prep {
+    gap: 6px;
+    padding: 2px 0;
+  }
+  .gt3 .prep-plot {
+    height: 155px;
+  }
+}

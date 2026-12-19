@@ -1,0 +1,380 @@
+.app.gt3 {
+  --accent: #ff9858;
+  --brake: #ff6659;
+  --gas: #53dcad;
+  --detail-blue: #81bcff;
+}
+.acc-apex {
+  position: absolute;
+  width: 60%;
+  height: 100%;
+  right: 0;
+  top: 0;
+  color: var(--accent);
+  mask-image: linear-gradient(90deg, transparent 0%, #000b 45%, black 60%, #0004 100%);
+  pointer-events: none;
+}
+.acc-programs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin: 10px 0 5px;
+}
+.acc-programs button {
+  text-align: left;
+  background: #191e23;
+  border-color: #2e353b;
+  min-height: 68px;
+  font-size: clamp(13px, 1.05vw, 17px);
+  padding: 10px 12px;
+  gap: 12px;
+  justify-content: start;
+  white-space: normal;
+  line-height: 1.28;
+}
+.acc-programs svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.acc-programs small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.acc-programs button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.peak-stats .need-brake b,
+.peak-stats .need-throttle b {
+  color: var(--ink);
+}
+.gt3 .plot-key small {
+  max-width: 62%;
+  text-align: right;
+}
+.gt3 .plot-key span {
+  white-space: nowrap;
+}
+.gt3 .sg-gauge .sg-band {
+  background: color-mix(in srgb, var(--accent) 17%, transparent);
+}
+.gt3 .sg-legend .blue {
+  background: var(--detail-blue);
+}
+.gt3 .blocks .row {
+  color: var(--detail-blue);
+}
+.wait-release :is(.sg-live-plot, .sg-progress) {
+  visibility: hidden;
+}
+.release-now .sg-center {
+  border-color: var(--accent);
+  background: var(--tint);
+}
+.release-now .sg-guidance h1 {
+  color: var(--accent);
+}
+.gt3 .sg-advice {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.gt3 .sg-advice p {
+  color: var(--fg);
+}
+.gt3 .sg-analysis-plot {
+  min-height: clamp(228px, 27vh, 335px);
+}
+.gt3 .sg-results {
+  --run-gap: clamp(10px, 1.45vh, 20px);
+}
+.gt3 .sg-review > section {
+  gap: 12px;
+  padding: 18px;
+}
+.gt3 .sg-advice {
+  flex: 0 1 auto;
+}
+.gt3 .sg-details {
+  padding-top: 7px;
+}
+.gt3 .sg-stats {
+  padding: 10px 0;
+}
+.gt3 .sg-actions button {
+  min-height: 42px;
+}
+.gt3 .sg-stats b {
+  font-size: clamp(19px, 1.85vw, 26px);
+}
+.gt3 .acc-coach {
+  padding-block: 10px;
+}
+.gt3 .sg-actions {
+  margin-top: -6px;
+}
+.gt3 .sg-key,
+.gt3 .sg-legend {
+  flex-wrap: wrap;
+  gap: 6px 13px;
+}
+.gt3 .sg-run .sg-key {
+  justify-content: center;
+}
+.gt3 .sg-run .sg-key > span {
+  margin-left: auto;
+}
+.acc-coach {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 13px clamp(14px, 2vw, 30px);
+  background: linear-gradient(110deg, var(--tint), #181d21);
+  border-color: var(--edge);
+}
+.acc-coach > strong {
+  font-size: 32px;
+  line-height: 1.2;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.acc-coach > strong small {
+  font-size: 18px;
+  color: var(--sub);
+  font-weight: 400;
+}
+.acc-coach > div {
+  border-left: 1px solid var(--edge);
+  padding-left: 22px;
+}
+.acc-coach .eyebrow {
+  color: var(--light);
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.acc-coach p {
+  margin-top: 3px;
+  font-size: 15px;
+}
+.acc-coach button {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 14px;
+  background: var(--tint);
+  border-color: var(--edge);
+}
+.acc-points,
+.acc-timing {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.acc-points > div,
+.acc-timing > div {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  background: #141a20;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+}
+.acc-points span {
+  color: var(--detail-blue);
+  font-size: 12px;
+}
+.acc-points strong {
+  font-size: 18px;
+}
+.acc-points small,
+.acc-timing span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #afbdc9;
+}
+.gt3 .sg-breakdown .sg-details[open] {
+  min-height: max-content;
+}
+.gt3 .sg-actions {
+  border-top: 1px solid var(--line);
+}
+.acc-points strong small {
+  margin-left: 5px;
+}
+.acc-skill {
+  display: grid;
+  grid-template-columns: 45% 1fr 30px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  padding: 4px 0;
+}
+.acc-skill b {
+  text-align: right;
+}
+.acc-skill > div {
+  background: #2f3940;
+  border-radius: 3px;
+}
+.acc-skill > div > div {
+  height: 5px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.acc-rounds {
+  padding: 18px 22px;
+}
+.acc-round-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.acc-timing,
+.acc-round-grid {
+  margin-top: 12px;
+}
+.acc-round-grid > div {
+  display: grid;
+  padding: 9px 10px;
+  background: #14191d;
+  gap: 3px;
+  border-radius: 6px;
+  border-left: 3px solid var(--brake);
+  font-size: 13px;
+  color: #c5cfd7;
+}
+.acc-round-grid .pass {
+  border-color: var(--gas);
+}
+.acc-round-grid b {
+  font-size: 21px;
+  color: var(--fg);
+}
+.acc-round-grid small {
+  font-size: 12px;
+}
+.gt3 .sg-actions {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0;
+  background: var(--bg);
+  z-index: 2;
+}
+@media (min-width: 1120px) {
+  .gt3 .blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .gt3 .blocks > * {
+    padding: 13px;
+    gap: 14px;
+  }
+  .gt3 .blocks .tiny {
+    width: 90px;
+  }
+  .gt3 .blocks button {
+    white-space: normal;
+    text-align: left;
+  }
+}
+@media (max-width: 1120px) {
+  .acc-programs {
+    gap: 8px;
+  }
+  .acc-programs button {
+    padding: 9px;
+    gap: 8px;
+  }
+  .acc-programs svg {
+    width: 16px;
+  }
+  .gt3 .mode-select small {
+    display: none;
+  }
+  .gt3 .plot-key {
+    gap: 12px;
+  }
+  .gt3 .plot-key small {
+    font-size: 12px;
+  }
+  .gt3 .sg-key,
+  .gt3 .sg-legend {
+    font-size: 11px;
+    gap: 6px 8px;
+  }
+  .gt3 .sg-key i {
+    width: 10px;
+  }
+  .acc-points > div {
+    padding: 8px;
+  }
+  .acc-points strong small {
+    display: block;
+    margin-left: 0;
+  }
+  .acc-round-grid {
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  }
+}
+@media (max-width: 990px) {
+  .acc-programs button {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .acc-programs svg {
+    display: none;
+  }
+  .acc-programs small {
+    font-size: 11px;
+  }
+  .gt3 .warmup-link small {
+    font-size: 12px;
+  }
+  .gt3 .warmup-link .bolt {
+    display: none;
+  }
+  .gt3 .sg-counters {
+    gap: 6px;
+  }
+  .gt3 .sg-top h2 {
+    font-size: 20px;
+  }
+  .gt3 .prep-top {
+    gap: 14px;
+  }
+  .gt3 .prep-top p {
+    font-size: 13px;
+  }
+}
+@media (max-height: 750px) {
+  .acc-programs {
+    margin: 8px 0 3px;
+  }
+  .acc-programs button {
+    min-height: 54px;
+  }
+  .gt3 .sg-run .sg-center {
+    gap: 8px;
+  }
+  .gt3 .sg-run .sg-guidance {
+    min-height: 94px;
+  }
+  .gt3 .sg-live-plot .sg-plot {
+    min-height: 167px;
+  }
+  .gt3 .sg-live-plot {
+    gap: 6px;
+  }
+  .gt3 .sg-run .sg-guidance h1 {
+    margin: 1px 0;
+  }
+  .gt3 .sg-analysis-plot {
+    min-height: 207px;
+  }
+  .gt3 .prep-top p {
+    margin-top: 4px;
+  }
+}

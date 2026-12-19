@@ -1,0 +1,152 @@
+{
+  "title": "SimGym — Sim racing pedal trainer for Windows",
+  "nav": [
+    "Training",
+    "Gallery",
+    "Profiles",
+    "Quick start",
+    "FAQ"
+  ],
+  "language": "Language",
+  "menu": "Menu",
+  "skip": "Skip to training",
+  "kicker": "Sim racing pedal trainer",
+  "hero": [
+    "Master your",
+    "pedals."
+  ],
+  "intro": "Train your braking, trail braking and throttle control with SimGym. Use your own pedals or a gamepad, without launching a sim.",
+  "download": "Download for Windows",
+  "watch": "Try the demo",
+  "hardware": [
+    "Pedal set",
+    "Cockpit",
+    "Gamepad"
+  ],
+  "illustrations": "Equipment illustrations",
+  "previous": "Previous image",
+  "next": "Next image",
+  "zoom": "Open full size",
+  "close": "Close gallery",
+  "stats": [
+    "Exercise variants",
+    "Training profiles",
+    "Difficulty levels",
+    "Guided programs"
+  ],
+  "demo": "Interactive drill",
+  "demoLead": "Follow the target from the Universal profile. Press play or drag the cursor to see how much pedal input each phase calls for.",
+  "play": "Play drill",
+  "pause": "Pause",
+  "time": "Drill position",
+  "cues": [
+    "Build up to 65% brake in one smooth push.",
+    "Hold 65% for six tenths of a second.",
+    "Ease off quickly at first, then take your time over the last few percent.",
+    "Once the brake reaches zero, feed in the throttle up to 80%."
+  ],
+  "gallery": "Inside SimGym",
+  "screens": "App screens",
+  "galleryLead": "Six views of the Windows app with simulated pedal input. Open any screen to inspect it at full size.",
+  "shots": [
+    [
+      "Live training",
+      "Follow the target curve. The white line tracks your pedal and turns amber when you leave the tolerance band."
+    ],
+    [
+      "Exercise library",
+      "Pick a skill, filter by difficulty and save your favourite variation."
+    ],
+    [
+      "Calibration",
+      "Assign each axis and record the released and fully pressed positions."
+    ],
+    [
+      "Profile comparison",
+      "See how the same drill changes between ACC GT3 and iRacing GT3."
+    ],
+    [
+      "Session review",
+      "Compare two attempts and repeat just the phase that cost you accuracy."
+    ],
+    [
+      "Progress",
+      "Track the average and spread of your scores under matching conditions."
+    ]
+  ],
+  "profileTitle": "Same drill, different targets",
+  "profileLead": "Choose a profile to see its peak brake target. These are practice settings for a dry track. Actual braking points and grip vary by car and corner.",
+  "peak": "Peak brake target",
+  "profiles": "Simulator profiles",
+  "advice": "Practice notes",
+  "tipsTitle": "Make each run count",
+  "tips": [
+    [
+      "Hit the same pressure twice",
+      "Start with “Hit 60%” in Universal. Look at the first peak before you correct it. After ten attempts, check the spread as well as the average."
+    ],
+    [
+      "Slow down the release",
+      "In “Two-stage trail”, reduce the tempo to 0.75×. Follow the drop from 85% to 30%, then ease out the remaining pressure without a second squeeze."
+    ],
+    [
+      "Keep the last 15% smooth",
+      "Open “Last 15%”. Keep light contact with the brake as you release it. Check the end of the white line for a sudden step to zero."
+    ],
+    [
+      "Find the overlap",
+      "In “Brake and throttle”, check that the brake returns to zero before the throttle rises. If you see overlap, practise the switch at half speed."
+    ],
+    [
+      "Check muscle memory",
+      "Run “Trail from memory”. The target disappears on the seventh attempt. Compare your last release with your best and repeat the weaker phase."
+    ]
+  ],
+  "start": "Your first session",
+  "steps": [
+    [
+      "Install SimGym",
+      "Run the x64 installer and choose a language. Connect your pedals or an XInput gamepad."
+    ],
+    [
+      "Set up the axes",
+      "Open Hardware → Axes. Assign brake and throttle, record both endpoints and check for a clean 0–100% range. Save."
+    ],
+    [
+      "Aim for 60%",
+      "Choose Universal → Braking threshold → Hit 60%. Press Start training. A brake axis is enough for this drill."
+    ]
+  ],
+  "faq": "Before you start",
+  "questions": [
+    [
+      "Do I need a game or an account?",
+      "No. Training runs offline. SimGym reads controller input directly and keeps your settings and session history on this PC."
+    ],
+    [
+      "What can I plug in?",
+      "Use DirectInput pedals, a wheelbase or separate USB devices. With an XInput gamepad, assign LT to brake and RT to throttle. SimGym does not drive the wheel motor."
+    ],
+    [
+      "My pedals share an axis. Can I train?",
+      "Yes. Enable combined pedals, record neutral and both endpoints. You can use 45 of 49 drills. The four pedal-switch drills need independent axes to measure overlap."
+    ],
+    [
+      "How is accuracy scored?",
+      "SimGym measures time in the target band. A phase needs at least 80% in range to pass. At a 40% target with ±4 percentage points, 36–44% counts."
+    ],
+    [
+      "Does SimGym read game telemetry?",
+      "No. Profiles change training targets. SimGym does not read simulator files, detect ABS or predict lap time."
+    ],
+    [
+      "Which Windows download should I use?",
+      "The installer includes the WebView2 runtime. If you already have WebView2, you can run simgym.exe directly. Both beta files are unsigned. The release page lists SHA-256 checksums."
+    ]
+  ],
+  "final": "Ready to practise?",
+  "portable": "Standalone EXE",
+  "notes": "Release notes & checksums",
+  "issues": "Report an issue",
+  "top": "Back to top"
+}
