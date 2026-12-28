@@ -3,6 +3,8 @@ import { useState } from "react"
 import { bestRow, categoryOf, comparable, effective, movement } from "./catalog"
 import { Icon } from "./Icons"
 import { clock, type Exercise, type HistoryRow, type Options } from "./types"
+import { rollingConditions } from "./Rolling"
+import { carFor } from "./rollingConfig"
 import "./history.css"
 
 type Props = {
@@ -15,6 +17,7 @@ type Props = {
 const exerciseKey = (o: Options) => o.profile
 
 function conditions(tr: Texts, p: Exercise, o: Options) {
+  if (p.group === "rollingStart") return rollingConditions(tr, o)
   const hints = { full: tr.withHints, brief: tr.brief, hidden: tr.noHints }
   const task =
     o.mode === "drill" && o.phase !== null
@@ -263,13 +266,14 @@ export function History({ rows, all, review, home }: Props) {
         <div className="progress-cols">
           <span>{tr.dateLabel}</span>
           <span>{tr.exerciseLabel}</span>
-          <span>{tr.paceWidth}</span>
+          <span>{visible.some((row) => row.options.profile.startsWith("rolling-")) ? tr.conditions : tr.paceWidth}</span>
           <span>{tr.passed}</span>
           <span>{tr.accuracy}</span>
           <span>{tr.best}</span>
         </div>
         {visible.slice(0, limit).map((row, i) => {
           const item = effective(catalog.get(row.options.profile)!, row.options)
+          const rolling = item.group === "rollingStart" ? row.options.rolling : undefined
           return (
             <button
               key={row.id}
@@ -289,14 +293,19 @@ export function History({ rows, all, review, home }: Props) {
                 <span>
                   {item.name}
                   <small>
-                    {(row.options.mode === "drill" ? item.phases[0].name : tr.scopes[categoryOf(item.id)]) +
-                      " · " +
-                      tr.modes[row.options.mode]}
+                    {rolling
+                      ? carFor(row.options).name
+                      : (row.options.mode === "drill" ? item.phases[0].name : tr.scopes[categoryOf(item.id)]) +
+                        " · " + tr.modes[row.options.mode]}
                   </small>
                 </span>
               </span>
               <span>
-                {tr.number(row.options.tempo)}×<small>{tr.width(row.options)}</small>
+                {rolling ? (
+                  <>{tr.number(rolling.speed)} {tr.rolling.kmh}<small>{tr.number(rolling.sprint)} {tr.sec}</small></>
+                ) : (
+                  <>{tr.number(row.options.tempo)}×<small>{tr.width(row.options)}</small></>
+                )}
               </span>
               <span>
                 {row.passed} / {row.attempts}

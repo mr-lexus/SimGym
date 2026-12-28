@@ -156,7 +156,9 @@ fn combined_axis_requires_opposite_halves_and_rejects_overlap_drills() {
         }
         let mut count = 0;
         for ex in simgym::simulator::pedal_catalog("universal").unwrap() {
-            if ex.group == "switch" {
+            if ex.id == "rolling-brake" {
+                assert_eq!(rig.check_exercise(&ex).unwrap_err(), "independentRequired");
+            } else if ex.group == "switch" {
                 assert_eq!(rig.check_exercise(&ex).unwrap_err(), "independentRequired");
                 for phase in 0..ex.phases.len() {
                     let drill = ex
@@ -173,7 +175,7 @@ fn combined_axis_requires_opposite_halves_and_rejects_overlap_drills() {
                 count += 1;
             }
         }
-        assert_eq!(count, 45);
+        assert_eq!(count, 46);
         rig.throttle = Some(axis("wheel", 4, 100, 100));
         assert_eq!(rig.validate().unwrap_err(), "invalidCombined");
         for invalid in [

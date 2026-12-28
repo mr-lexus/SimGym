@@ -119,11 +119,18 @@ pub struct Exercise {
     pub phases: Vec<Phase>,
 }
 impl Exercise {
+    pub fn rolling(&self) -> bool {
+        self.group == "rollingStart"
+    }
+
     pub fn acc(&self) -> bool {
         self.group.starts_with("acc")
     }
 
     pub fn for_options(&self, options: &Options) -> Result<Self, String> {
+        if self.rolling() && (options.mode != "free" || options.rolling.is_none()) {
+            return Err("invalidRolling".into());
+        }
         let mut exercise = self.clone();
         let valid = match options.mode.as_str() {
             "race" => {
@@ -159,7 +166,8 @@ impl Exercise {
     }
     pub fn needs(&self, p: Pedal) -> bool {
         // A transition drill still checks the other pedal when practising one phase.
-        self.group == "switch"
+        self.id == "rolling-brake"
+            || self.group == "switch"
             || self.group == "accCorner"
             || self.phases.iter().any(|x| x.pedal == p)
     }

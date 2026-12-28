@@ -23,6 +23,7 @@ import type {
   HistoryRow,
 } from "./types"
 import * as api from "./api"
+import { currentModel, rollingOptions } from "./rollingConfig"
 import "./library.css"
 import "./acc.css"
 import "./simulators.css"
@@ -212,6 +213,15 @@ function App() {
   const active = !!run && !done
   const loaded = !!settings
 
+  // Acknowledge the React commit that actually switches the lamps to green.
+  // An old session or a delayed acknowledgement cannot start another run.
+  const cueSession = f?.rolling && f.stage === "Armed" ? run?.id : undefined
+  const cueRun = f?.run_id
+  useLayoutEffect(() => {
+    if (cueSession !== undefined && cueRun !== undefined)
+      void api.greenShown(cueSession, cueRun).catch(fail)
+  }, [cueSession, cueRun, fail])
+
   useEffect(() => {
     let cancelled = false
     void api
@@ -370,7 +380,9 @@ function App() {
       ...(!inPrep && saved ? { sound: saved.sound, delay: saved.delay, hints: saved.hints } : {}),
       simulator_id: next.id,
       profile_version: next.version,
+      rolling: saved?.rolling,
     }
+    if (options.profile.startsWith("rolling-")) options.rolling = rollingOptions(options)
     void guard(async () => {
       const list = await api.exercises(next.id)
       const updated = {
@@ -385,15 +397,26 @@ function App() {
       await api.save(updated)
       catalog(list)
       configure(updated)
-      setDraft((prev) =>
-        inPrep ? { ...(prev ?? options), simulator_id: next.id, profile_version: next.version } : undefined,
-      )
+      setDraft(inPrep ? options : undefined)
     }, "save")
   }
   function rememberVariant(options: Options) {
     const family = familyOf(options.profile)
     filterBy((prev) => ({ ...prev, variants: { ...prev.variants, [family.id]: options.profile } }))
     setDraft(options)
+  }
+  function updatePreparation(options: Options) {
+    rememberVariant(options)
+    if (!settings || !options.rolling || options.rolling === settings.options.rolling) return
+    // Save edits to the current tab even when the driver leaves without launching.
+    const current = { ...settings.options, rolling: options.rolling }
+    const updated = {
+      ...settings,
+      options: current,
+      simulator_options: { ...settings.simulator_options, [current.simulator_id]: current },
+    }
+    configure(updated)
+    void api.save(updated).catch(fail)
   }
   function open(options: Options) {
     if (busy.current || !sim) return
@@ -428,7 +451,7 @@ function App() {
   }
   function launch(options: Options, blocks?: Block[], parent?: Options) {
     if (!settings || !sim) return
-    options = { ...options, simulator_id: sim.id, profile_version: sim.version }
+    options = { ...currentModel(options), simulator_id: sim.id, profile_version: sim.version }
     const profile = effective(
       all.find((p) => p.id === options.profile)!,
       options,
@@ -832,7 +855,7 @@ function App() {
             o={o}
             settings={settings}
             devices={devices}
-            update={rememberVariant}
+            update={updatePreparation}
             back={back}
             favorite={favorite}
             starting={queuedStart || pending === "start"}

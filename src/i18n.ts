@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react"
 import type { Exercise, HistoryRow, Options, SimulatorProfile } from "./types"
+import { rollingOptions } from "./rollingConfig"
 import ru from "./locales/ru.json"
 import en from "./locales/en.json"
 import es from "./locales/es.json"
@@ -38,6 +39,11 @@ export function textFor(language?: string | null) {
   const date = new Intl.DateTimeFormat(code, { day: "numeric", month: "short", year: "numeric" })
   const time = new Intl.DateTimeFormat(code, { hour: "2-digit", minute: "2-digit" })
   const duration = (p: Exercise, o: Options) => {
+    if (p.group === "rollingStart") {
+      const { approach, hold_min, hold_max, sprint } = rollingOptions(o)
+      const minimum = number(approach + hold_min + sprint)
+      return minimum + (hold_max > hold_min ? "–" + number(approach + hold_max + sprint) : "") + " " + t.sec
+    }
     const seconds = p.phases.reduce((v, phase) => v + phase.seconds, 0)
     if (p.id === "acc-hold-variable" && o.mode !== "drill") {
       const base = (seconds - p.phases[1].seconds) / o.tempo
@@ -100,6 +106,7 @@ export function textFor(language?: string | null) {
     time: (r: HistoryRow) => time.format(r.stamp * 1000),
     checked: (iso: string) => date.format(new Date(iso + "T00:00:00")),
     seconds: (n: number) => fixed(n, 2) + " " + t.sec,
+    averageRule: (max: number) => fill(t.rolling.averageRule, { n: number(max) + " " + t.rolling.kmh }),
     width: (o: Options) => "±" + number(o.tolerance * 100) + " " + t.points,
     variantLabel: (p: Exercise, variants: Exercise[], o: Options) =>
       variants.some((v) => v.id !== p.id && v.name === p.name) ? p.name + " · " + duration(p, o) : p.name,

@@ -26,6 +26,7 @@ import { SimulatorTabs, titleOf, type Simulation } from "./Simulators"
 import { exercises } from "./api"
 import { Icon } from "./Icons"
 import { Favorite, Level } from "./Home"
+import { RollingSetup } from "./Rolling"
 
 type Props = Simulation & {
   all: Exercise[]
@@ -131,7 +132,8 @@ export function Prepare({
   const [comparison, compare] = useState("")
   const [overlay, setOverlay] = useState<{ id: string; list: Exercise[] }>()
   const [error, setError] = useState("")
-  const compareId = comparison === sim.id ? "" : comparison
+  const rolling = p.group === "rollingStart"
+  const compareId = rolling || comparison === sim.id ? "" : comparison
   useEffect(() => {
     if (!compareId) return
     let cancelled = false
@@ -158,9 +160,16 @@ export function Prepare({
   const reaction = p.id === "acc-reaction"
   const extra = p.id === "acc-hold-medium" ? "offset" : null
   const description = offset ? tr.offsetHint : p.hint
-  const warn = lost ? tr.errors[lost] : noisy ? tr.nearTolerance : ""
-  return (
-    <main className="prep">
+  const warn =
+    rolling && lost === "independentRequired"
+      ? tr.rolling.independent
+      : lost
+        ? tr.errors[lost]
+        : !rolling && noisy
+          ? tr.nearTolerance
+          : ""
+  const navigation = (
+    <>
       <SimulatorTabs sim={sim} simulators={simulators} changeCatalog={(v) => swap(v.id)} />
       <div className="row prep-nav">
         <nav className="exercise-path" aria-label={tr.exercisePath}>
@@ -200,7 +209,7 @@ export function Prepare({
           ))}
         </select>
         <Level level={p.level} />
-        <div className="compare-pick">
+        <div className="compare-pick" hidden={rolling}>
           {compareId && (
             <select aria-label={tr.secondProfile} value={compareId} onChange={(e) => compare(e.target.value)}>
               {simulators
@@ -222,6 +231,38 @@ export function Prepare({
         </div>
         <Favorite active={settings.favorites.includes(p.id)} toggle={() => favorite(p.id)} />
       </div>
+    </>
+  )
+  const actions = (
+    <div className="prep-actions">
+      <div>
+        <Inputs p={p} paint={paint} />
+        {warn ? (
+          <small className="warning">{warn}</small>
+        ) : rolling ? (
+          <small>{tr.groupHints.rollingStart}</small>
+        ) : (
+          <small>{!movement(p) ? tr.afterCountdown : o.signal ? tr.moveIn250 : tr.moveWhenReady}</small>
+        )}
+      </div>
+      <button className="primary" data-main disabled={starting} onClick={lost ? setup : launch}>
+        <Icon name={lost ? "gear" : "play"} />{" "}
+        {starting ? tr.starting : lost ? tr.configureAxes : tr.startTraining}
+      </button>
+    </div>
+  )
+
+  if (rolling)
+    return (
+      <main className="prep">
+        {navigation}
+        <RollingSetup profile={p} options={o} update={update} />
+        {actions}
+      </main>
+    )
+  return (
+    <main className="prep">
+      {navigation}
       <div className="prep-top">
         <div>
           <h1>{offset ? tr.modes[o.mode] : p.name}</h1>
@@ -362,20 +403,7 @@ export function Prepare({
           </select>
         </label>
       </div>
-      <div className="prep-actions">
-        <div>
-          <Inputs p={p} paint={paint} />
-          {warn ? (
-            <small className="warning">{warn}</small>
-          ) : (
-            <small>{!movement(p) ? tr.afterCountdown : o.signal ? tr.moveIn250 : tr.moveWhenReady}</small>
-          )}
-        </div>
-        <button className="primary" data-main disabled={starting} onClick={lost ? setup : launch}>
-          <Icon name={lost ? "gear" : "play"} />{" "}
-          {starting ? tr.starting : lost ? tr.configureAxes : tr.startTraining}
-        </button>
-      </div>
+      {actions}
     </main>
   )
 }

@@ -1,11 +1,17 @@
 {
   "errors": {
+    "invalidRolling": "Check your car and rolling start settings",
     "inputGap": "Input gap over 50 ms",
     "centerWheel": "Center the wheel",
     "turnWheel": "Turn to the target",
     "liftGas": "Release the throttle",
     "liftBrake": "Release the brake",
     "liftPedal": "Release the pedal",
+    "addGas": "Apply more throttle",
+    "easeGas": "Ease off the throttle",
+    "floorGas": "Floor the throttle",
+    "addBrake": "Apply more brake",
+    "easeBrake": "Ease off the brake",
     "matchLevel": "Match the target level",
     "unknownSim": "Unknown simulator",
     "pedalsOnly": "Choose a pedal exercise",
@@ -54,6 +60,43 @@
     "independentRequired": "Overlap detection requires two independent axes",
     "invalidCombined": "Record neutral and both endpoints on opposite sides of it",
     "needBoth": "Connect and assign brake and throttle"
+  },
+  "rolling": {
+    "average": "Average speed",
+    "approach": "Approach",
+    "practice": "Unscored",
+    "mean": "Average",
+    "meanHigh": "Average over limit",
+    "averageRule": "Keep the average in range. On green stay at or above the minimum and below {n}.",
+    "endSpeed": "Final speed",
+    "source": "Car data",
+    "car": "Car",
+    "kmh": "km/h",
+    "rpm": "rpm",
+    "boost": "Boost",
+    "brakes": "Brakes",
+    "rule": "Speed rule",
+    "strict": "Strict limit",
+    "band": "Symmetric range",
+    "measure": "Time after green",
+    "min": "Earliest green",
+    "max": "Latest green",
+    "reset": "Reset conditions",
+    "independent": "Two independent axes are required. For combined pedals, choose Throttle start.",
+    "estimate": "SimGym uses a training model, speed tolerance and wait time that may differ from the game.",
+    "estimatedRpm": "Reference RPM is averaged across the class or catalog.",
+    "wss": "WSS permits braking only in an emergency.",
+    "holdSpeed": "Hold your speed",
+    "range": "Speed range",
+    "full": "Full throttle",
+    "release": "Release the brake",
+    "low": "Below range",
+    "high": "Above range",
+    "movement": "Pedal travel time",
+    "green": "At green",
+    "gain": "Speed gain",
+    "incomplete": "Reach full throttle with the brake released",
+    "lift": "Lifted off full throttle"
   },
   "restore": "Restore",
   "maximize": "Maximize",
@@ -357,6 +400,7 @@
     "offset": "Find the release point"
   },
   "groupHints": {
+    "rollingStart": "Accelerating before green counts as a false start.",
     "accAttack": "Reach the target in one motion and hold.",
     "accHold": "Avoid letting pressure drop before the cue.",
     "accRelease": "Reach residual pressure without bouncing or pressing again.",
@@ -371,6 +415,7 @@
     "switch": "Avoid pedal overlap."
   },
   "families": {
+    "rolling-gas": "Rolling start",
     "acc-attack-150": "Brake attack",
     "acc-hold-medium": "Hold before release",
     "acc-micro-15": "Fine control",
@@ -385,6 +430,9 @@
     "switch-clean": "Pedal switch"
   },
   "issues": {
+    "AverageSpeed": "Average speed above limit",
+    "BelowSpeed": "Speed too low",
+    "SpeedLimit": "Speed limit exceeded",
     "UnderPress": "Too little brake",
     "SlowPress": "Slow pressure buildup",
     "ExcessiveBrake": "Too much brake",
@@ -414,6 +462,9 @@
     "Stall": "Movement stopped"
   },
   "tips": {
+    "AverageSpeed": "Bring the average below the limit before green.",
+    "BelowSpeed": "Stay above the lower edge of the speed range.",
+    "SpeedLimit": "Stay slightly below the speed limit.",
     "UnderPress": "Reach peak brake pressure. Check calibration if the pedal is already at full travel.",
     "SlowPress": "Build pressure quickly in one motion without pausing.",
     "ExcessiveBrake": "Reduce brake pressure to the upper limit of the target range.",
@@ -475,6 +526,20 @@
     }
   },
   "exercises": {
+    "rolling-gas": {
+      "name": "Throttle start",
+      "hint": "Control your speed with the throttle. On green, go straight to full throttle and hold it until the measurement ends.",
+      "phases": [
+        "Rolling start"
+      ]
+    },
+    "rolling-brake": {
+      "name": "Two-pedal start",
+      "hint": "Hold full throttle and control your speed with the brake. On green, release the brake quickly and stay on full throttle.",
+      "phases": [
+        "Rolling start"
+      ]
+    },
     "brake-linear": {
       "name": "Steady release from {b80}",
       "hint": "Brake to {b80}, hold steady and release smoothly.",

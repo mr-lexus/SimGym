@@ -316,6 +316,85 @@ mod tests {
     }
 
     #[test]
+    fn rolling_attempts_and_conditions_survive_reopening() {
+        use crate::{
+            exercise::Sample,
+            rolling_config::{RollingOptions, car},
+            simulator::pedal_exercise,
+            training::{Stage, Training},
+        };
+        let file = std::env::temp_dir().join(format!("simgym-start-{}.db", std::process::id()));
+        let store = History::spawn(file.clone());
+        let mut rule = RollingOptions::for_car(car("acc-gt4-porsche-718").unwrap());
+        rule.approach = 0.;
+        rule.hold_min = 1.;
+        rule.hold_max = 1.;
+        rule.sprint = 2.5;
+        for (i, id) in ["rolling-gas", "rolling-brake"].into_iter().enumerate() {
+            let options = Options {
+                profile: id.into(),
+                rolling: Some(rule.clone()),
+                ..Default::default()
+            };
+            let ex = pedal_exercise("universal", id).unwrap();
+            let mut run = Training::new(ex, options, 0., 0.);
+            let target = run.frame().rolling.unwrap().target_pedal;
+            for step in 0..1000 {
+                let t = f64::from(step) / 250.;
+                let s = if t >= 1.48 {
+                    Sample {
+                        throttle: 1.,
+                        ..Default::default()
+                    }
+                } else if i == 0 {
+                    Sample {
+                        throttle: target,
+                        ..Default::default()
+                    }
+                } else {
+                    Sample {
+                        throttle: 1.,
+                        brake: target,
+                        wheel: 0.,
+                    }
+                };
+                run.tick(t, s);
+                if run.stage == Stage::Armed {
+                    run.green_shown(0);
+                }
+            }
+            assert_eq!(run.summary.passed, 1);
+            store
+                .store(
+                    i as u64,
+                    &run.options,
+                    run.frame().session_time,
+                    &run.summary,
+                )
+                .unwrap();
+        }
+        store.close();
+        let db = History::spawn(file.clone());
+        let rows = db.rows().unwrap();
+        assert_eq!(rows.len(), 2);
+        assert_ne!(rows[0].options.profile, rows[1].options.profile);
+        for row in rows {
+            assert_eq!(row.options.rolling.as_ref(), Some(&rule));
+            let saved = db.detail(row.id).unwrap();
+            let last = saved.last.unwrap();
+            let start = last.rolling.unwrap();
+            assert!(start.end_speed > start.green_speed);
+            assert!((last.reaction.unwrap() - 0.18).abs() <= 0.004001);
+            assert_eq!(
+                start.end_speed,
+                saved.best_attempt.unwrap().rolling.unwrap().end_speed
+            );
+        }
+        db.close();
+        std::fs::remove_file(file).unwrap();
+    }
+
+    #[test]
     fn legacy_rows_are_readable_but_versioned_separately() {
         let db = open(":memory:".into()).unwrap();
         for (profile, sim) in [("acc-medium", "acc-gt3"), ("brake-linear", "universal")] {

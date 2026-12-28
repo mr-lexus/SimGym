@@ -1,4 +1,5 @@
 const paths = {
+  rollingStart: "M3 19a10 10 0 1 1 18 0H3zM12 15l5-6M5 11l2 1m5-7v2",
   accAttack: "M3 19 6 6h12m-5-4 5 4-5 4",
   accHold: "M3 19 5 5h14l2 14M8 11h8",
   accRelease: "M3 5h6q1 14 12 14",

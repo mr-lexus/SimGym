@@ -22,6 +22,7 @@ import {
   selected,
 } from "./catalog"
 import { Chart } from "./Chart"
+import { carFor, rollingOptions } from "./rollingConfig"
 import { SimulatorTabs, titleOf, type Simulation } from "./Simulators"
 import { Icon } from "./Icons"
 
@@ -264,7 +265,7 @@ export function Home({
                 <h2>{lastProgram ? tr.programs[lastProgram.profile].name : last.name}</h2>
                 <small>
                   {titleOf(sim)}　·　{tr.duration(last, s.options)}
-                  　·　{tr.width(s.options)}
+                  　·　{last.group === "rollingStart" ? carFor(s.options).name : tr.width(s.options)}
                 </small>
               </div>
               <button className="primary" data-main onClick={quick}>
@@ -373,14 +374,25 @@ export function Home({
                     </span>
                     <strong>{tr.families[f.id]}</strong>
                     <div className="spark">
-                      <Chart mini profile={p} options={o} />
+                      {o.rolling && p.group === "rollingStart" ? (
+                        <svg viewBox="0 0 240 72" width="100%" height="100%" aria-hidden="true">
+                          <path d="M0 39H146V55H0Z" fill="var(--accent)" opacity=".12" />
+                          <path d="M146 5V68" stroke="#66717b" strokeDasharray="3 4" />
+                          <path d="M0 48Q40 44 66 48T138 47H155Q173 47 188 37L239 6" fill="none" stroke="var(--accent)" strokeWidth="2.5" />
+                          {[0, 1, 2, 3, 4].map((n) => (
+                            <circle key={n} cx={14 + 17 * n} cy="15" r="5" fill="var(--accent)" />
+                          ))}
+                        </svg>
+                      ) : <Chart mini profile={p} options={o} />}
                     </div>
                     <span className="facts">
                       <span>
                         <Icon name="clock" size={14} />
                         {tr.duration(p, o)}
                       </span>
-                      <span>{tr.width(o)}</span>
+                      <span>{p.group === "rollingStart"
+                        ? tr.number(rollingOptions(o).speed) + " " + tr.rolling.kmh
+                        : tr.width(o)}</span>
                       <span
                         className="axes"
                         aria-label={axes.map((a) => (a === "brake" ? tr.brake : tr.throttle)).join(", ")}

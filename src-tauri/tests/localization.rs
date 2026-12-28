@@ -63,8 +63,8 @@ fn all_languages_have_the_same_keys_and_parameters() {
 fn all_pedal_variants_and_targets_have_translations() {
     let ru: Value = serde_json::from_str(LANGUAGES[0]).unwrap();
     let exercises = ru["exercises"].as_object().unwrap();
-    assert_eq!(exercises.len(), 49);
-    assert_eq!(ru["families"].as_object().unwrap().len(), 12);
+    assert_eq!(exercises.len(), 51);
+    assert_eq!(ru["families"].as_object().unwrap().len(), 13);
     assert_eq!(ru["simulators"].as_object().unwrap().len(), PROFILES.len());
     for sim in PROFILES.iter() {
         assert!(ru["simulators"][&sim.id]["tip"].is_string());

@@ -1,6 +1,7 @@
 use crate::{
     acc::AccAttempt,
     exercise::{Exercise, Pedal, Phase, Sample},
+    rolling::{Rolling, RollingFrame},
     scoring::{Attempt, Issue, Point, Summary, analyse_phase},
     settings::Options,
 };
@@ -19,6 +20,8 @@ pub enum Stage {
 
 #[derive(Serialize, Clone, Copy)]
 pub struct Frame {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rolling: Option<RollingFrame>,
     pub angle: f64,
     pub hold_seconds: Option<f64>,
     pub stage: Stage,
@@ -35,6 +38,8 @@ pub struct Frame {
 }
 
 pub struct Training {
+    rolling: Option<Rolling>,
+    green_delay: f64,
     race: Vec<Exercise>,
     pub exercise: Exercise,
     pub options: Options,
@@ -69,6 +74,8 @@ impl Training {
             Vec::new()
         };
         let mut session = Self {
+            rolling: None,
+            green_delay: 0.,
             race,
             exercise,
             options,
@@ -99,6 +106,20 @@ impl Training {
     }
 
     fn set_goal(&mut self) {
+        if self.exercise.rolling() {
+            let rule = self
+                .options
+                .rolling
+                .as_ref()
+                .expect("validated rolling options");
+            self.rolling = Some(Rolling::new(
+                rule,
+                self.exercise.id == "rolling-brake",
+                self.noise,
+            ));
+            self.green_delay = rule.hold_min + (rule.hold_max - rule.hold_min) * fastrand::f64();
+            return;
+        }
         let index = self.summary.attempts as usize;
         if self.options.mode == "race" {
             // Alternating direction, with the same corner practised on both sides.
@@ -125,6 +146,7 @@ impl Training {
     }
     pub fn frame(&self) -> Frame {
         Frame {
+            rolling: self.rolling.as_ref().map(Rolling::frame),
             angle: self.options.angle,
             hold_seconds: if self.options.mode == "offset"
                 || self.variable_hold() && self.phase >= 2
@@ -184,6 +206,7 @@ impl Training {
             // a new uninterrupted hold, without pausing an unarmed attempt.
             self.last = now;
             self.holding = None;
+            self.phase_progress = 0.;
         } else {
             self.pause("inputGap");
         }
@@ -287,6 +310,58 @@ impl Training {
         None
     }
 
+    /// A frame requesting green may sit in the UI queue. Measure only from
+    /// the first acknowledged green frame of this attempt, on the input clock.
+    pub fn green_shown(&mut self, run_id: u32) {
+        if self.stage == Stage::Armed
+            && self.run_id == run_id
+            && let Some(car) = &mut self.rolling
+        {
+            car.green(self.last);
+            self.enter(Stage::Active, self.last);
+        }
+    }
+
+    fn rolling_tick(&mut self, now: f64, dt: f64, elapsed: f64, s: Sample) {
+        let car = self.rolling.as_mut().expect("rolling session");
+        match self.stage {
+            Stage::Prepare => {
+                self.reason = car.prepare(dt, s);
+                let held = if self.reason.is_some() {
+                    self.holding = None;
+                    0.
+                } else {
+                    now - *self.holding.get_or_insert(now)
+                };
+                self.phase_progress = car.preparation_progress(held);
+                if self.phase_progress >= 1. {
+                    car.start(now, s);
+                    self.phase_progress = 0.;
+                    self.enter(Stage::Countdown, now);
+                }
+            }
+            Stage::Countdown | Stage::Armed => {
+                // Pedal input before the visible signal still counts, including
+                // the polling intervals between requesting and painting green.
+                car.tick(now, s);
+                if self.stage == Stage::Countdown && elapsed >= self.green_delay {
+                    self.enter(Stage::Armed, now);
+                } else if self.stage == Stage::Armed && elapsed > 1. {
+                    self.pause("inputGap");
+                }
+            }
+            Stage::Active => {
+                self.phase_progress = elapsed / self.options.rolling.as_ref().unwrap().sprint;
+                if let Some(attempt) = car.tick(now, s) {
+                    self.summary.push(attempt);
+                    self.enter(Stage::Feedback, now);
+                }
+            }
+            Stage::Feedback if self.options.auto_repeat && elapsed >= 4. => self.restart(now),
+            _ => {}
+        }
+    }
+
     pub fn tick(&mut self, now: f64, s: Sample) {
         let dt = now - self.last;
         if dt < 0. || matches!(self.stage, Stage::Paused | Stage::Results) {
@@ -299,6 +374,10 @@ impl Training {
         }
         self.duration += dt;
         let elapsed = now - self.since;
+        if self.rolling.is_some() {
+            self.rolling_tick(now, dt, elapsed, s);
+            return;
+        }
         match self.stage {
             Stage::Prepare => {
                 self.reason = self.prepare_hint(s);

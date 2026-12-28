@@ -1,0 +1,16 @@
+{
+  "model_version": 2,
+  "approach": 8,
+  "sprint": 3,
+  "profiles": {
+    "acc-gt3":       {"speed": 70, "tolerance": 5, "rule": "average", "hold_min": 3, "hold_max": 6},
+    "acc-gt4":       {"speed": 70, "tolerance": 5, "rule": "average", "hold_min": 3, "hold_max": 6},
+    "acc-gt2":       {"speed": 70, "tolerance": 5, "rule": "average", "hold_min": 3, "hold_max": 6},
+    "iracing-gt3":   {"speed": 90, "tolerance": 2, "rule": "band", "hold_min": 3, "hold_max": 6},
+    "iracing-gt4":   {"speed": 90, "tolerance": 2, "rule": "band", "hold_min": 3, "hold_max": 6},
+    "ac-gt3":        {"speed": 70, "tolerance": 10, "rule": "band", "hold_min": 5, "hold_max": 5},
+    "lmu-lmgt3":     {"speed": 60, "tolerance": 2, "rule": "strict", "hold_min": 3, "hold_max": 6},
+    "lmu-hypercar":  {"speed": 60, "tolerance": 2, "rule": "strict", "hold_min": 3, "hold_max": 6},
+    "lmu-lmp2":      {"speed": 60, "tolerance": 2, "rule": "strict", "hold_min": 3, "hold_max": 6}
+  }
+}

@@ -34,7 +34,8 @@ pub struct Snapshot {
 
 pub enum Command {
     Focus(bool),
-    Start(Options, Sender<Result<u64, String>>),
+    Start(Box<Options>, Sender<Result<u64, String>>),
+    GreenShown { session_id: u64, run_id: u32 },
     Configure(Box<Settings>),
     Action(String),
     Inspect(bool),
@@ -330,9 +331,16 @@ impl Worker {
     fn command(&mut self, command: Command, t: f64) -> Result<bool, String> {
         match command {
             Command::Start(options, reply) => {
-                if reply.send(self.start(options, t)).is_err() {
+                if reply.send(self.start(*options, t)).is_err() {
                     self.halt("startCanceled");
                     self.session = None;
+                }
+            }
+            Command::GreenShown { session_id, run_id } => {
+                if self.session_id == session_id
+                    && let Some(session) = &mut self.session
+                {
+                    session.green_shown(run_id);
                 }
             }
             Command::Quit => {

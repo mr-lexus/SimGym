@@ -1,11 +1,17 @@
 {
   "errors": {
+    "invalidRolling": "Vérifiez la voiture et les réglages du départ lancé",
     "inputGap": "Interruption de plus de 50 ms",
     "centerWheel": "Recentrez le volant",
     "turnWheel": "Tournez jusqu’à la cible",
     "liftGas": "Relâchez l’accélérateur",
     "liftBrake": "Relâchez le frein",
     "liftPedal": "Relâchez la pédale",
+    "addGas": "Accélérez",
+    "easeGas": "Levez le pied",
+    "floorGas": "Accélérez à fond",
+    "addBrake": "Freinez davantage",
+    "easeBrake": "Freinez moins",
     "matchLevel": "Alignez le niveau sur la cible",
     "unknownSim": "Simulateur inconnu",
     "pedalsOnly": "Choisissez un exercice de pédales",
@@ -54,6 +60,43 @@
     "independentRequired": "Deux axes indépendants sont nécessaires pour mesurer le chevauchement",
     "invalidCombined": "Enregistrez le neutre et les deux extrémités de part et d’autre",
     "needBoth": "Branchez et assignez les deux pédales"
+  },
+  "rolling": {
+    "average": "Vitesse moyenne",
+    "approach": "Approche",
+    "practice": "Sans évaluation",
+    "mean": "Moyenne",
+    "meanHigh": "Moyenne trop élevée",
+    "averageRule": "Gardez la moyenne dans la plage. Au vert, respectez le minimum et restez sous {n}.",
+    "endSpeed": "Vitesse finale",
+    "source": "Données du véhicule",
+    "car": "Voiture",
+    "kmh": "km/h",
+    "rpm": "tr/min",
+    "boost": "Suralimentation",
+    "brakes": "Freins",
+    "rule": "Règle de vitesse",
+    "strict": "Limite stricte",
+    "band": "Tolérance symétrique",
+    "measure": "Durée après le vert",
+    "min": "Vert au plus tôt",
+    "max": "Vert au plus tard",
+    "reset": "Réinitialiser les paramètres",
+    "independent": "Deux axes indépendants sont nécessaires. Pour un axe commun, choisissez Départ à l’accélérateur.",
+    "estimate": "La physique, la tolérance et l’attente dans SimGym peuvent différer de celles du jeu.",
+    "estimatedRpm": "Le régime de référence est la moyenne de la classe ou du catalogue.",
+    "wss": "Le règlement WSS autorise le freinage uniquement en cas d’urgence.",
+    "holdSpeed": "Maintenez la vitesse",
+    "range": "Plage de vitesse",
+    "full": "Plein gaz",
+    "release": "Relâchez le frein",
+    "low": "Sous la plage",
+    "high": "Au-dessus de la plage",
+    "movement": "Durée du mouvement",
+    "green": "Au vert",
+    "gain": "Gain de vitesse",
+    "incomplete": "Accélérez à fond en relâchant le frein",
+    "lift": "Perte des pleins gaz"
   },
   "restore": "Restaurer",
   "maximize": "Agrandir",
@@ -357,6 +400,7 @@
     "offset": "Trouvez le point de relâchement"
   },
   "groupHints": {
+    "rollingStart": "Accélérer avant le vert entraîne un faux départ.",
     "accAttack": "Atteignez la cible d’un geste et maintenez.",
     "accHold": "Gardez la pression jusqu’au signal.",
     "accRelease": "Atteignez la pression résiduelle sans rebond ni nouvel appui.",
@@ -371,6 +415,7 @@
     "switch": "Évitez d’appuyer sur les deux pédales à la fois."
   },
   "families": {
+    "rolling-gas": "Départ lancé",
     "acc-attack-150": "Attaque du frein",
     "acc-hold-medium": "Maintien avant relâchement",
     "acc-micro-15": "Dosage fin",
@@ -385,6 +430,9 @@
     "switch-clean": "Changement de pédale"
   },
   "issues": {
+    "AverageSpeed": "Vitesse moyenne trop élevée",
+    "BelowSpeed": "Vitesse trop faible",
+    "SpeedLimit": "Limite de vitesse dépassée",
     "UnderPress": "Freinage insuffisant",
     "SlowPress": "Montée trop lente",
     "ExcessiveBrake": "Freinage excessif",
@@ -414,6 +462,9 @@
     "Stall": "Mouvement arrêté"
   },
   "tips": {
+    "AverageSpeed": "Ramenez la moyenne sous la limite avant le vert.",
+    "BelowSpeed": "Respectez la vitesse minimale.",
+    "SpeedLimit": "Gardez une marge sous la limite de vitesse.",
     "UnderPress": "Atteignez le pic de freinage. Vérifiez l’étalonnage si la pédale est déjà en butée.",
     "SlowPress": "Montez en pression d’un geste rapide, sans palier.",
     "ExcessiveBrake": "Ramenez le frein à la limite supérieure de la zone.",
@@ -475,6 +526,20 @@
     }
   },
   "exercises": {
+    "rolling-gas": {
+      "name": "Départ à l’accélérateur",
+      "hint": "Régulez la vitesse à l’accélérateur. Au vert, accélérez à fond et maintenez la pédale enfoncée jusqu’à la fin de la mesure.",
+      "phases": [
+        "Départ lancé"
+      ]
+    },
+    "rolling-brake": {
+      "name": "Départ à deux pédales",
+      "hint": "Gardez les gaz à fond et régulez la vitesse au frein. Au vert, relâchez vite le frein sans lever le pied de l’accélérateur.",
+      "phases": [
+        "Départ lancé"
+      ]
+    },
     "brake-linear": {
       "name": "Relâchement régulier depuis {b80}",
       "hint": "Freinez à {b80}, stabilisez puis relâchez en douceur.",

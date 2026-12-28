@@ -9,6 +9,7 @@ export type Group =
   | "timedTrail"
   | "gas"
   | "switch"
+  | "rollingStart"
   | "accAttack"
   | "accHold"
   | "accRelease"
@@ -28,7 +29,19 @@ export type SimulatorProfile = {
   url: string | null
   checked: string
 }
+export type RollingOptions = {
+  car_id: string
+  model_version: number
+  speed: number
+  tolerance: number
+  rule: "average" | "strict" | "band"
+  approach: number
+  hold_min: number
+  hold_max: number
+  sprint: number
+}
 export type Options = {
+  rolling?: RollingOptions
   simulator_id: string
   profile_version: number
   mode: "free" | "stability" | "memory" | "warmup" | "drill" | "offset"
@@ -102,6 +115,15 @@ export type Device = {
 }
 export type Reading = { id: string; axes: number[]; present: number; down: number[]; valid: boolean }
 export type Frame = {
+  rolling?: {
+    speed: number
+    speed_rate: number
+    average_speed: number | null
+    rpm: number
+    boost: number | null
+    brake_temp: number
+    target_pedal: number
+  }
   hold_seconds?: number | null
   side: number
   run_id: number
@@ -148,6 +170,16 @@ export type Metrics = {
   issues: string[]
 }
 export type Attempt = {
+  rolling?: {
+    time_in: number
+    average_speed?: number | null
+    green_speed: number
+    end_speed: number
+    pedal_time: number | null
+    brake_temp: number
+    rpm: number
+    boost: number | null
+  }
   acc?: {
     profile: Exercise
     side: number

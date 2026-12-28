@@ -2,6 +2,8 @@ mod acc;
 pub mod exercise;
 mod history;
 pub mod input;
+pub mod rolling;
+pub mod rolling_config;
 mod runtime;
 pub mod scoring;
 pub mod settings;
@@ -52,7 +54,7 @@ fn get_summary(state: State<'_, App>) -> scoring::Summary {
 #[tauri::command]
 async fn start_training(state: State<'_, App>, options: settings::Options) -> Result<u64, String> {
     let (tx, rx) = std::sync::mpsc::channel();
-    state.bridge.send(Command::Start(options, tx))?;
+    state.bridge.send(Command::Start(Box::new(options), tx))?;
     rx.recv().map_err(|_| "workerStopped")?
 }
 #[tauri::command]
@@ -93,10 +95,16 @@ fn get_simulators() -> &'static [simulator::SimulatorProfile] {
 
 #[tauri::command]
 fn open_source(simulator_id: String) -> Result<(), String> {
-    // Only the embedded URLs can be opened. The webview never supplies a URL.
-    let url = simulator::profile(&simulator_id)?
-        .url
-        .as_deref()
+    open_embedded_link(simulator::profile(&simulator_id)?.url.as_deref())
+}
+#[tauri::command]
+fn open_car_source(car_id: String) -> Result<(), String> {
+    open_embedded_link(rolling_config::car(&car_id).map(|c| c.url.as_str()))
+}
+
+// Only the embedded URLs can be opened. The webview never supplies a URL.
+fn open_embedded_link(url: Option<&str>) -> Result<(), String> {
+    let url = url
         .filter(|url| url.starts_with("https://"))
         .ok_or("linkUnavailable")?;
     std::process::Command::new("explorer.exe")
@@ -112,6 +120,12 @@ fn inspect_devices(state: State<'_, App>, enabled: bool) -> Result<(), String> {
 #[tauri::command]
 fn learn_input(state: State<'_, App>, enabled: bool) -> Result<(), String> {
     state.bridge.send(Command::Learning(enabled))
+}
+#[tauri::command]
+fn green_shown(state: State<'_, App>, session_id: u64, run_id: u32) -> Result<(), String> {
+    state
+        .bridge
+        .send(Command::GreenShown { session_id, run_id })
 }
 #[tauri::command]
 fn training_action(state: State<'_, App>, action: String) -> Result<(), String> {
@@ -163,6 +177,7 @@ pub fn run() {
             get_exercises,
             get_simulators,
             open_source,
+            open_car_source,
             inspect_devices,
             learn_input,
             preview_axes,
@@ -170,6 +185,7 @@ pub fn run() {
             history_list,
             history_detail,
             start_training,
+            green_shown,
             training_action
         ])
         .build(tauri::generate_context!())

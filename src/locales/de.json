@@ -1,11 +1,17 @@
 {
   "errors": {
+    "invalidRolling": "Prüfe das Auto und die Einstellungen für den fliegenden Start",
     "inputGap": "Eingabelücke über 50 ms",
     "centerWheel": "Lenkrad zentrieren",
     "turnWheel": "Bis zum Ziel lenken",
     "liftGas": "Gas loslassen",
     "liftBrake": "Bremse lösen",
     "liftPedal": "Pedal loslassen",
+    "addGas": "Mehr Gas geben",
+    "easeGas": "Weniger Gas geben",
+    "floorGas": "Vollgas geben",
+    "addBrake": "Stärker bremsen",
+    "easeBrake": "Bremse etwas lösen",
     "matchLevel": "Zielwert einstellen",
     "unknownSim": "Unbekannter Simulator",
     "pedalsOnly": "Pedalübung auswählen",
@@ -54,6 +60,43 @@
     "independentRequired": "Für die Überlappungsprüfung sind zwei getrennte Achsen nötig",
     "invalidCombined": "Neutralstellung und beide Endlagen auf gegenüberliegenden Seiten erfassen",
     "needBoth": "Bremse und Gas anschließen und zuweisen"
+  },
+  "rolling": {
+    "average": "Durchschnittstempo",
+    "approach": "Vorbereitung",
+    "practice": "Ohne Wertung",
+    "mean": "Durchschnitt",
+    "meanHigh": "Schnitt über Limit",
+    "averageRule": "Halte den Schnitt im Zielbereich. Bei Grün mindestens das Mindesttempo und weniger als {n}.",
+    "endSpeed": "Endgeschwindigkeit",
+    "source": "Fahrzeugdaten",
+    "car": "Fahrzeug",
+    "kmh": "km/h",
+    "rpm": "U/min",
+    "boost": "Ladedruck",
+    "brakes": "Bremsen",
+    "rule": "Geschwindigkeitsregel",
+    "strict": "Striktes Limit",
+    "band": "Symmetrische Toleranz",
+    "measure": "Dauer ab Grün",
+    "min": "Grün frühestens",
+    "max": "Grün spätestens",
+    "reset": "Werte zurücksetzen",
+    "independent": "Zwei getrennte Achsen sind nötig. Wähle bei einer gemeinsamen Achse „Start mit Gas“.",
+    "estimate": "Fahrphysik, Toleranz und Wartezeit in SimGym können vom Spiel abweichen.",
+    "estimatedRpm": "Die Referenzdrehzahl ist der Mittelwert der Klasse oder des Katalogs.",
+    "wss": "WSS erlaubt das Bremsen nur im Notfall.",
+    "holdSpeed": "Tempo halten",
+    "range": "Geschwindigkeitsbereich",
+    "full": "Vollgas",
+    "release": "Bremse lösen",
+    "low": "Zu langsam",
+    "high": "Zu schnell",
+    "movement": "Pedalzeit",
+    "green": "Bei Grün",
+    "gain": "Geschwindigkeitszuwachs",
+    "incomplete": "Vollgas geben und die Bremse ganz lösen",
+    "lift": "Vollgas nicht gehalten"
   },
   "restore": "Wiederherstellen",
   "maximize": "Maximieren",
@@ -357,6 +400,7 @@
     "offset": "Lösepunkt finden"
   },
   "groupHints": {
+    "rollingStart": "Beschleunigen vor Grün zählt als Frühstart.",
     "accAttack": "Ziel in einer Bewegung erreichen und halten.",
     "accHold": "Druck bis zum Signal halten.",
     "accRelease": "Restdruck ohne Rückprall oder Nachdrücken treffen.",
@@ -371,6 +415,7 @@
     "switch": "Pedale nicht gleichzeitig drücken."
   },
   "families": {
+    "rolling-gas": "Fliegender Start",
     "acc-attack-150": "Bremsansatz",
     "acc-hold-medium": "Vor dem Lösen halten",
     "acc-micro-15": "Feindosierung",
@@ -385,6 +430,9 @@
     "switch-clean": "Pedalwechsel"
   },
   "issues": {
+    "AverageSpeed": "Durchschnittstempo zu hoch",
+    "BelowSpeed": "Tempo zu niedrig",
+    "SpeedLimit": "Tempolimit überschritten",
     "UnderPress": "Zu wenig Bremsdruck",
     "SlowPress": "Langsamer Druckaufbau",
     "ExcessiveBrake": "Zu viel Bremsdruck",
@@ -414,6 +462,9 @@
     "Stall": "Bewegung gestoppt"
   },
   "tips": {
+    "AverageSpeed": "Senke den Schnitt vor Grün unter das Limit.",
+    "BelowSpeed": "Halte das Mindesttempo ein.",
+    "SpeedLimit": "Halte etwas Abstand zum Tempolimit.",
     "UnderPress": "Zielspitze erreichen. Bei voll gedrücktem Pedal die Kalibrierung prüfen.",
     "SlowPress": "Druck in einer schnellen Bewegung ohne Pause aufbauen.",
     "ExcessiveBrake": "Bremsdruck auf die obere Zielgrenze senken.",
@@ -475,6 +526,20 @@
     }
   },
   "exercises": {
+    "rolling-gas": {
+      "name": "Start mit Gas",
+      "hint": "Halte das Tempo mit dem Gas. Gib bei Grün sofort Vollgas und halte es bis zum Ende der Messung.",
+      "phases": [
+        "Fliegender Start"
+      ]
+    },
+    "rolling-brake": {
+      "name": "Start mit zwei Pedalen",
+      "hint": "Halte Vollgas und regle das Tempo mit der Bremse. Löse bei Grün schnell die Bremse und bleib auf Vollgas.",
+      "phases": [
+        "Fliegender Start"
+      ]
+    },
     "brake-linear": {
       "name": "Gleichmäßig lösen ab {b80}",
       "hint": "Bis {b80} bremsen, halten und gleichmäßig lösen.",

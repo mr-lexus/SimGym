@@ -1,11 +1,17 @@
 {
   "errors": {
+    "invalidRolling": "Comprueba el coche y los ajustes de salida lanzada",
     "inputGap": "Interrupción de más de 50 ms",
     "centerWheel": "Centra el volante",
     "turnWheel": "Gira hasta el objetivo",
     "liftGas": "Suelta el acelerador",
     "liftBrake": "Suelta el freno",
     "liftPedal": "Suelta el pedal",
+    "addGas": "Acelera más",
+    "easeGas": "Afloja el acelerador",
+    "floorGas": "Acelera a fondo",
+    "addBrake": "Frena más",
+    "easeBrake": "Afloja el freno",
     "matchLevel": "Ajusta el nivel al objetivo",
     "unknownSim": "Simulador desconocido",
     "pedalsOnly": "Elige un ejercicio de pedales",
@@ -54,6 +60,43 @@
     "independentRequired": "Para medir el solapamiento se necesitan dos ejes independientes",
     "invalidCombined": "Registra el punto neutro y los dos extremos a lados opuestos",
     "needBoth": "Conecta y asigna freno y acelerador"
+  },
+  "rolling": {
+    "average": "Velocidad media",
+    "approach": "Preparación",
+    "practice": "Sin puntuar",
+    "mean": "Media",
+    "meanHigh": "Media sobre el límite",
+    "averageRule": "Mantén la media dentro del rango. En verde, respeta el mínimo y no alcances {n}.",
+    "endSpeed": "Velocidad final",
+    "source": "Datos del coche",
+    "car": "Coche",
+    "kmh": "km/h",
+    "rpm": "rpm",
+    "boost": "Turbo",
+    "brakes": "Frenos",
+    "rule": "Regla de velocidad",
+    "strict": "Límite estricto",
+    "band": "Margen simétrico",
+    "measure": "Tiempo tras el verde",
+    "min": "Verde más temprano",
+    "max": "Verde más tardío",
+    "reset": "Restablecer condiciones",
+    "independent": "Se necesitan dos ejes independientes. Si los pedales comparten eje, elige Salida con acelerador.",
+    "estimate": "El modelo físico, el margen y la espera de SimGym pueden diferir de los del juego.",
+    "estimatedRpm": "Las rpm de referencia se basan en la media de la clase o del catálogo.",
+    "wss": "WSS solo permite frenar en caso de emergencia.",
+    "holdSpeed": "Mantén la velocidad",
+    "range": "Rango de velocidad",
+    "full": "A fondo",
+    "release": "Suelta el freno",
+    "low": "Por debajo del rango",
+    "high": "Por encima del rango",
+    "movement": "Tiempo de recorrido",
+    "green": "Al ponerse en verde",
+    "gain": "Aumento de velocidad",
+    "incomplete": "Acelera a fondo con el freno suelto",
+    "lift": "Se ha soltado el acelerador"
   },
   "restore": "Restaurar",
   "maximize": "Maximizar",
@@ -357,6 +400,7 @@
     "offset": "Busca el punto de descarga"
   },
   "groupHints": {
+    "rollingStart": "Acelerar antes del verde cuenta como salida anticipada.",
     "accAttack": "Llega al objetivo en un movimiento y mantén.",
     "accHold": "Evita perder presión antes de la señal.",
     "accRelease": "Llega a la presión residual sin rebotes ni correcciones.",
@@ -371,6 +415,7 @@
     "switch": "No pises ambos pedales a la vez."
   },
   "families": {
+    "rolling-gas": "Salida lanzada",
     "acc-attack-150": "Ataque de freno",
     "acc-hold-medium": "Mantener antes de soltar",
     "acc-micro-15": "Control fino",
@@ -385,6 +430,9 @@
     "switch-clean": "Cambio de pedal"
   },
   "issues": {
+    "AverageSpeed": "Velocidad media excesiva",
+    "BelowSpeed": "Velocidad demasiado baja",
+    "SpeedLimit": "Límite de velocidad superado",
     "UnderPress": "Frenada insuficiente",
     "SlowPress": "Presión demasiado lenta",
     "ExcessiveBrake": "Frenada excesiva",
@@ -414,6 +462,9 @@
     "Stall": "Movimiento detenido"
   },
   "tips": {
+    "AverageSpeed": "Reduce la media por debajo del límite antes del verde.",
+    "BelowSpeed": "Respeta el límite inferior del rango.",
+    "SpeedLimit": "Mantente ligeramente por debajo del límite de velocidad.",
     "UnderPress": "Llega al pico de frenado. Si el pedal ya está a fondo, revisa la calibración.",
     "SlowPress": "Aumenta la presión en un gesto rápido, sin pausa.",
     "ExcessiveBrake": "Reduce la presión de frenado hasta el límite superior del margen.",
@@ -475,6 +526,20 @@
     }
   },
   "exercises": {
+    "rolling-gas": {
+      "name": "Salida con acelerador",
+      "hint": "Regula la velocidad con el acelerador. En verde, pisa a fondo y mantén el acelerador hasta el final de la medición.",
+      "phases": [
+        "Salida lanzada"
+      ]
+    },
+    "rolling-brake": {
+      "name": "Salida con dos pedales",
+      "hint": "Mantén el acelerador a fondo y regula la velocidad con el freno. En verde, suelta el freno rápidamente sin levantar el pie del acelerador.",
+      "phases": [
+        "Salida lanzada"
+      ]
+    },
     "brake-linear": {
       "name": "Descarga uniforme desde {b80}",
       "hint": "Frena hasta {b80}, mantén y suelta con suavidad.",

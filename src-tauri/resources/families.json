@@ -13,6 +13,7 @@
   {"name":"Контролируемый сброс","skill":"brake","variants":["acc-release-35","acc-release-20","acc-release-50","acc-two-stage","acc-progressive"]},
   {"name":"Трейл по времени","skill":"brake","variants":["timed-double","timed-short","timed-long"]},
   {"name":"Управление газом","skill":"gas","variants":["gas-open","gas-hold","gas-return","gas-blips"]},
+  {"name":"Старт с ходу","skill":"gas","variants":["rolling-gas","rolling-brake"]},
   {"name":"Смена педалей","skill":"switch","variants":["switch-clean","switch-coast","switch-hairpin","switch-double"]},
   {"name":"Длительность трейла","skill":"trail","variants":["acc-trail-long","acc-trail-short","trail-long","trail-short"]},
   {"name":"Трейл на малом давлении","skill":"trail","variants":["trail-light","trail-low","trail-fine"]},

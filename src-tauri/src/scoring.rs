@@ -10,6 +10,9 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, Ord, PartialOrd, Eq, PartialEq)]
 pub enum Issue {
     FalseStart,
+    SpeedLimit,
+    AverageSpeed,
+    BelowSpeed,
     Timeout,
     Missing,
     WrongWay,
@@ -342,6 +345,8 @@ pub(crate) fn analyse_phase(
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct Attempt {
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rolling: Option<crate::rolling::RollingReport>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub acc: Option<AccAttempt>,
     pub phases: Vec<Metrics>,
     pub accuracy: f64,
@@ -355,7 +360,7 @@ pub struct Attempt {
 }
 impl Attempt {
     pub fn completed(&self) -> bool {
-        !self.phases.is_empty()
+        (self.rolling.is_some() || !self.phases.is_empty())
             && !self.issues.contains(&Issue::Timeout)
             && !self.issues.contains(&Issue::FalseStart)
     }

@@ -1,5 +1,21 @@
 [
   {
+    "group": "rollingStart", "id": "rolling-gas", "name": "Старт с газом",
+    "level": 1, "precision": 0.04,
+    "hint": "Удерживайте скорость газом. На зелёный нажмите газ до упора.",
+    "phases": [
+      {"name":"Разгон","pedal":"throttle","seconds":3,"curve":[[0,1],[1,1]]}
+    ]
+  },
+  {
+    "group": "rollingStart", "id": "rolling-brake", "name": "Старт с двух педалей",
+    "level": 2, "precision": 0.04,
+    "hint": "Держите полный газ и регулируйте скорость тормозом. На зелёный отпустите тормоз.",
+    "phases": [
+      {"name":"Разгон","pedal":"throttle","seconds":3,"curve":[[0,1],[1,1]]}
+    ]
+  },
+  {
     "group": "brake", "id": "brake-linear", "name": "Ровный сброс с {b80}",
     "level": 1, "precision": 0.04,
     "hint": "Нажмите тормоз до {b80}, зафиксируйте усилие и плавно отпустите педаль.",

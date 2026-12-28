@@ -228,6 +228,8 @@ impl Filters {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Options {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rolling: Option<crate::rolling_config::RollingOptions>,
     #[serde(default)]
     pub simulator_id: String,
     #[serde(default)]
@@ -249,6 +251,7 @@ pub struct Options {
 impl Default for Options {
     fn default() -> Self {
         Self {
+            rolling: None,
             simulator_id: "universal".into(),
             profile_version: 1,
             profile: "brake-linear".into(),
@@ -283,9 +286,15 @@ impl Options {
     pub fn use_current_profile(&mut self) -> Result<(), String> {
         self.identify_legacy();
         self.profile_version = crate::simulator::profile(&self.simulator_id)?.version;
+        if let Some(rolling) = &mut self.rolling {
+            rolling.use_current_model();
+        }
         Ok(())
     }
     pub fn validate(&self) -> Result<(), String> {
+        if let Some(rolling) = &self.rolling {
+            rolling.validate(&self.simulator_id)?;
+        }
         let legacy = self.simulator_id.is_empty() && self.profile_version == 0;
         if !legacy && self.profile_version != crate::simulator::profile(&self.simulator_id)?.version
         {

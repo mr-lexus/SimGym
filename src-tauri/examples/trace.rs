@@ -104,6 +104,14 @@ fn replay(input: impl BufRead) -> Result<Summary> {
     if header != HEADER {
         return Err(format!("Ожидается заголовок {HEADER}").into());
     }
+    // A recorded version 1 run used immediate control and a 300 ms hold.
+    // Keep that timing and speed rule instead of applying new live presets.
+    if let Some(rule) = &mut config.options.rolling
+        && rule.model_version == 1
+        && let Some(model) = simgym::rolling_config::car(&rule.car_id)
+    {
+        rule.model_version = simgym::rolling_config::RollingOptions::for_car(model).model_version;
+    }
     if config.options.profile_version == 0 {
         config.options.use_current_profile()?;
     }
@@ -134,6 +142,10 @@ fn replay(input: impl BufRead) -> Result<Summary> {
             return Err(format!("Разрыв данных на {:.3} с", t).into());
         }
         session.tick(t, s);
+        // Replay has no renderer. Its first Armed sample is the virtual cue.
+        if session.stage == Stage::Armed && session.exercise.rolling() {
+            session.green_shown(session.frame().run_id);
+        }
         if session.stage == Stage::Paused {
             return Err(format!("Разрыв данных на {:.3} с", t).into());
         }
@@ -179,6 +191,29 @@ mod tests {
             serde_json::to_value(a).unwrap(),
             serde_json::to_value(b).unwrap()
         );
+    }
+
+    #[test]
+    fn legacy_rolling_recording_keeps_its_original_cue() {
+        let options = Options {
+            simulator_id: "acc-gt3".into(),
+            profile: "rolling-gas".into(),
+            ..Default::default()
+        };
+        let mut header = serde_json::to_value(Config { options, noise: 0. }).unwrap();
+        header["options"]["rolling"] = serde_json::json!({
+            "car_id": "acc-gt3-aston-v12", "model_version": 1, "speed": 70,
+            "tolerance": 2, "strict": true, "hold_min": 1, "hold_max": 1, "sprint": 3
+        });
+        let mut csv = format!("#{header}\n{HEADER}\n");
+        for i in 0..=1100 {
+            let time = i * 4000;
+            let gas = if time >= 1_480_000 { 1. } else { 0.126 };
+            csv.push_str(&format!("{time},0,{gas},0\n"));
+        }
+        let summary = replay(csv.as_bytes()).unwrap();
+        assert_eq!(summary.passed, 1);
+        assert!((summary.last.unwrap().reaction.unwrap() - 0.18).abs() <= 0.004001);
     }
 
     #[test]

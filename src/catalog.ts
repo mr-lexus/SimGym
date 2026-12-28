@@ -1,5 +1,6 @@
 import { type Control, type Device, type Exercise, type HistoryRow, type Options, type Rig } from "./types"
 
+import { rollingOptions } from "./rollingConfig"
 import definitions from "../src-tauri/resources/families.json"
 
 export const sections = ["threshold", "hold", "brake", "gas", "switch"] as const
@@ -49,7 +50,7 @@ export const warmups = [
 ]
 export const fullAttack = (phase: Exercise["phases"][number]) =>
   phase.peak_attack ?? (phase.kind === "attack" && phase.curve.at(-1)?.[1] === 1)
-export const both = (p: Exercise) => p.group === "switch"
+export const both = (p: Exercise) => p.group === "switch" || p.id === "rolling-brake"
 export const movement = (p: Exercise) => {
   const phase = p.phases[0]
   return phase.curve[0][1] !== phase.curve[1][1]
@@ -78,6 +79,7 @@ export function selected(o: Options, p: Exercise): Options {
     alternate: false,
     side: 1,
     mode: o.mode === "drill" || o.mode === "warmup" || (!same && special) ? "free" : o.mode,
+    ...(p.group === "rollingStart" ? { mode: "free" as const, rolling: rollingOptions(o) } : {}),
     ...(!same && p.id === "acc-reaction" ? { mode: "stability", signal: true } : {}),
   }
 }
@@ -89,10 +91,26 @@ export function effective(p: Exercise, o: Options) {
 // A record on a slower curve or a wider corridor is not a comparable attempt.
 export function comparable(row: HistoryRow, p: Exercise, o: Options) {
   const r = row.options
+  if (r.simulator_id !== o.simulator_id || r.profile_version !== o.profile_version || r.profile !== o.profile)
+    return false
+  if (p.group === "rollingStart") {
+    const a = r.rolling
+    const b = o.rolling
+    return (
+      !!a && !!b &&
+      a.car_id === b.car_id &&
+      a.model_version === b.model_version &&
+      a.speed === b.speed &&
+      a.rule === b.rule &&
+      a.approach === b.approach &&
+      a.tolerance === b.tolerance &&
+      a.hold_min === b.hold_min &&
+      a.hold_max === b.hold_max &&
+      a.sprint === b.sprint &&
+      r.sound === o.sound
+    )
+  }
   return (
-    r.simulator_id === o.simulator_id &&
-    r.profile_version === o.profile_version &&
-    r.profile === o.profile &&
     r.tempo === o.tempo &&
     r.tolerance === o.tolerance &&
     r.hints === o.hints &&

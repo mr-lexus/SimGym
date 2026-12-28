@@ -1,0 +1,302 @@
+.prep-nav .compare-pick[hidden] + .save-star {
+  margin-left: auto;
+}
+.rolling-setup {
+  display: grid;
+  align-content: center;
+  flex: 1;
+  gap: clamp(12px, 2.4vh, 30px);
+  padding: clamp(14px, 2vw, 28px);
+  background: linear-gradient(110deg, var(--tint), var(--panel) 54%);
+}
+.rolling-setup .rolling-car {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.rolling-setup .rolling-car button {
+  min-height: 39px;
+  font-size: 14px;
+}
+.rolling-setup .rolling-car select {
+  text-overflow: ellipsis;
+}
+.rolling-setup .rolling-settings {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.2fr) 1fr 1fr;
+  gap: 12px 18px;
+}
+.rolling-note .rolling-source {
+  display: inline;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+}
+.rolling-note .rolling-source:hover {
+  text-decoration: underline;
+}
+.rolling-note {
+  display: grid;
+  gap: 3px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.rolling-dash,
+.rolling-report {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(12px, 2.6vh, 28px);
+}
+.rolling-lights {
+  display: flex;
+  --lamp: #30373d;
+  gap: clamp(10px, 1.5vw, 24px);
+  padding: 11px 15px;
+  background: #0c0f12;
+  border: 1px solid #333a42;
+  border-radius: 16px;
+}
+.rolling-lights[data-light="off"]:has(.rolling-approach) {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  padding: 0;
+  width: 83%;
+}
+.rolling-approach {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: clamp(54px, min(5vw + 22px, 7vh + 22px), 97px);
+  font-size: clamp(15px, 1.5vw, 23px);
+  font-variant-numeric: tabular-nums;
+}
+.rolling-approach span {
+  color: var(--sub);
+}
+.rolling-approach::after {
+  content: "";
+  position: absolute;
+  height: 4px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--approach, 0));
+}
+.rolling-lights[data-light="wait"] {
+  --lamp: #ff503d;
+}
+.rolling-lights[data-light="go"] {
+  --lamp: #45f493;
+}
+.rolling-lights i {
+  width: clamp(32px, min(5vw, 7vh), 75px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, white 20%, var(--lamp)), var(--lamp) 65%);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--lamp) 40%, transparent);
+}
+.rolling-go {
+  color: var(--gas);
+}
+.rolling-dash h1 {
+  font-size: clamp(26px, 3.2vw, 48px);
+}
+.rolling-speed {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(18px, 2vw, 28px);
+  color: var(--sub);
+}
+.rolling-limit {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  font: 800 clamp(22px, 2.4vw, 35px)/1 "Segoe UI", sans-serif;
+  background: #f5f7f9;
+  color: #101318;
+  border: .22em solid #e54538;
+  border-radius: 50%;
+  width: 2.48em;
+  aspect-ratio: 1;
+  margin-right: .25em;
+}
+.rolling-speed strong {
+  font: 600 clamp(80px, min(10vw, 14vh), 170px)/1 Bahnschrift, "Segoe UI", sans-serif;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+.rolling-band {
+  position: relative;
+  height: 14px;
+  width: 83%;
+  background: repeating-linear-gradient(90deg, #343d45 0 2px, #242b31 2px 3.3333%);
+  border-radius: 4px;
+}
+.rolling-band span {
+  position: absolute;
+  inset: -2px 33.3333%;
+  border-radius: 3px;
+  border: 1px solid var(--gas);
+  background: #54dda844;
+}
+.rolling-band::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: var(--position, 50%);
+  transform: translateX(-50%);
+  width: 5px;
+  background: white;
+  border-radius: 6px;
+}
+.rolling-time {
+  width: 83%;
+  height: 14px;
+  background: #242d31;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.rolling-time span {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  background: var(--gas);
+}
+.rolling-target {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  align-items: baseline;
+  font-size: clamp(18px, 1.8vw, 27px);
+}
+.rolling-target span {
+  color: var(--gas);
+}
+.rolling-dash:is([data-warning="near"], [data-warning="outside"]) .rolling-band::after {
+  background: var(--warn);
+}
+.rolling-dash:is([data-warning="near"], [data-warning="outside"]) h1,
+.rolling-dash[data-warning="outside"] .rolling-speed strong,
+.rolling-dash[data-warning="outside"] .rolling-status,
+.rolling-mean[data-over="true"] {
+  color: var(--warn);
+}
+.rolling-mean {
+  font-weight: 600;
+  color: var(--fg);
+}
+.rolling-sensors {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px clamp(14px, 2vw, 28px);
+  color: var(--sub);
+  font-size: clamp(14px, 1.22vw, 18px);
+}
+.rolling-sensors b {
+  font-weight: 600;
+  color: var(--fg);
+}
+.rolling-report {
+  flex: 1;
+}
+.rolling-report h2 {
+  font-size: clamp(26px, 3vw, 48px);
+}
+.rolling-metrics {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  row-gap: 22px;
+  padding-block: 20px;
+}
+.rolling-metrics > div {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  padding: 0 7px;
+  gap: 3px;
+}
+.rolling-metrics > div:not(:nth-child(3n+1)) {
+  border-left: 1px solid var(--line);
+}
+.rolling-metrics strong {
+  font-size: clamp(18px, 2vw, 32px);
+}
+.rolling-metrics small {
+  font-size: clamp(12px, 1.1vw, 16px);
+}
+.rolling-report .rolling-sensors {
+  border: none;
+  padding-top: 0;
+  font-size: 14px;
+  column-gap: 14px;
+}
+.rolling-best {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.rolling-best h3 {
+  font-size: 15px;
+}
+.rolling-best dl {
+  padding-top: 6px;
+}
+@media (max-height: 740px) {
+  .rolling-setup {
+    gap: 7px;
+    padding: 8px 16px;
+  }
+  .rolling-setup .rolling-note .rolling-source {
+  display: inline;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+}
+.rolling-note .rolling-source:hover {
+  text-decoration: underline;
+}
+.rolling-note {
+    line-height: 1.25;
+    padding-top: 5px;
+  }
+  .rolling-setup .rolling-settings {
+    row-gap: 6px;
+  }
+  .rolling-setup .rolling-car button {
+    min-height: 34px;
+  }
+  .rolling-dash,
+  .rolling-report {
+    gap: 12px;
+  }
+  .rolling-metrics {
+    padding-block: 12px;
+    row-gap: 12px;
+  }
+}

@@ -9,7 +9,8 @@ fn desktop_catalog_only_accepts_pedals_and_migrates_old_selection() {
     use simgym::simulator::{PROFILES, pedal_catalog, pedal_exercise};
     for sim in PROFILES.iter() {
         let list = pedal_catalog(&sim.id).unwrap();
-        assert_eq!(list.len(), 49);
+        assert_eq!(list.len(), 51);
+        assert_eq!(list.iter().filter(|ex| !ex.rolling()).count(), 49);
         for ex in list {
             let live = pedal_exercise(&sim.id, &ex.id).unwrap();
             assert!(!live.steering());
@@ -67,7 +68,7 @@ fn desktop_catalog_only_accepts_pedals_and_migrates_old_selection() {
 #[test]
 fn catalog_has_consistent_phases_and_metadata() {
     let list = catalog();
-    assert_eq!(list.iter().filter(|e| !e.acc()).count(), 48);
+    assert_eq!(list.iter().filter(|e| !e.acc() && !e.rolling()).count(), 48);
     assert_eq!(list.iter().filter(|e| e.acc()).count(), 30);
     for ex in list {
         assert!((1..=3).contains(&ex.level));
@@ -174,8 +175,10 @@ fn full_catalog_passes_at_each_poll_rate() {
     let mut runs = 0;
     for sim in simgym::simulator::PROFILES.iter() {
         let list = simgym::simulator::catalog(&sim.id).unwrap();
-        assert_eq!(list.len(), 78);
-        for ex in list {
+        assert_eq!(list.len(), 80);
+        // Rolling starts use the vehicle model and a displayed green light.
+        // rolling_session exercises those with both pedal techniques.
+        for ex in list.into_iter().filter(|ex| !ex.rolling()) {
             assert!(!ex.name.contains('{') && !ex.hint.contains('{'));
             for p in &ex.phases {
                 assert!(
@@ -559,7 +562,7 @@ fn shared_cards_cover_every_variant_once_on_every_tab() {
         }
         wheel_cards += usize::from(wheel.unwrap());
     }
-    assert_eq!((cards.len(), wheel_cards, ids.len()), (20, 8, 78));
+    assert_eq!((cards.len(), wheel_cards, ids.len()), (21, 8, 80));
     let mut tabs = BTreeSet::new();
     for sim in simgym::simulator::PROFILES.iter() {
         assert!(tabs.insert(&sim.id));

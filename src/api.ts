@@ -29,6 +29,7 @@ export async function load() {
   return [settings, await exercises(settings.options.simulator_id), controllers, simulators] as const
 }
 export const source = (simulatorId: string) => invoke<void>("open_source", { simulatorId })
+export const carSource = (carId: string) => invoke<void>("open_car_source", { carId })
 export async function devices() {
   const list = await invoke<Device[]>("list_devices")
   // The enumeration order may change when a different USB device is plugged in.
@@ -41,6 +42,8 @@ export async function devices() {
   })
 }
 export const snapshot = () => invoke<Snapshot>("get_snapshot")
+export const greenShown = (sessionId: number, runId: number) =>
+  invoke<void>("green_shown", { sessionId, runId })
 export const results = () => invoke<Summary>("get_summary")
 export const historyList = () => invoke<HistoryRow[]>("history_list")
 export const historyDetail = (id: number) => invoke<Summary>("history_detail", { id })

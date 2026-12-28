@@ -5,6 +5,8 @@ import { both, categoryOf, fullAttack, movement } from "./catalog"
 import { Coach, Breakdown, RoundList } from "./AccResults"
 import { Icon } from "./Icons"
 import { cue } from "./sound"
+import { RollingDashboard, RollingResults } from "./Rolling"
+import { carFor, carLabel } from "./rollingConfig"
 import {
   clock,
   type Attempt,
@@ -104,8 +106,10 @@ export function Training({
   const [gaugesOnly, toggle] = useState(false)
   const root = useRef<HTMLElement>(null)
   const plot = useRef<Painter["current"]>(null)
-  const phase = profile.phases[f.phase]
-  const scale = chartScale(profile, o.tolerance)
+  const rolling = profile.group === "rollingStart"
+  const phase = profile.phases[rolling ? 0 : f.phase]
+  const scale = rolling ? 1 : chartScale(profile, o.tolerance)
+  const meterActive = (id: string) => rolling ? id === "throttle" || both(profile) : id === phase.pedal
   const pause = f.stage === "Paused"
   const review = f.stage === "Feedback"
   const active = f.stage === "Active"
@@ -115,7 +119,7 @@ export function Training({
   const level = hintLevel(o, f.attempts - Number(review))
   const hidden = active && level === 3
   const fading = active && level === 2
-  const countdownStart = o.signal || !movement(profile)
+  const countdownStart = rolling || o.signal || !movement(profile)
   const waiting = f.stage === "Prepare" ? 0.3 + o.delay : 1
   const remaining = Math.max(0.1, Math.ceil(10 * (waiting - f.elapsed)) / 10)
   const duration = phase.seconds / o.tempo
@@ -158,6 +162,7 @@ export function Training({
         bar.style.setProperty("--amount", Math.min(1, value / scale) * 100 + "%")
         digits[i].textContent = s.values[i] == null ? "—" : tr.pressure(value)
       })
+      if (rolling) return
       const v = s.values[phase.pedal === "brake" ? 0 : 1] ?? 0
       const desired = armed ? phase.curve.at(-1)![1] : frame.target
       const ahead = fullAttack(phase) && active
@@ -184,7 +189,7 @@ export function Training({
     return () => {
       paint.current = null
     }
-  }, [paint, f.phase, f.stage, phase, profile, scale, o.tolerance, armed, hidden, fading, level, tr])
+  }, [paint, f.phase, f.stage, phase, profile, scale, o.tolerance, armed, hidden, fading, level, tr, rolling])
 
   return (
     <main
@@ -199,7 +204,9 @@ export function Training({
       <div className="row split sg-top">
         <div>
           <div className="eyebrow">
-            {simName} · {tr.scopes[categoryOf(profile.id)]} · {warmup || tr.modes[o.mode]}
+            {simName} · {rolling
+              ? o.simulator_id === "universal" ? carLabel(carFor(o)) : carFor(o).name
+              : tr.scopes[categoryOf(profile.id)] + " · " + (warmup || tr.modes[o.mode])}
           </div>
           <h2>{hidden || fading ? tr.byMemory : profile.name}</h2>
         </div>
@@ -222,21 +229,27 @@ export function Training({
             {tr.streak} <b>{summary?.streak ?? 0}</b>
           </span>
           <span className="mono">{timer}</span>
-          <button aria-pressed={gaugesOnly} onClick={() => toggle(!gaugesOnly)}>
-            {gaugesOnly ? tr.withGraph : tr.gauges}
-          </button>
+          {!rolling && (
+            <button aria-pressed={gaugesOnly} onClick={() => toggle(!gaugesOnly)}>
+              {gaugesOnly ? tr.withGraph : tr.gauges}
+            </button>
+          )}
         </div>
       </div>
       <div className="sg-board">
         {(["brake", "throttle"] as const).map((id) => (
-          <section key={id} className={"sg-meter sg-" + id + (id === phase.pedal ? " is-current" : "")}>
+          <section key={id} className={"sg-meter sg-" + id + (meterActive(id) ? " is-current" : "")}>
             <span className="eyebrow">{tr[id]}</span>
             <strong>—</strong>
             <div className="sg-gauge">
               <div className="sg-fill" />
               <div className="sg-grid" />
               <div className="sg-value" />
-              {!pause && !review && phase.pedal === id && (
+              {rolling && f.rolling && (f.stage === "Prepare" || countdown) &&
+                id === (both(profile) ? "brake" : "throttle") && (
+                  <div className="sg-line" style={{ bottom: 100 * f.rolling.target_pedal + "%" }} />
+                )}
+              {!rolling && !pause && !review && phase.pedal === id && (
                 <>
                   <div className="sg-band" />
                   <div className="sg-line" />
@@ -251,107 +264,119 @@ export function Training({
           </section>
         ))}
         <section className="sg-center">
-          <div className="sg-guidance">
-            {pause && (
-              <>
-                <h1>{tr.pause}</h1>
-                <p>{tr.message(f.reason)}</p>
-                <button className="primary" data-main onClick={() => dispatch("resume")}>
-                  {tr.resume} <Icon name="arrow" />
-                </button>
-              </>
-            )}
-            {review && last && (
-              <>
-                <h1 className={last.passed ? "positive" : "negative"}>
-                  {last.passed ? tr.pass : tr.fail}
-                  {last.phases.length > 0 && <span> · {tr.percent(last.accuracy)}</span>}
-                </h1>
-                <p>
-                  {last.issues
-                    .slice(0, 2)
-                    .map((k) => tr.issues[k])
-                    .join(" · ") || tr.allPassed}
-                </p>
-                {last.acc?.release_reaction != null && (
-                  <span>
-                    {tr.releaseReaction} {Math.round(last.acc.release_reaction * 1000)} {tr.ms}
-                  </span>
-                )}
-                {last.reaction != null && (
-                  <span className="muted">
-                    {tr.reaction} {Math.round(last.reaction * 1000)} {tr.ms}
-                  </span>
-                )}
-              </>
-            )}
-            <div hidden={review || pause}>
-              <div className="sg-step">
-                <span className="eyebrow">
-                  {tr.phase} {f.phase + 1} / {profile.phases.length}
-                </span>
-                {active && !waitingForRelease && !hidden && (
-                  <span className="mono">
-                    {tr.seconds(f.elapsed)} / {tr.seconds(duration)}
-                  </span>
-                )}
-              </div>
-              <h1>
-                {releaseCue
-                  ? tr.releaseNow
-                  : waitingForRelease
-                    ? tr.waitCue
-                    : hidden || fading
-                      ? pedal
-                      : active
-                        ? phase.name
-                        : armed
-                          ? releasing
-                            ? tr.releasing
-                            : tr.pressing
-                          : countdown
-                            ? tr.startsIn + " " + tr.fixed(remaining) + (" " + tr.sec)
-                            : tr.initialPosition}
-              </h1>
-              <div className="sg-correction" hidden={hidden}>
-                <span>
-                  {pedal} <b className="sg-goal" />
-                </span>
-                <span className="sg-guide" hidden={!active} />
-                {!active && (
-                  <span>
-                    {releaseCue
-                      ? tr.onCue
-                      : armed
-                        ? tr.within + " " + tr.seconds(duration)
-                        : countdown
-                          ? tr.hold
-                          : tr.message(f.reason) || tr.hold + " " + tr.fixed(remaining) + (" " + tr.sec)}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-          <div className="sg-live-plot" hidden={gaugesOnly}>
-            <Chart
-              profile={profile}
+          {rolling ? (
+            <RollingDashboard
+              frame={f}
               options={o}
-              focus={active ? f.phase : undefined}
+              last={last}
               live={plot}
-              attempt={last ?? undefined}
-              blind={hidden || fading}
+              resume={() => dispatch("resume")}
             />
-            <div className="sg-key">
-              <Legend profile={profile} />
-              <span>
-                {tr.tolerancePlus}
-                {tr.pp(o.tolerance)}
-              </span>
-            </div>
-          </div>
-          <div className="sg-progress">
-            <span />
-          </div>
+          ) : (
+            <>
+              <div className="sg-guidance">
+                {pause && (
+                  <>
+                    <h1>{tr.pause}</h1>
+                    <p>{tr.message(f.reason)}</p>
+                    <button className="primary" data-main onClick={() => dispatch("resume")}>
+                      {tr.resume} <Icon name="arrow" />
+                    </button>
+                  </>
+                )}
+                {review && last && (
+                  <>
+                    <h1 className={last.passed ? "positive" : "negative"}>
+                      {last.passed ? tr.pass : tr.fail}
+                      {last.phases.length > 0 && <span> · {tr.percent(last.accuracy)}</span>}
+                    </h1>
+                    <p>
+                      {last.issues
+                        .slice(0, 2)
+                        .map((k) => tr.issues[k])
+                        .join(" · ") || tr.allPassed}
+                    </p>
+                    {last.acc?.release_reaction != null && (
+                      <span>
+                        {tr.releaseReaction} {Math.round(last.acc.release_reaction * 1000)} {tr.ms}
+                      </span>
+                    )}
+                    {last.reaction != null && (
+                      <span className="muted">
+                        {tr.reaction} {Math.round(last.reaction * 1000)} {tr.ms}
+                      </span>
+                    )}
+                  </>
+                )}
+                <div hidden={review || pause}>
+                  <div className="sg-step">
+                    <span className="eyebrow">
+                      {tr.phase} {f.phase + 1} / {profile.phases.length}
+                    </span>
+                    {active && !waitingForRelease && !hidden && (
+                      <span className="mono">
+                        {tr.seconds(f.elapsed)} / {tr.seconds(duration)}
+                      </span>
+                    )}
+                  </div>
+                  <h1>
+                    {releaseCue
+                      ? tr.releaseNow
+                      : waitingForRelease
+                        ? tr.waitCue
+                        : hidden || fading
+                          ? pedal
+                          : active
+                            ? phase.name
+                            : armed
+                              ? releasing
+                                ? tr.releasing
+                                : tr.pressing
+                              : countdown
+                                ? tr.startsIn + " " + tr.fixed(remaining) + (" " + tr.sec)
+                                : tr.initialPosition}
+                  </h1>
+                  <div className="sg-correction" hidden={hidden}>
+                    <span>
+                      {pedal} <b className="sg-goal" />
+                    </span>
+                    <span className="sg-guide" hidden={!active} />
+                    {!active && (
+                      <span>
+                        {releaseCue
+                          ? tr.onCue
+                          : armed
+                            ? tr.within + " " + tr.seconds(duration)
+                            : countdown
+                              ? tr.hold
+                              : tr.message(f.reason) || tr.hold + " " + tr.fixed(remaining) + (" " + tr.sec)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <div className="sg-live-plot" hidden={gaugesOnly}>
+                <Chart
+                  profile={profile}
+                  options={o}
+                  focus={active ? f.phase : undefined}
+                  live={plot}
+                  attempt={last ?? undefined}
+                  blind={hidden || fading}
+                />
+                <div className="sg-key">
+                  <Legend profile={profile} />
+                  <span>
+                    {tr.tolerancePlus}
+                    {tr.pp(o.tolerance)}
+                  </span>
+                </div>
+              </div>
+              <div className="sg-progress">
+                <span />
+              </div>
+            </>
+          )}
         </section>
       </div>
       <div className="row sg-controls">
@@ -480,6 +505,19 @@ export function Results({
     if (ended && options.sound) cue("finish")
   }, [ended, options.sound])
   if (!s || s.attempts !== frame.attempts) return null
+
+  if (base.group === "rollingStart")
+    return (
+      <RollingResults
+        profile={base}
+        options={options}
+        summary={s}
+        simName={simName}
+        record={record}
+        dispatch={dispatch}
+        backLabel={backLabel}
+      />
+    )
 
   const last = s.last
   const saved = last?.acc?.profile
