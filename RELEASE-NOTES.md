@@ -1,33 +1,35 @@
-## SimGym 0.5.1 beta 1
+## SimGym 0.6.0 beta 1
 
-[Compare the brake targets](https://mr-lexus.github.io/SimGym/#profiles) · [Try the drill](https://mr-lexus.github.io/SimGym/#training) · [Сравнить цели](https://mr-lexus.github.io/SimGym/ru/#profiles) · [Руководство](https://github.com/mr-lexus/SimGym/blob/v0.5.1-beta.1/README.ru.md#профили-для-сухой-трассы)
+[Quick start](https://github.com/mr-lexus/SimGym/blob/v0.6.0-beta.1/README.md#inside-the-app) · [Старт с ходу](https://github.com/mr-lexus/SimGym/blob/v0.6.0-beta.1/README.ru.md#старт-с-ходу) · [Каталог автомобилей](https://github.com/mr-lexus/SimGym/blob/v0.6.0-beta.1/docs/rolling-cars.md) · [Расчёт скорости](https://github.com/mr-lexus/SimGym/blob/v0.6.0-beta.1/docs/rolling-physics.md)
 
-![Brake to throttle in ACC GT3 and iRacing GT3](https://raw.githubusercontent.com/mr-lexus/SimGym/v0.5.1-beta.1/docs/media/en/compare.png)
+![Two-pedal rolling start with simulated input in the ACC GT3 profile](https://raw.githubusercontent.com/mr-lexus/SimGym/v0.6.0-beta.1/docs/media/en/rolling.png)
 
 ### English
 
-**Which number should you aim for?** Follow the peak shown beside the drill. In **Brake to throttle**, ACC GT3 targets **65%** and iRacing GT3 targets **45.5%**. Each uses 65% of its profile maximum.
+Open **Throttle → Rolling start**. Hold your speed with the throttle alone, or keep it fully pressed and control your speed with the brake. On green, floor the throttle or release the brake. The two-pedal technique requires independent axes.
 
-- Open **About profile** for the maximum and a link to the driving technique behind the profile. Your pedal still has its full calibrated range.
-- The LMU Hypercar and LMP2 ELMS panels no longer show a release step from archived steering exercises.
-- The website now shows the drill peak alongside the profile maximum in all five languages.
-- Target curves, scoring, calibration and session history are unchanged.
+- Choose from 112 car entries across nine game profiles. The Universal tab includes the full catalog.
+- Set an average speed target, a strict limit or a symmetric range. Each tab remembers your car and start conditions.
+- Review time in range, reaction time, pedal travel time and speed gain. Compare attempts under matching conditions in Progress.
 
-**Windows 10 / 11 x64** · The installer includes WebView2. You can run `simgym.exe` directly if WebView2 is already installed. Both files are unsigned. Compare the hashes below with `SHA256SUMS.txt`.
+SimGym estimates speed from your pedal input. The training model has yet to be verified against in-game telemetry.
+
+**Windows 10 / 11 x64** · The installer includes WebView2. If you already have WebView2, you can run `simgym.exe` directly. Both files are unsigned. Compare the output of the command below with `SHA256SUMS.txt`.
 
 ### Русский
 
-**На какое число ориентироваться?** Следите за пиком тормоза рядом с упражнением. В задании **«С тормоза на газ»** для ACC GT3 нужно набрать **65%**, а для iRacing GT3 — **45,5%**. В обоих случаях это 65% от максимума профиля.
+Откройте **«Газ → Старт с ходу»**. Удерживайте скорость газом или нажмите газ до упора и регулируйте скорость тормозом. На зелёный нажмите газ до упора или отпустите тормоз. Для старта с двух педалей нужны независимые оси.
 
-- В разделе **«О профиле»** указаны максимум и источник по технике пилотирования. Весь откалиброванный диапазон педали остаётся доступным.
-- В профилях LMU Hypercar и LMP2 ELMS убрали подсказку о сбросе на прямой из архивных упражнений с рулём.
-- Сайт показывает пик упражнения и максимум профиля на пяти языках.
-- Кривые, оценка попыток, калибровка и история занятий остались прежними.
+- Выбирайте из 112 версий автомобилей в девяти игровых профилях. Весь каталог доступен на вкладке «Универсальный».
+- Задайте правило по средней скорости, строгий лимит или симметричный допуск. Каждая вкладка запоминает автомобиль и условия старта.
+- В отчёте смотрите время в диапазоне, время реакции, время перемещения педали и прирост скорости. В разделе «Прогресс» можно сравнить попытки в одинаковых условиях.
+
+SimGym рассчитывает скорость по положению педалей. Тренировочную модель ещё не сверяли с телеметрией игр.
 
 **Windows 10 / 11 x64** · Установщик включает WebView2. Если компонент уже установлен, можно сразу запустить `simgym.exe`. Оба файла без цифровой подписи. Сверьте результат команды с `SHA256SUMS.txt`.
 
 ### SHA-256
 
 ```powershell
-Get-FileHash .\SimGym_0.5.1_x64-setup.exe, .\simgym.exe -Algorithm SHA256
+Get-FileHash .\SimGym_0.6.0_x64-setup.exe, .\simgym.exe -Algorithm SHA256
 ```

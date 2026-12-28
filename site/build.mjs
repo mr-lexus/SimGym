@@ -77,7 +77,7 @@ function page(lang,t,app) {
   })
   const label = (n,title) => `<p class="label"><i aria-hidden="true"></i>${n ? pad(n) + " &nbsp;/&nbsp; " : ""}${title}</p>`
   const download = `<a class="button primary" href="${setup}">${icon("windows")}${t.download}${icon("download")}</a>`
-  const meta = `<div class="meta"><a href="${release}">${tag}</a><span>Windows 10 / 11 · x64</span><span>285 MiB</span></div>`
+  const meta = `<div class="meta"><a href="${release}">${tag}</a><span>Windows 10 / 11 · x64</span><span>286 MiB</span></div>`
   const arrows = `<button class="prev" aria-label="${t.previous}">${icon("arrow")}</button><button class="next" aria-label="${t.next}">${icon("arrow")}</button>`
   const pictures = screenIds.map((name,i) => [`${prefix}media/${lang}/${name}.png`, ...t.shots[i]])
   const faq = (items,open) => items.map(([q,a],i) =>

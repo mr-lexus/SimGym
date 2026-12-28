@@ -4,18 +4,18 @@
 
 Practise braking, trail braking and throttle control on Windows with your own pedals or gamepad. SimGym runs offline. You can train without starting a racing simulator or signing in.
 
-**[Download for Windows x64](https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/SimGym_0.5.1_x64-setup.exe)** · [Try the interactive drill](https://mr-lexus.github.io/SimGym/#training) · [Release notes and checksums](https://github.com/mr-lexus/SimGym/releases/tag/v0.5.1-beta.1) · [Руководство на русском](README.ru.md)
+**[Download for Windows x64](https://github.com/mr-lexus/SimGym/releases/download/v0.6.0-beta.1/SimGym_0.6.0_x64-setup.exe)** · [Try the interactive drill](https://mr-lexus.github.io/SimGym/#training) · [Release notes and checksums](https://github.com/mr-lexus/SimGym/releases/tag/v0.6.0-beta.1) · [Руководство на русском](README.ru.md)
 
 [English](https://mr-lexus.github.io/SimGym/) · [Русский](https://mr-lexus.github.io/SimGym/ru/) · [Español](https://mr-lexus.github.io/SimGym/es/) · [Français](https://mr-lexus.github.io/SimGym/fr/) · [Deutsch](https://mr-lexus.github.io/SimGym/de/)
 
 ## Start with one pedal
 
-1. Download the [installer](https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/SimGym_0.5.1_x64-setup.exe) for Windows 10 or 11 x64. It includes the offline WebView2 installer. If WebView2 is already installed, you can run [simgym.exe](https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/simgym.exe) directly.
+1. Download the [installer](https://github.com/mr-lexus/SimGym/releases/download/v0.6.0-beta.1/SimGym_0.6.0_x64-setup.exe) for Windows 10 or 11 x64. It includes the offline WebView2 installer. If WebView2 is already installed, you can run [simgym.exe](https://github.com/mr-lexus/SimGym/releases/download/v0.6.0-beta.1/simgym.exe) directly.
 2. Connect your controller. Open **Hardware → Axes**, assign the brake, record both endpoints and confirm that the reading travels from 0 to 100%. Save your setup.
 3. Choose **Universal → Braking threshold → Hit 60%**. Press **Start training**. Try to reach 60% in one motion, hold it and release smoothly.
 4. Compare the first peak on the white line with the target. An amber segment means the pedal left the tolerance band. Repeat the weakest phase on its own.
 
-**0.5.1 beta 1** · Both Windows files are unsigned. Compare the output of `Get-FileHash .\simgym.exe -Algorithm SHA256` or the corresponding installer command with [SHA256SUMS.txt](https://github.com/mr-lexus/SimGym/releases/download/v0.5.1-beta.1/SHA256SUMS.txt).
+**0.6.0 beta 1** · Both Windows files are unsigned. Compare the output of `Get-FileHash .\simgym.exe -Algorithm SHA256` or the corresponding installer command with [SHA256SUMS.txt](https://github.com/mr-lexus/SimGym/releases/download/v0.6.0-beta.1/SHA256SUMS.txt).
 
 ## Inside the app
 
@@ -27,10 +27,11 @@ Practise braking, trail braking and throttle control on Windows with your own pe
 
 [Open the full gallery](https://mr-lexus.github.io/SimGym/#gallery). Screenshots show the Windows interface with simulated input.
 
-- **49 variations across 12 exercise families.** Build pressure, hold it steady, release the brake, control the throttle or switch pedals. Choose from three difficulty levels.
+- **51 variations across 13 exercise families.** Build pressure, hold it steady, release the brake, control the throttle or switch pedals. Choose from three difficulty levels.
+- **Rolling starts.** Open Throttle → Rolling start. Hold speed on the throttle or use the brake with full throttle. On green, floor the throttle or release the brake. The report separates time in range, reaction, pedal movement and speed gain over a configurable window of 3 seconds by default. Take up to 60 seconds of unscored practice before the lights. ACC defaults to an average-speed target with early warnings and time to correct overshoots. Strict and symmetric rules are also available. Each tab saves its own settings.
 - **10 profiles.** Compare Universal with class-specific targets for Assetto Corsa Competizione, iRacing, Assetto Corsa and Le Mans Ultimate. These are training targets. SimGym does not read game telemetry, detect ABS or estimate lap times.
 - **Four guided programs.** Shift your release point, react to a cue, practise a two-stage trail from memory or make ten brake-to-throttle transitions.
-- **Repeatable feedback.** Adjust tempo and tolerance, hide the target, run a 5, 10 or 15 minute warm-up and compare sessions under matching conditions. Accuracy measures time inside the tolerance band. Each phase needs at least 80% to pass.
+- **Repeatable feedback.** Adjust tempo and tolerance, hide the target, run a 5, 10 or 15 minute warm-up and compare sessions under matching conditions. For curve drills, each phase needs at least 80% in the tolerance band. Rolling starts use a separate [training model](docs/rolling-physics.md) and [vehicle catalog](docs/rolling-cars.md). Vehicle specifications and training estimates have not been validated against paired in-game starts.
 
 ## Reading the brake targets
 
@@ -40,7 +41,7 @@ These percentages describe the calibrated controller signal. [Sambo Academy](htt
 
 ## Hardware and local data
 
-SimGym reads DirectInput devices and XInput controllers. Assign the pedals to separate USB devices or use a gamepad's LT and RT triggers. A combined axis supports 45 variants. The four pedal-switch drills need independent axes to measure overlap. The app does not drive the wheel motor.
+SimGym reads DirectInput devices and XInput controllers. Assign the pedals to separate USB devices or use a gamepad's LT and RT triggers. A combined axis supports 46 variants. The four pedal-switch drills and the two-pedal rolling start require independent axes. The app does not drive the wheel motor.
 
 Settings and history stay in `%APPDATA%\dev.simgym.desktop`. A standalone EXE uses the same folder as the installed app.
 
@@ -53,6 +54,7 @@ Use Windows x64, Node.js 24 with npm, Rust MSVC, the C++ build tools, Windows SD
 ```powershell
 npm ci
 npm test
+node site/check-rolling.mjs
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
 cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 npm run tauri -- build --ci
